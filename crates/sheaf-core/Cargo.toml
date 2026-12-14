@@ -1,0 +1,9 @@
+[package]
+name = "sheaf-core"
+version = "1.0.0"
+edition = "2021"
+description = "Zero-dependency Rust Cellular Sheaf Cohomology H^1(G;F), O(d) Connection Laplacians, Discrete Hodge Decomposition & Exact F_2 Persistent Homology"
+license = "MIT"
+
+[lib]
+path = "src/lib.rs"

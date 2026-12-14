@@ -1,0 +1,13 @@
+[package]
+name = "sheaf-cli"
+version = "1.0.0"
+edition = "2021"
+description = "CLI for Sheaf-Neuralese: Cellular Sheaf Cohomology H^1 Paradox Detector & F_2 Persistent Homology Engine"
+license = "MIT"
+
+[[bin]]
+name = "sheaf-cli"
+path = "src/main.rs"
+
+[dependencies]
+sheaf-core = { path = "../sheaf-core" }

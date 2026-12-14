@@ -1,0 +1,20 @@
+name: Sheaf-Neuralese CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify-algebraic-topology-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run Zero-Dependency Rust Cellular Sheaf, Hodge & F_2 Persistent Homology Tests
+        run: cargo test --release
+      - name: Execute Full Sheaf-CLI Telemetry Verification
+        run: |
+          cargo build --release
+          ./target/release/sheaf-cli verify-all ./artifacts
+          cat ./artifacts/sheaf_telemetry.json
