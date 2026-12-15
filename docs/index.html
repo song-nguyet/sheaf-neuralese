@@ -152,7 +152,20 @@
   </div>
 
 <script>
-if (navigator.gpu) document.getElementById('gpuPill').textContent = 'WEBGPU + EXACT F₂ TOPOLOGY ENGINE';
+let sheafWasm = null;
+(async function loadSheafWasm() {
+  const pill = document.getElementById('gpuPill');
+  try {
+    const resp = await fetch('./sheaf_kernels.wasm');
+    if (resp.ok) {
+      const { instance } = await WebAssembly.instantiate(await resp.arrayBuffer());
+      sheafWasm = instance.exports;
+    }
+  } catch (_) {}
+  if (sheafWasm && navigator.gpu) pill.textContent = 'WASM SIMD128 + WEBGPU TOPOLOGY ENGINE ✓';
+  else if (sheafWasm) pill.textContent = 'WASM SIMD128 TOPOLOGY KERNEL ACTIVE ✓';
+  else if (navigator.gpu) pill.textContent = 'WEBGPU + EXACT F₂ TOPOLOGY ENGINE ✓';
+})();
 let activeTab = 0;
 function setTab(i) {
   activeTab = i;
@@ -265,17 +278,23 @@ function exciseParadoxEdge() {
 
 function stepSheafDiffusion() {
   const D0 = 10;
-  let lx = new Float64Array(D0);
-  for (let i = 0; i < D0; i++) for (let j = 0; j < D0; j++) lx[i] += lapMatrix[i*D0+j] * stalks[j];
-  let nrm = 0;
-  for (let i = 0; i < D0; i++) { stalks[i] -= 0.06 * lx[i]; nrm += stalks[i]**2; }
-  nrm = Math.sqrt(nrm);
+  let stress = 0;
+  if (sheafWasm) {
+    const f64 = new Float64Array(sheafWasm.memory.buffer);
+    const oLap = 1024, oX = 1200, oTmp = 1232;
+    f64.set(lapMatrix, oLap);
+    f64.set(stalks, oX);
+    stress = sheafWasm.wasm_sheaf_heat_step(oLap*8, oX*8, oTmp*8, D0, 0.06);
+    stalks = Float64Array.from(f64.slice(oX, oX + D0));
+  } else {
+    let lx = new Float64Array(D0);
+    for (let i = 0; i < D0; i++) for (let j = 0; j < D0; j++) lx[i] += lapMatrix[i*D0+j] * stalks[j];
+    for (let i = 0; i < D0; i++) { stress += stalks[i] * lx[i]; stalks[i] -= 0.06 * lx[i]; }
+  }
+  let nrm = Math.sqrt(stalks.reduce((s,v)=>s+v*v, 0));
   if (sheafMode === 'mobius' && cutEdgeIdx < 0 && nrm > 1e-6) {
     for (let i = 0; i < D0; i++) stalks[i] *= (2.2 / nrm);
   }
-
-  let stress = 0;
-  for (let i = 0; i < D0; i++) stress += stalks[i] * lx[i];
   document.getElementById('sStress').textContent = Math.max(0, stress).toFixed(4);
 
   const cv = document.getElementById('cvSheaf'), ctx = cv.getContext('2d'), w = cv.width, h = cv.height;

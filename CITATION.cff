@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use Sheaf-Neuralese in your research, please cite this work."
+title: "Sheaf-Neuralese: Cellular Sheaf Cohomology, O(d) Connection Laplacians, Discrete Hodge Theory, and Persistent Homology for Global Paradox Detection in Latent AI Swarms"
+version: 2.0.0
+date-released: 2026-12-14
+license: MIT
+url: "https://github.com/song-nguyet/sheaf-neuralese"
+repository-code: "https://github.com/song-nguyet/sheaf-neuralese"
+authors:
+  - alias: "song-nguyet"
+    name: "Song Nguyet Research Collective"
+keywords:
+  - cellular-sheaves
+  - algebraic-topology
+  - hodge-theory
+  - persistent-homology
+  - neuralese

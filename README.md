@@ -3,7 +3,7 @@
 <p align="center">
   <a href="https://github.com/song-nguyet/sheaf-neuralese/actions"><img src="https://img.shields.io/github/actions/workflow/status/song-nguyet/sheaf-neuralese/ci.yml?branch=main&label=Algebraic%20Topology%20Rust%20CI" alt="CI Status" /></a>
   <a href="https://song-nguyet.github.io/sheaf-neuralese/"><img src="https://img.shields.io/badge/Live%20Topology%20Studio-GitHub%20Pages-a78bfa" alt="Live Studio" /></a>
-  <img src="https://img.shields.io/badge/Release-v1.0.0-10b981" alt="v1.0.0" />
+  <img src="https://img.shields.io/badge/Release-v2.0.0%20(WASM%20SIMD%20%2B%20Multi--OS%20%2B%20PDF)-10b981" alt="v2.0.0" />
   <img src="https://img.shields.io/badge/Rust%20Core-Zero%20External%20Crates-fbbf24" alt="Zero External Crates" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-38bdf8" alt="MIT License" /></a>
 </p>
