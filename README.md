@@ -24,6 +24,7 @@
 > 2. **[`holoneuralese` `v1.0.0`](https://github.com/song-nguyet/holoneuralese)** — Unitary Fourier-Phase Holographic thought protocol (`ntp1://` & `ntp1-zk://`), Byzantine-Resilient Riemannian Swarm Consensus & MCP Server.
 > 3. **[`axiom-latentshark` `v1.0.0`](https://github.com/song-nguyet/axiom-latentshark)** — Native Rust `.npcap` wiretap, Multi-Agent Coupled Sparse Crosscoder & Causal GDB Breakpoint, LCF `by auto_eq` Tactic `ProofForge` Kernel & WebGPU WGSL Observatory.
 > 4. **[`sheaf-neuralese` `v1.0.0`](https://github.com/song-nguyet/sheaf-neuralese)** *(This Repo)* — Cellular Sheaf Cohomology $H^1(\mathcal{K};\mathcal{F})$, $O(d)$ Connection Laplacians, Discrete Hodge Decomposition & Exact $\mathbb{F}_2$ Persistent Homology.
+> **📋 Evidence status (Baseline 2026):** claim IDs, seeds, artifacts and limits live in the [claims ledger](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/CLAIMS.md); rerun instructions in [REPRO.md](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/REPRO.md). **External independent reproductions: 0** (2026-12-16). This repository is measured evidence for **C10** on a synthetic 3-cycle — not a semantic truth metric.
 
 ---
 
