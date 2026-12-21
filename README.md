@@ -1,5 +1,7 @@
 # SHEAF-NEURALESE — Cellular Sheaf Cohomology & Topological Paradox Engine for Latent AI Swarms
 
+> **Zenodo DOI:** [`10.5281/zenodo.25467753`](https://doi.org/10.5281/zenodo.25467753) (record version `2.0.0`; archived from the archive-only patch release `v2.0.1`).
+
 <p align="center">
   <a href="https://github.com/song-nguyet/sheaf-neuralese/actions"><img src="https://img.shields.io/github/actions/workflow/status/song-nguyet/sheaf-neuralese/ci.yml?branch=main&label=Algebraic%20Topology%20Rust%20CI" alt="CI Status" /></a>
   <a href="https://song-nguyet.github.io/sheaf-neuralese/"><img src="https://img.shields.io/badge/Live%20Topology%20Studio-GitHub%20Pages-a78bfa" alt="Live Studio" /></a>
