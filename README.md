@@ -22,7 +22,7 @@
 </p>
 
 > **Part IV of the Post-Language Scientific AI Quartet (`@song-nguyet` — [Unified Hub](https://song-nguyet.github.io/)):**
-> 1. **[`neuralese-stego-sspj` `v1.0.0`](https://github.com/song-nguyet/neuralese-stego-sspj)** — Theoretical security proofs, real pretrained `SmolLM2-135M` Safetensors validation, `SSPJ` firewall, compiled PDFs & `NPCAP-Security-Zoo`.
+> 1. **[`neuralese-stego-sspj` `v1.0.0`](https://github.com/song-nguyet/neuralese-stego-sspj)** — STMS/SSPJ empirical probes and security analyses (not security proofs), real pretrained `SmolLM2-135M` Safetensors validation, `SSPJ` firewall, compiled PDFs & `NPCAP-Security-Zoo`.
 > 2. **[`holoneuralese` `v1.0.0`](https://github.com/song-nguyet/holoneuralese)** — Unitary Fourier-Phase Holographic thought protocol (`ntp1://` & `ntp1-zk://`), Byzantine-Resilient Riemannian Swarm Consensus & MCP Server.
 > 3. **[`axiom-latentshark` `v1.0.0`](https://github.com/song-nguyet/axiom-latentshark)** — Native Rust `.npcap` wiretap, Multi-Agent Coupled Sparse Crosscoder & Causal GDB Breakpoint, LCF `by auto_eq` Tactic `ProofForge` Kernel & WebGPU WGSL Observatory.
 > 4. **[`sheaf-neuralese` `v1.0.0`](https://github.com/song-nguyet/sheaf-neuralese)** *(This Repo)* — Cellular Sheaf Cohomology $H^1(\mathcal{K};\mathcal{F})$, $O(d)$ Connection Laplacians, Discrete Hodge Decomposition & Exact $\mathbb{F}_2$ Persistent Homology.
