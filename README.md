@@ -17,16 +17,19 @@
 <p align="center">
   <b>Why Pairwise-Consistent AI Agents Still Hallucinate Globally — Solved via Cellular Sheaf Cohomology $H^1(\mathcal{K}; \mathcal{F})$ &amp; $\mathbb{F}_2$ Persistent Homology.</b><br/>
   <a href="https://song-nguyet.github.io/sheaf-neuralese/"><b>🚀 Launch Interactive Sheaf Hodge &amp; Persistent Homology Studio</b></a> •
-  <a href="https://song-nguyet.github.io/"><b>🌐 @song-nguyet Unified Quartet Hub</b></a> •
+  <a href="https://song-nguyet.github.io/"><b>🌐 @song-nguyet Unified Hub</b></a> •
   <a href="#giải-thích-chi-tiết-bằng-tiếng-việt"><b>🇻🇳 Tiếng Việt</b></a>
 </p>
 
-> **Part IV of the Post-Language Scientific AI Quartet (`@song-nguyet` — [Unified Hub](https://song-nguyet.github.io/)):**
-> 1. **[`neuralese-stego-sspj` `v1.0.0`](https://github.com/song-nguyet/neuralese-stego-sspj)** — STMS/SSPJ empirical probes and security analyses (not security proofs), real pretrained `SmolLM2-135M` Safetensors validation, `SSPJ` firewall, compiled PDFs & `NPCAP-Security-Zoo`.
-> 2. **[`holoneuralese` `v1.0.0`](https://github.com/song-nguyet/holoneuralese)** — Unitary Fourier-Phase Holographic thought protocol (`ntp1://` & `ntp1-zk://`), Byzantine-Resilient Riemannian Swarm Consensus & MCP Server.
-> 3. **[`axiom-latentshark` `v1.0.0`](https://github.com/song-nguyet/axiom-latentshark)** — Native Rust `.npcap` wiretap, Multi-Agent Coupled Sparse Crosscoder & Causal GDB Breakpoint, LCF `by auto_eq` Tactic `ProofForge` Kernel & WebGPU WGSL Observatory.
-> 4. **[`sheaf-neuralese` `v1.0.0`](https://github.com/song-nguyet/sheaf-neuralese)** *(This Repo)* — Cellular Sheaf Cohomology $H^1(\mathcal{K};\mathcal{F})$, $O(d)$ Connection Laplacians, Discrete Hodge Decomposition & Exact $\mathbb{F}_2$ Persistent Homology.
-> **📋 Evidence status (Baseline 2026):** claim IDs, seeds, artifacts and limits live in the [claims ledger](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/CLAIMS.md); rerun instructions in [REPRO.md](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/REPRO.md). **External independent reproductions: 0** (2026-12-16). This repository is measured evidence for **C10** on a synthetic 3-cycle — not a semantic truth metric.
+> **Part IV of the Post-Language Scientific AI ecosystem (`@song-nguyet` — [Unified Hub](https://song-nguyet.github.io/)):**
+> Sibling repositories (full 13-repo table at the hub): [`neuralese-sdk`](https://github.com/song-nguyet/neuralese-sdk) · [`neuralese-pocket-lab`](https://github.com/song-nguyet/neuralese-pocket-lab) · [`universal-cognitive-bus`](https://github.com/song-nguyet/universal-cognitive-bus) · [`neuralese-stego-sspj`](https://github.com/song-nguyet/neuralese-stego-sspj) · [`holoneuralese`](https://github.com/song-nguyet/holoneuralese) · [`axiom-latentshark`](https://github.com/song-nguyet/axiom-latentshark) · [`jko-neuralese`](https://github.com/song-nguyet/jko-neuralese) · [`koopman-neuralese`](https://github.com/song-nguyet/koopman-neuralese) · [`quantum-fisher-neuralese`](https://github.com/song-nguyet/quantum-fisher-neuralese) · [`yang-mills-rg-neuralese`](https://github.com/song-nguyet/yang-mills-rg-neuralese) · [`ads-cft-neuralese`](https://github.com/song-nguyet/ads-cft-neuralese) · [`category-topos-neuralese`](https://github.com/song-nguyet/category-topos-neuralese)
+> **📋 Evidence status (Baseline 2026):** claim IDs, seeds, artifacts and limits live in the [claims ledger](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/CLAIMS.md); rerun instructions in [REPRO.md](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/REPRO.md). **External independent reproductions: 0** (2026-12-16). This repository is measured evidence for **C10**; its committed `artifacts/sheaf_telemetry.json` covers the synthetic 3-cycle validation, while the real 3-LLM cycle measurement (`0.8924`) lives in `jko-neuralese/artifacts/pentalogy_3llm_empirical.json`. Neither is a semantic truth metric.
+
+## What's New in `v2.0.0`
+
+- **Polar Procrustes $O(d)$ Learner (`crates/sheaf-core/src/procrustes_learner.rs`):** recovers exact orthogonal connection transport on synthetic $O(d)$ sheaves and supports the real 3-LLM cycle holonomy measurement (`0.8924` normalized curvature, C10).
+- **LLVM `wasm32` SIMD128 kernel, multi-OS native binaries, and compiled LaTeX paper** — `Sheaf_Neuralese_Paper_v2.0.pdf` is attached to the [v2.0.0 release](https://github.com/song-nguyet/sheaf-neuralese/releases/tag/v2.0.0).
+- **Quickstart unchanged:** the zero-dependency Rust algebraic-topology core and CLI verification below remain the canonical test path.
 
 ---
 
@@ -67,7 +70,7 @@ cargo build --release
 
 ## Giải Thích Chi Tiết Bằng Tiếng Việt
 
-**SHEAF-NEURALESE (`v1.0.0`)** là mảnh ghép thứ 4 (độ khó toán học 10/10) trong **Bộ Tứ Khoa học AI Hậu-Ngôn-Ngữ `@song-nguyet`**, giải quyết bài toán nền tảng nhất của suy luận đa tác tử: **Tại sao từng cặp AI nói chuyện với nhau đều hợp lý cục bộ, nhưng tổng thể cả bầy đàn lại rơi vào nghịch lý toàn cục hoặc kẹt trong vòng lặp suy luận vô tận?**
+**SHEAF-NEURALESE (`v2.0.0`)** là mảnh ghép thứ 4 (độ khó toán học 10/10) trong **hệ sinh thái 13 repo Khoa học AI Hậu-Ngôn-Ngữ `@song-nguyet`**, giải quyết bài toán nền tảng nhất của suy luận đa tác tử: **Tại sao từng cặp AI nói chuyện với nhau đều hợp lý cục bộ, nhưng tổng thể cả bầy đàn lại rơi vào nghịch lý toàn cục hoặc kẹt trong vòng lặp suy luận vô tận?**
 
 1. **Đối đồng điều Bó Tế bào $H^1(\mathcal{K}; \mathcal{F})$ & Toán tử Sheaf Laplacian (`sheaf_hodge.rs`):**
    - Mô hình hóa mạng lưới Agent thành một **Bó Vector (*Cellular Sheaf*)** với các ánh xạ hạn chế trực giao $O(d)$. Nghiệm đồng thuận toàn cục chính là hạt nhân $\ker(L_{\mathcal{F}}) = H^0(\mathcal{K}; \mathcal{F})$. Khi tích holonomy quanh một chu trình bị xoắn (như dải Möbius hay cầu thang Escher), giá trị riêng nhỏ nhất $\eta = \lambda_{\min}(L_{\mathcal{F}}) > 0$ chứng minh **không tồn tại bất kỳ thế giới quan nhất quán nào**. Thuật toán khuếch tán nhiệt bó tự động khoanh vùng cạnh nghịch lý cực đại $e^\star$ và phẫu thuật cắt bỏ để khôi phục đồng thuận toàn cục ($\eta \to 0$).
