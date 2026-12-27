@@ -1,5 +1,7 @@
 # SHEAF-NEURALESE — Cellular Sheaf Cohomology & Topological Paradox Engine for Latent AI Swarms
 
+> 📖 **[Sheaf-Neuralese Explained — scientific explainer EN/VI / Giải thích khoa học song ngữ](https://song-nguyet.github.io/sheaf-neuralese-explained.html)** · [mirror](https://song-nguyet.github.io/sheaf-neuralese/explained.html)
+
 > **Zenodo DOI:** [`10.5281/zenodo.25467753`](https://doi.org/10.5281/zenodo.25467753) (record version `2.0.0`; archived from the archive-only patch release `v2.0.1`).
 
 <p align="center">
