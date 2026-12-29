@@ -27,13 +27,13 @@ jobs:
             Sheaf_Neuralese_Paper_v2.0.pdf
             docs/sheaf_kernels.wasm
       - name: Attach Paper PDF & WASM SIMD Kernel to Release
-        if: github.event_name != 'push'
+        if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
-          TAG="${{ github.event.release.tag_name }}"
-          if [ -z "$TAG" ]; then TAG="v2.0.0"; fi
-          gh release upload "$TAG" Sheaf_Neuralese_Paper_v2.0.pdf docs/sheaf_kernels.wasm --clobber || true
+          : "${RELEASE_TAG:?Release event is missing its tag}"
+          gh release upload "$RELEASE_TAG" Sheaf_Neuralese_Paper_v2.0.pdf docs/sheaf_kernels.wasm --clobber
 
   build-native-binaries:
     strategy:
@@ -69,11 +69,11 @@ jobs:
           name: bin-${{ matrix.asset }}
           path: ${{ matrix.asset }}
       - name: Upload Native Binary to GitHub Release
-        if: github.event_name != 'push'
+        if: github.event_name == 'release'
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
-          TAG="${{ github.event.release.tag_name }}"
-          if [ -z "$TAG" ]; then TAG="v2.0.0"; fi
-          gh release upload "$TAG" ${{ matrix.asset }} --clobber || true
+          : "${RELEASE_TAG:?Release event is missing its tag}"
+          gh release upload "$RELEASE_TAG" ${{ matrix.asset }} --clobber
