@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <b>Why Pairwise-Consistent AI Agents Still Hallucinate Globally — Solved via Cellular Sheaf Cohomology $H^1(\mathcal{K}; \mathcal{F})$ &amp; $\mathbb{F}_2$ Persistent Homology.</b><br/>
+  <b>Synthetic demonstrations of cellular sheaf consistency, Hodge decomposition and persistent homology.</b><br/>
   <a href="https://song-nguyet.github.io/sheaf-neuralese/"><b>🚀 Launch Interactive Sheaf Hodge &amp; Persistent Homology Studio</b></a> •
   <a href="https://song-nguyet.github.io/"><b>🌐 @song-nguyet Unified Hub</b></a> •
   <a href="#giải-thích-chi-tiết-bằng-tiếng-việt"><b>🇻🇳 Tiếng Việt</b></a>
@@ -25,7 +25,7 @@
 
 > **Part IV of the Post-Language Scientific AI ecosystem (`@song-nguyet` — [Unified Hub](https://song-nguyet.github.io/)):**
 > Sibling repositories (full 13-repo table at the hub): [`neuralese-sdk`](https://github.com/song-nguyet/neuralese-sdk) · [`neuralese-pocket-lab`](https://github.com/song-nguyet/neuralese-pocket-lab) · [`universal-cognitive-bus`](https://github.com/song-nguyet/universal-cognitive-bus) · [`neuralese-stego-sspj`](https://github.com/song-nguyet/neuralese-stego-sspj) · [`holoneuralese`](https://github.com/song-nguyet/holoneuralese) · [`axiom-latentshark`](https://github.com/song-nguyet/axiom-latentshark) · [`jko-neuralese`](https://github.com/song-nguyet/jko-neuralese) · [`koopman-neuralese`](https://github.com/song-nguyet/koopman-neuralese) · [`quantum-fisher-neuralese`](https://github.com/song-nguyet/quantum-fisher-neuralese) · [`yang-mills-rg-neuralese`](https://github.com/song-nguyet/yang-mills-rg-neuralese) · [`ads-cft-neuralese`](https://github.com/song-nguyet/ads-cft-neuralese) · [`category-topos-neuralese`](https://github.com/song-nguyet/category-topos-neuralese)
-> **📋 Evidence status (Baseline 2026):** claim IDs, seeds, artifacts and limits live in the [claims ledger](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/CLAIMS.md); rerun instructions in [REPRO.md](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/REPRO.md). **External independent reproductions: 0** (2026-12-16). This repository is measured evidence for **C10**; its committed `artifacts/sheaf_telemetry.json` covers the synthetic 3-cycle validation, while the real 3-LLM cycle measurement (`0.8924`) lives in `jko-neuralese/artifacts/pentalogy_3llm_empirical.json`. Neither is a semantic truth metric.
+> **📋 Evidence status (Baseline 2026):** claim IDs, seeds, artifacts and limits live in the [claims ledger](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/CLAIMS.md); rerun instructions in [REPRO.md](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/REPRO.md). **External independent reproductions: 0** (2026-12-16). This repository is measured evidence for **C10**; its committed `artifacts/sheaf_telemetry.json` covers synthetic 5-agent O(3) Möbius-cycle, Hodge and F2 Vietoris–Rips fixtures (not LLM measurements), while the real 3-LLM cycle measurement (`0.8924`) lives in `jko-neuralese/artifacts/pentalogy_3llm_empirical.json`. Neither is a semantic truth metric.
 
 ## What's New in `v2.0.0`
 
@@ -37,7 +37,7 @@
 
 ## 1. The Mathematical Frontier: Cohomological Obstructions to Global Reasoning
 
-When $N$ autonomous AI agents exchange continuous latent representations along a communication graph $\mathcal{K} = (V, E, F)$ via orthogonal alignment maps $\mathcal{F}_{v \trianglelefteq e} \in O(d)$, **local pairwise agreement along every open path does NOT guarantee a coherent global world-model**. Just as an Escher staircase or Möbius bundle is locally flat everywhere yet globally impossible, non-trivial cycle holonomy ($\prod_{e \in \gamma} \mathcal{F}_{v \trianglelefteq e}^{-1}\mathcal{F}_{u \trianglelefteq e} \neq I$) creates an irreducible cohomological obstruction in **$H^1(\mathcal{K}; \mathcal{F})$**.
+For a connected graph with orthogonal transports, global sections correspond to vectors fixed by every cycle holonomy at a common base vertex. A nonidentity cycle alone can still have nonzero fixed vectors. The synthetic twisted five-cycle has no such vector and gives positive spectral frustration. The Hodge example uses trivial restrictions; see the linked explainer for the limits of the face operator with nontrivial restrictions.
 
 **SHEAF-NEURALESE** implements a **zero-external-crate native Rust algebraic topology & differential geometry engine**:
 

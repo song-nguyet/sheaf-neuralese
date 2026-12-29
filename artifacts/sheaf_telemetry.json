@@ -1,6 +1,7 @@
 {
   "engine": "SHEAF-NEURALESE v2.0.0 Zero-Dependency Rust Algebraic Topology Core",
-  "runtime_ms": 2.39,
+  "runtime_ms": 1.42,
+  "claim_scope": "synthetic_5_agent_o3_mobius_hodge_and_f2_vr_fixtures_not_llm_measurements",
   "cellular_sheaf_cohomology": {
     "flat_swarm_h0_dim": 3,
     "flat_swarm_eta": 0.000000000000,
