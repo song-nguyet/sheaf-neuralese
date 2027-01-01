@@ -1266,10 +1266,6 @@
           "tourOrder": 13
         }
       ]
-    },
-    "lean/lake-manifest.json": {
-      "overview": "Manifest của Lake ghi nhận phiên bản định dạng 1.3.0, thư mục gói `.lake/packages`, danh sách gói phụ thuộc rỗng và tên gói `neuralese-lean-sheaf_neuralese`, cho biết dự án Lean không kéo thêm gói ngoài nào.",
-      "sections": []
     }
   }
 }

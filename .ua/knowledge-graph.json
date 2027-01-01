@@ -2,7 +2,7 @@
   "version": "1.0.0",
   "analysis": {
     "version": 1,
-    "runId": "da59d928-479e-479a-b8fc-6664e443350c",
+    "runId": "e4a6bdd5-7b26-4a78-9c55-9d3500a96c83",
     "status": "complete",
     "expectedFiles": [
       ".github/workflows/ci.yml",
@@ -29,7 +29,6 @@
       "lean/NeuraleseVerify/Basic.lean",
       "lean/NeuraleseVerify/SheafCohomology.lean",
       "lean/README.md",
-      "lean/lake-manifest.json",
       "lean/lakefile.toml",
       "paper/main_sheaf_neuralese.tex",
       "scripts/render_sheaf_telemetry.py",
@@ -60,7 +59,6 @@
       "lean/NeuraleseVerify/Basic.lean",
       "lean/NeuraleseVerify/SheafCohomology.lean",
       "lean/README.md",
-      "lean/lake-manifest.json",
       "lean/lakefile.toml",
       "paper/main_sheaf_neuralese.tex",
       "scripts/render_sheaf_telemetry.py",
@@ -88,8 +86,8 @@
       "GitHub Actions"
     ],
     "description": "Engine đại số tô-pô và hình học vi phân bằng Rust (zero external crates) cho cellular sheaf cohomology, Sheaf Laplacian O(d), phân rã Hodge rời rạc và persistent homology trên F2 nhằm phát hiện nghịch lý/toàn cục bất nhất quán trong bầy AI tiềm ẩn, kèm CLI, xác minh Lean, kernel WASM và tài liệu giải thích.",
-    "analyzedAt": "2027-01-01T06:22:09.195Z",
-    "gitCommitHash": "a6ccb880856f6ed5d36c7facb1436d760859c07c"
+    "analyzedAt": "2027-01-01T06:40:23.398Z",
+    "gitCommitHash": "e529b56bac8793faa1c4a78a0c40623f0cfac8b3"
   },
   "nodes": [
     {
@@ -707,50 +705,6 @@
       "languageNotes": "Tuân theo JSON-LD codemeta-2.0 với liên kết tới CLAIMS.md và REPRO.md."
     },
     {
-      "id": "document:lean/README.md",
-      "type": "document",
-      "name": "README.md",
-      "filePath": "lean/README.md",
-      "summary": "Tài liệu hướng dẫn xác minh Lean 4 cho phần lõi đại số của sheaf-neuralese: liệt kê các tệp mô hình, cách chạy `lake build`, các tên định lý chính và giới hạn phạm vi của mô hình đại số rút gọn.",
-      "tags": [
-        "documentation",
-        "lean",
-        "verification",
-        "entry-point"
-      ],
-      "complexity": "simple",
-      "languageNotes": "Tài liệu Markdown tiếng Anh với 5 mục, liệt kê tên định lý Lean và lưu ý chỉ dùng axiom chuẩn (propext, Classical.choice, Quot.sound), không có sorry hay axiom tùy chỉnh."
-    },
-    {
-      "id": "config:lean/lake-manifest.json",
-      "type": "config",
-      "name": "lake-manifest.json",
-      "filePath": "lean/lake-manifest.json",
-      "summary": "Manifest của Lake ghi nhận phiên bản định dạng 1.3.0, thư mục gói `.lake/packages`, danh sách gói phụ thuộc rỗng và tên gói `neuralese-lean-sheaf_neuralese`, cho biết dự án Lean không kéo thêm gói ngoài nào.",
-      "tags": [
-        "configuration",
-        "lean",
-        "lake",
-        "build-system"
-      ],
-      "complexity": "simple",
-      "languageNotes": "Manifest JSON do Lake sinh ra; `packages` rỗng nghĩa là mô hình chỉ dựa vào thư viện chuẩn của Lean 4."
-    },
-    {
-      "id": "config:lean/lakefile.toml",
-      "type": "config",
-      "name": "lakefile.toml",
-      "filePath": "lean/lakefile.toml",
-      "summary": "Cấu hình build Lake khai báo gói `neuralese-lean-sheaf_neuralese` phiên bản 1.0.0, target mặc định `NeuraleseVerify` và một `lean_lib` cùng tên để biên dịch thư viện chứng minh Lean.",
-      "tags": [
-        "configuration",
-        "lean",
-        "lake",
-        "build-system"
-      ],
-      "complexity": "simple"
-    },
-    {
       "id": "file:CITATION.cff",
       "type": "file",
       "name": "CITATION.cff",
@@ -1298,6 +1252,36 @@
       ],
       "complexity": "moderate",
       "languageNotes": "Được studio trình duyệt gọi trực tiếp là sheafWasm.wasm_sheaf_heat_step(ptr_lap, ptr_x, ptr_tmp, n, alpha) trên vùng nhớ Float64Array."
+    },
+    {
+      "id": "document:lean/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "lean/README.md",
+      "summary": "Tài liệu mô hình xác minh Lean 4 kernel-only (bản chụp bộ 182 định lý) cho lõi đại số của sheaf-neuralese: hướng dẫn chạy `lake build`, liệt kê tên định lý chính (cochain_complex, h0_iff_constant, hodge_sum...) và nêu rõ chỉ dùng các axiom chuẩn propext, Classical.choice, Quot.sound, không có `sorry`.",
+      "tags": [
+        "documentation",
+        "lean",
+        "verification",
+        "entry-point"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Markdown tiếng Anh ngắn gọn với 4 mục, ghi nhận đây là mô hình đại số rút gọn, không chứng minh tương đương với toàn bộ cài đặt."
+    },
+    {
+      "id": "config:lean/lakefile.toml",
+      "type": "config",
+      "name": "lakefile.toml",
+      "filePath": "lean/lakefile.toml",
+      "summary": "Cấu hình build Lake cho gói `neuralese-lean-sheaf_neuralese` phiên bản 1.1.0, đặt target mặc định là `NeuraleseVerify` và khai báo thư viện Lean `lean_lib` cùng tên.",
+      "tags": [
+        "configuration",
+        "lean",
+        "lake",
+        "build-system"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Lakefile định dạng TOML; `[[lean_lib]]` trỏ tới thư mục nguồn `lean/NeuraleseVerify`."
     }
   ],
   "edges": [
@@ -2072,69 +2056,6 @@
       "weight": 0.5
     },
     {
-      "source": "document:lean/README.md",
-      "target": "file:lean/NeuraleseVerify/SheafCohomology.lean",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:lean/README.md",
-      "target": "file:lean/NeuraleseVerify/Basic.lean",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:lean/README.md",
-      "target": "file:lean/NeuraleseVerify.lean",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:lean/README.md",
-      "target": "config:lean/lakefile.toml",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:lean/lakefile.toml",
-      "target": "file:lean/NeuraleseVerify.lean",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:lean/lakefile.toml",
-      "target": "file:lean/NeuraleseVerify/Basic.lean",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:lean/lakefile.toml",
-      "target": "file:lean/NeuraleseVerify/SheafCohomology.lean",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:lean/lakefile.toml",
-      "target": "config:lean/lake-manifest.json",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:lean/lake-manifest.json",
-      "target": "file:lean/NeuraleseVerify.lean",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
       "source": "file:crates/sheaf-cli/src/main.rs",
       "target": "function:crates/sheaf-cli/src/main.rs:run_full_verification",
       "type": "contains",
@@ -2695,6 +2616,48 @@
       "weight": 0.5
     },
     {
+      "source": "document:lean/README.md",
+      "target": "file:lean/NeuraleseVerify.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:lean/README.md",
+      "target": "file:lean/NeuraleseVerify/Basic.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:lean/README.md",
+      "target": "file:lean/NeuraleseVerify/SheafCohomology.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:lean/lakefile.toml",
+      "target": "file:lean/NeuraleseVerify.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lean/lakefile.toml",
+      "target": "file:lean/NeuraleseVerify/Basic.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lean/lakefile.toml",
+      "target": "file:lean/NeuraleseVerify/SheafCohomology.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
       "source": "file:crates/sheaf-core/src/lib.rs",
       "target": "file:crates/sheaf-core/src/linalg.rs",
       "type": "imports",
@@ -2742,13 +2705,6 @@
       "type": "imports",
       "direction": "forward",
       "weight": 0.7
-    },
-    {
-      "source": "function:crates/sheaf-core/src/persistent_homology.rs:compute_vr_persistent_homology",
-      "target": "function:crates/sheaf-core/src/persistent_homology.rs:test_vr_persistent_homology_distinguishes_cyclic_trap_from_linear_chain",
-      "type": "tested_by",
-      "direction": "forward",
-      "weight": 0.5
     }
   ],
   "layers": [
@@ -2782,7 +2738,6 @@
         "file:lean/NeuraleseVerify/Basic.lean",
         "file:lean/NeuraleseVerify/SheafCohomology.lean",
         "config:lean/lakefile.toml",
-        "config:lean/lake-manifest.json",
         "document:lean/README.md"
       ]
     },
