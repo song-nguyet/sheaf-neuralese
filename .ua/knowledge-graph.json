@@ -1,0 +1,2968 @@
+{
+  "version": "1.0.0",
+  "analysis": {
+    "version": 1,
+    "runId": "da59d928-479e-479a-b8fc-6664e443350c",
+    "status": "complete",
+    "expectedFiles": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/release_matrix_and_pdf.yml",
+      ".zenodo.json",
+      "CITATION.cff",
+      "Cargo.toml",
+      "README.md",
+      "artifacts/sheaf_telemetry.json",
+      "codemeta.json",
+      "crates/sheaf-cli/Cargo.toml",
+      "crates/sheaf-cli/src/main.rs",
+      "crates/sheaf-cli/tests/claim_scope.rs",
+      "crates/sheaf-core/Cargo.toml",
+      "crates/sheaf-core/src/lib.rs",
+      "crates/sheaf-core/src/linalg.rs",
+      "crates/sheaf-core/src/persistent_homology.rs",
+      "crates/sheaf-core/src/procrustes_learner.rs",
+      "crates/sheaf-core/src/sheaf_hodge.rs",
+      "docs/explained.html",
+      "docs/index.html",
+      "docs/sheaf_kernels.wasm",
+      "lean/NeuraleseVerify.lean",
+      "lean/NeuraleseVerify/Basic.lean",
+      "lean/NeuraleseVerify/SheafCohomology.lean",
+      "lean/README.md",
+      "lean/lake-manifest.json",
+      "lean/lakefile.toml",
+      "paper/main_sheaf_neuralese.tex",
+      "scripts/render_sheaf_telemetry.py",
+      "wasm/sheaf_kernels.c"
+    ],
+    "completedFiles": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/release_matrix_and_pdf.yml",
+      ".zenodo.json",
+      "CITATION.cff",
+      "Cargo.toml",
+      "README.md",
+      "artifacts/sheaf_telemetry.json",
+      "codemeta.json",
+      "crates/sheaf-cli/Cargo.toml",
+      "crates/sheaf-cli/src/main.rs",
+      "crates/sheaf-cli/tests/claim_scope.rs",
+      "crates/sheaf-core/Cargo.toml",
+      "crates/sheaf-core/src/lib.rs",
+      "crates/sheaf-core/src/linalg.rs",
+      "crates/sheaf-core/src/persistent_homology.rs",
+      "crates/sheaf-core/src/procrustes_learner.rs",
+      "crates/sheaf-core/src/sheaf_hodge.rs",
+      "docs/explained.html",
+      "docs/index.html",
+      "docs/sheaf_kernels.wasm",
+      "lean/NeuraleseVerify.lean",
+      "lean/NeuraleseVerify/Basic.lean",
+      "lean/NeuraleseVerify/SheafCohomology.lean",
+      "lean/README.md",
+      "lean/lake-manifest.json",
+      "lean/lakefile.toml",
+      "paper/main_sheaf_neuralese.tex",
+      "scripts/render_sheaf_telemetry.py",
+      "wasm/sheaf_kernels.c"
+    ],
+    "failures": []
+  },
+  "project": {
+    "name": "sheaf-neuralese",
+    "languages": [
+      "c",
+      "cff",
+      "html",
+      "json",
+      "lean",
+      "markdown",
+      "python",
+      "rust",
+      "tex",
+      "toml",
+      "wasm",
+      "yaml"
+    ],
+    "frameworks": [
+      "GitHub Actions"
+    ],
+    "description": "Engine đại số tô-pô và hình học vi phân bằng Rust (zero external crates) cho cellular sheaf cohomology, Sheaf Laplacian O(d), phân rã Hodge rời rạc và persistent homology trên F2 nhằm phát hiện nghịch lý/toàn cục bất nhất quán trong bầy AI tiềm ẩn, kèm CLI, xác minh Lean, kernel WASM và tài liệu giải thích.",
+    "analyzedAt": "2027-01-01T06:22:09.195Z",
+    "gitCommitHash": "a6ccb880856f6ed5d36c7facb1436d760859c07c"
+  },
+  "nodes": [
+    {
+      "id": "file:crates/sheaf-core/src/linalg.rs",
+      "type": "file",
+      "name": "linalg.rs",
+      "filePath": "crates/sheaf-core/src/linalg.rs",
+      "summary": "Cung cấp đại số tuyến tính mật độ bằng Rust không phụ thuộc crate bên ngoài: bộ giải trị riêng Jacobi cho ma trận đối xứng, phép nhân ma trận/ma trận–vectơ, chuyển vị và phép chiếu trực giao lên miền của toán tử PSD.",
+      "tags": [
+        "đại-số-tuyến-tính",
+        "jacobi",
+        "eigensolver",
+        "zero-dependency",
+        "utility"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Mọi ma trận được biểu diễn bằng Vec<f64> dạng phẳng row-major; vectơ riêng cũng lưu row-major với cột k tương ứng eigenvalues[k] đã sắp xếp tăng dần."
+    },
+    {
+      "id": "function:crates/sheaf-core/src/linalg.rs:jacobi_symmetric_eigen",
+      "type": "function",
+      "name": "jacobi_symmetric_eigen",
+      "filePath": "crates/sheaf-core/src/linalg.rs",
+      "lineRange": [
+        7,
+        86
+      ],
+      "summary": "Tính toàn bộ trị riêng và vectơ riêng trực chuẩn của ma trận đối xứng thực n×n bằng phép quay Jacobi tuần hoàn, trả về trị riêng sắp xếp tăng dần và vectơ riêng dạng phẳng.",
+      "tags": [
+        "eigensolver",
+        "jacobi",
+        "symmetric-matrix",
+        "numerical",
+        "linear-algebra"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:crates/sheaf-core/src/linalg.rs:matmul",
+      "type": "function",
+      "name": "matmul",
+      "filePath": "crates/sheaf-core/src/linalg.rs",
+      "lineRange": [
+        89,
+        105
+      ],
+      "summary": "Thực hiện phép nhân ma trận C = A·B cho A kích thước [m×k] và B [k×n], bỏ qua nhanh các phần tử của A bằng 0.",
+      "tags": [
+        "matrix-multiplication",
+        "dense-matrix",
+        "linear-algebra",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/sheaf-core/src/linalg.rs:transpose",
+      "type": "function",
+      "name": "transpose",
+      "filePath": "crates/sheaf-core/src/linalg.rs",
+      "lineRange": [
+        108,
+        117
+      ],
+      "summary": "Tạo ma trận chuyển vị Aᵀ kích thước [n×m] từ ma trận A kích thước [m×n] lưu dạng mảng phẳng row-major.",
+      "tags": [
+        "transpose",
+        "matrix",
+        "linear-algebra",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/sheaf-core/src/linalg.rs:matvec",
+      "type": "function",
+      "name": "matvec",
+      "filePath": "crates/sheaf-core/src/linalg.rs",
+      "lineRange": [
+        120,
+        132
+      ],
+      "summary": "Tính tích ma trận–vectơ y = A·x cho ma trận A kích thước [m×n] và vectơ x độ dài n.",
+      "tags": [
+        "matrix-vector",
+        "linear-algebra",
+        "dense-matrix",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/sheaf-core/src/linalg.rs:project_onto_psd_range",
+      "type": "function",
+      "name": "project_onto_psd_range",
+      "filePath": "crates/sheaf-core/src/linalg.rs",
+      "lineRange": [
+        136,
+        153
+      ],
+      "summary": "Chiếu trực giao vectơ y lên miền ảnh của toán tử PSD thông qua phân rã trị riêng Jacobi, giữ các thành phần có trị riêng vượt ngưỡng tol và trả về kèm hạng của miền ảnh.",
+      "tags": [
+        "projection",
+        "pseudoinverse",
+        "psd",
+        "linear-algebra"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/sheaf-core/src/linalg.rs:dot",
+      "type": "function",
+      "name": "dot",
+      "filePath": "crates/sheaf-core/src/linalg.rs",
+      "lineRange": [
+        155,
+        157
+      ],
+      "summary": "Tính tích vô hướng của hai vectơ bằng phép zip và tổng các tích thành phần tương ứng.",
+      "tags": [
+        "dot-product",
+        "vector",
+        "linear-algebra",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/sheaf-core/src/linalg.rs:norm_sq",
+      "type": "function",
+      "name": "norm_sq",
+      "filePath": "crates/sheaf-core/src/linalg.rs",
+      "lineRange": [
+        159,
+        161
+      ],
+      "summary": "Tính bình phương chuẩn Euclid của vectơ bằng cách gọi hàm dot với chính vectơ đó.",
+      "tags": [
+        "norm",
+        "vector",
+        "linear-algebra",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:crates/sheaf-core/src/procrustes_learner.rs",
+      "type": "file",
+      "name": "procrustes_learner.rs",
+      "filePath": "crates/sheaf-core/src/procrustes_learner.rs",
+      "summary": "Học ma trận vận chuyển trực giao Q ∈ O(d) từ dữ liệu ghép cặp giữa hai agent bằng phân rã cực Procrustes, kèm kiểm thử khôi phục chính xác ma trận kết nối O(3).",
+      "tags": [
+        "procrustes",
+        "orthogonal-group",
+        "sheaf-transport",
+        "polar-decomposition",
+        "zero-dependency"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Dùng công thức Q = M(MᵀM)^(-1/2) với M = X_vᵀX_u; nghịch đảo căn bậc hai được tái tạo từ trị riêng Jacobi và kẹp ngưỡng 1e-12 để tránh chia cho 0."
+    },
+    {
+      "id": "function:crates/sheaf-core/src/procrustes_learner.rs:learn_orthogonal_transport_od",
+      "type": "function",
+      "name": "learn_orthogonal_transport_od",
+      "filePath": "crates/sheaf-core/src/procrustes_learner.rs",
+      "lineRange": [
+        10,
+        30
+      ],
+      "summary": "Giải bài toán Orthogonal Procrustes min_{Q∈O(d)} ||X_u Qᵀ − X_v||_F² qua phân rã cực Q = M(MᵀM)^(-1/2), trả về ma trận Q kích thước [d×d] dạng phẳng.",
+      "tags": [
+        "procrustes",
+        "polar-decomposition",
+        "orthogonal-group",
+        "sheaf-transport"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/sheaf-core/src/procrustes_learner.rs:test_polar_procrustes_recovers_exact_od_connection_transport",
+      "type": "function",
+      "name": "test_polar_procrustes_recovers_exact_od_connection_transport",
+      "filePath": "crates/sheaf-core/src/procrustes_learner.rs",
+      "lineRange": [
+        38,
+        60
+      ],
+      "summary": "Kiểm thử đơn vị xác nhận learner khôi phục chính xác ma trận O(3) gồm phép quay 2D và phép phản xạ với sai số dưới 1e-10.",
+      "tags": [
+        "test",
+        "procrustes",
+        "orthogonal-group",
+        "unit-test"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "type": "file",
+      "name": "sheaf_hodge.rs",
+      "filePath": "crates/sheaf-core/src/sheaf_hodge.rs",
+      "summary": "Cài đặt lõi đại số tô-pô của bầy: cellular sheaf có stalk O(d), toán tử đối biên δ₀/δ₁, Sheaf Laplacian, phân rã Hodge rời rạc của 1-cochain, kiểm toán phổ phát hiện nghịch lý holonomy và giải phẫu cắt cạnh nghịch lý.",
+      "tags": [
+        "sheaf-cohomology",
+        "hodge-decomposition",
+        "holonomy",
+        "paradox-detection",
+        "topology",
+        "tested"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Ma trận lưu row-major dạng Vec<f64>; các struct dữ liệu công khai và phương thức của CellularSheaf thao tác trên toán tử δ₀, δ₁. Kiểm thử dựng vòng 4 agent phẳng và vòng xoắn SO(2) 45° để chứng minh H⁰ sụp về 0."
+    },
+    {
+      "id": "class:crates/sheaf-core/src/sheaf_hodge.rs:SheafEdge",
+      "type": "class",
+      "name": "SheafEdge",
+      "filePath": "crates/sheaf-core/src/sheaf_hodge.rs",
+      "lineRange": [
+        9,
+        16
+      ],
+      "summary": "Mô tả một cạnh của cellular sheaf gồm chỉ số hai đỉnh u, v và hai ánh xạ hạn chế tuyến tính/trực giao r_u, r_v kích thước stalk_dim×stalk_dim.",
+      "tags": [
+        "data-model",
+        "sheaf",
+        "edge",
+        "restriction-map"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:crates/sheaf-core/src/sheaf_hodge.rs:SheafTriangle",
+      "type": "class",
+      "name": "SheafTriangle",
+      "filePath": "crates/sheaf-core/src/sheaf_hodge.rs",
+      "lineRange": [
+        19,
+        27
+      ],
+      "summary": "Mô tả một 2-cell tam giác tham chiếu ba cạnh e_uv, e_vw, e_uw kèm dấu định hướng dùng để dựng toán tử δ₁.",
+      "tags": [
+        "data-model",
+        "simplicial-complex",
+        "triangle",
+        "cochain"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:crates/sheaf-core/src/sheaf_hodge.rs:CellularSheaf",
+      "type": "class",
+      "name": "CellularSheaf",
+      "filePath": "crates/sheaf-core/src/sheaf_hodge.rs",
+      "lineRange": [
+        30,
+        35
+      ],
+      "summary": "Cấu trúc cellular sheaf trên đồ thị gồm số đỉnh, số chiều stalk, danh sách cạnh và tam giác; triển khai dựng δ₀/δ₁, Sheaf Laplacian, kiểm toán phổ, phân rã Hodge và loại bỏ cạnh nghịch lý.",
+      "tags": [
+        "data-model",
+        "cellular-sheaf",
+        "core-structure",
+        "graph"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:crates/sheaf-core/src/sheaf_hodge.rs:HodgeDecomposition",
+      "type": "class",
+      "name": "HodgeDecomposition",
+      "filePath": "crates/sheaf-core/src/sheaf_hodge.rs",
+      "lineRange": [
+        38,
+        47
+      ],
+      "summary": "Kết quả phân rã Hodge của 1-cochain thành ba thành phần trực giao exact, coexact, harmonic kèm năng lượng từng phần, sai số trực giao cực đại và số chiều Betti bậc 1.",
+      "tags": [
+        "data-model",
+        "hodge-decomposition",
+        "cohomology",
+        "result"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:crates/sheaf-core/src/sheaf_hodge.rs:SheafSpectralAudit",
+      "type": "class",
+      "name": "SheafSpectralAudit",
+      "filePath": "crates/sheaf-core/src/sheaf_hodge.rs",
+      "lineRange": [
+        50,
+        58
+      ],
+      "summary": "Kết quả kiểm toán phổ của sheaf: kích thước C⁰/C¹, số chiều H⁰, chỉ số bất mãn holonomy η = λ_min(L_F), trị riêng lớn nhất, sai lệch δ₁δ₀ và cờ nhất quán toàn cục.",
+      "tags": [
+        "data-model",
+        "spectral-audit",
+        "holonomy",
+        "result"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:crates/sheaf-core/src/sheaf_hodge.rs:ParadoxResolutionReport",
+      "type": "class",
+      "name": "ParadoxResolutionReport",
+      "filePath": "crates/sheaf-core/src/sheaf_hodge.rs",
+      "lineRange": [
+        61,
+        69
+      ],
+      "summary": "Báo cáo khuếch tán nhiệt và cắt cạnh nghịch lý: η và năng lượng dư trước/sau khi cắt, chỉ số cùng hai đầu cạnh bị loại, và số chiều H⁰ sau sửa chữa.",
+      "tags": [
+        "data-model",
+        "paradox-resolution",
+        "excision",
+        "result"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/sheaf-core/src/sheaf_hodge.rs:rotation_2d_embedded",
+      "type": "function",
+      "name": "rotation_2d_embedded",
+      "filePath": "crates/sheaf-core/src/sheaf_hodge.rs",
+      "lineRange": [
+        72,
+        85
+      ],
+      "summary": "Tạo ma trận quay SO(2) góc theta nhúng vào không gian d×d trên mặt phẳng tọa độ (0,1), giữ nguyên các trục còn lại.",
+      "tags": [
+        "rotation-matrix",
+        "so2",
+        "orthogonal-group",
+        "matrix-builder"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/sheaf-core/src/sheaf_hodge.rs:mobius_flip_matrix",
+      "type": "function",
+      "name": "mobius_flip_matrix",
+      "filePath": "crates/sheaf-core/src/sheaf_hodge.rs",
+      "lineRange": [
+        88,
+        95
+      ],
+      "summary": "Tạo ma trận phản xạ/Möbius lật dấu trục 0 trong O(d), dùng tạo holonomy không tầm thường cho sheaf không định hướng được.",
+      "tags": [
+        "reflection",
+        "mobius",
+        "orthogonal-group",
+        "matrix-builder"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/sheaf-core/src/sheaf_hodge.rs:identity_matrix",
+      "type": "function",
+      "name": "identity_matrix",
+      "filePath": "crates/sheaf-core/src/sheaf_hodge.rs",
+      "lineRange": [
+        97,
+        103
+      ],
+      "summary": "Khởi tạo ma trận đơn vị d×d dạng mảng phẳng row-major.",
+      "tags": [
+        "identity-matrix",
+        "matrix-builder",
+        "utility",
+        "linear-algebra"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/sheaf-core/src/sheaf_hodge.rs:build_delta0",
+      "type": "function",
+      "name": "build_delta0",
+      "filePath": "crates/sheaf-core/src/sheaf_hodge.rs",
+      "lineRange": [
+        108,
+        126
+      ],
+      "summary": "Dựng toán tử đối biên bậc 0 δ₀: C⁰ → C¹ kích thước [|E|·d × |V|·d] với (δ₀x)_e = R_u x_u − R_v x_v từ các ánh xạ hạn chế của từng cạnh.",
+      "tags": [
+        "coboundary",
+        "boundary-operator",
+        "sheaf",
+        "cochain-complex"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/sheaf-core/src/sheaf_hodge.rs:build_delta1",
+      "type": "function",
+      "name": "build_delta1",
+      "filePath": "crates/sheaf-core/src/sheaf_hodge.rs",
+      "lineRange": [
+        130,
+        145
+      ],
+      "summary": "Dựng toán tử đối biên bậc 1 δ₁: C¹ → C² kích thước [|F|·d × |E|·d] trên các tam giác với dấu định hướng và ánh xạ đồng nhất giữa các cạnh.",
+      "tags": [
+        "coboundary",
+        "simplicial-complex",
+        "triangle",
+        "cochain-complex"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/sheaf-core/src/sheaf_hodge.rs:build_sheaf_laplacian",
+      "type": "function",
+      "name": "build_sheaf_laplacian",
+      "filePath": "crates/sheaf-core/src/sheaf_hodge.rs",
+      "lineRange": [
+        148,
+        155
+      ],
+      "summary": "Tính Sheaf Laplacian bậc 0 L_F = δ₀ᵀδ₀ kích thước [|V|·d × |V|·d] bằng chuyển vị và nhân ma trận.",
+      "tags": [
+        "sheaf-laplacian",
+        "laplacian",
+        "operator",
+        "linear-algebra"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/sheaf-core/src/sheaf_hodge.rs:spectral_audit",
+      "type": "function",
+      "name": "spectral_audit",
+      "filePath": "crates/sheaf-core/src/sheaf_hodge.rs",
+      "lineRange": [
+        159,
+        191
+      ],
+      "summary": "Chạy kiểm toán phổ đầy đủ: đường chéo hóa L_F để đếm số chiều H⁰, lấy η = λ_min, ghi nhận trị riêng cực đại và kiểm tra δ₁δ₀ ≈ 0 cùng cờ nhất quán toàn cục.",
+      "tags": [
+        "spectral-audit",
+        "holonomy",
+        "h0-cohomology",
+        "diagnostics"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:crates/sheaf-core/src/sheaf_hodge.rs:hodge_decompose_1cochain",
+      "type": "function",
+      "name": "hodge_decompose_1cochain",
+      "filePath": "crates/sheaf-core/src/sheaf_hodge.rs",
+      "lineRange": [
+        195,
+        244
+      ],
+      "summary": "Phân rã chính xác 1-cochain y thành thành phần exact trong im(δ₀), coexact trong im(δ₁ᵀ) và harmonic trong ker(Δ₁) = H¹, đồng thời đo năng lượng, độ trực giao và số chiều Betti bậc 1.",
+      "tags": [
+        "hodge-decomposition",
+        "cohomology",
+        "harmonic",
+        "orthogonality"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:crates/sheaf-core/src/sheaf_hodge.rs:diffuse_and_excise_paradox",
+      "type": "function",
+      "name": "diffuse_and_excise_paradox",
+      "filePath": "crates/sheaf-core/src/sheaf_hodge.rs",
+      "lineRange": [
+        248,
+        324
+      ],
+      "summary": "Lan truyền nhiệt sheaf x_{t+1} = x_t − αL_Fx_t có chuẩn hóa, đo ứng suất đối biên theo từng cạnh, cắt bỏ cạnh nghịch lý nhất rồi kiểm chứng η và năng lượng dư giảm sau sửa chữa.",
+      "tags": [
+        "heat-diffusion",
+        "paradox-resolution",
+        "excision",
+        "sheaf-laplacian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:crates/sheaf-core/src/sheaf_hodge.rs:test_flat_sheaf_vs_mobius_holonomy_paradox_and_surgical_excision",
+      "type": "function",
+      "name": "test_flat_sheaf_vs_mobius_holonomy_paradox_and_surgical_excision",
+      "filePath": "crates/sheaf-core/src/sheaf_hodge.rs",
+      "lineRange": [
+        332,
+        381
+      ],
+      "summary": "Kiểm thử đơn vị so sánh vòng 4 agent phẳng (H⁰ = 2, η = 0) với vòng xoắn SO(2) có tổng monodromy 180° (H⁰ = 0) và xác nhận cắt cạnh nghịch lý khôi phục nhất quán toàn cục.",
+      "tags": [
+        "test",
+        "holonomy",
+        "paradox-resolution",
+        "unit-test"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:crates/sheaf-core/src/sheaf_hodge.rs:test_hodge_decomposition_orthogonality_and_h1_hole_detection",
+      "type": "function",
+      "name": "test_hodge_decomposition_orthogonality_and_h1_hole_detection",
+      "filePath": "crates/sheaf-core/src/sheaf_hodge.rs",
+      "lineRange": [
+        384,
+        427
+      ],
+      "summary": "Kiểm thử đơn vị trên phức tam giác đầy đủ nối với lỗ tứ giác rỗng để xác nhận δ₁δ₀ = 0, tính trực giao của phân rã Hodge, Betti₁ = 1 và bảo toàn năng lượng Pythagore.",
+      "tags": [
+        "test",
+        "hodge-decomposition",
+        "h1-cohomology",
+        "unit-test"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "pipeline:.github/workflows/ci.yml",
+      "type": "pipeline",
+      "name": "ci.yml",
+      "filePath": ".github/workflows/ci.yml",
+      "summary": "GitHub Actions CI chạy toàn bộ kiểm thử Rust không phụ thuộc ngoài và trung tâm hình học tô-pô của sheaf, build bản release của sheaf-cli, chạy lệnh verify-all để sinh telemetry, rồi đối chiếu các artifact JSON với bản đã commit để chặn trôi lệch ngoài trường thời gian.",
+      "tags": [
+        "ci-cd",
+        "rust",
+        "testing",
+        "telemetry",
+        "verification"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Workflow YAML một job dùng script Python nhúng để so sánh sâu các cấu trúc JSON với dung sai tương đối 1e-4 và tuyệt đối 1e-6."
+    },
+    {
+      "id": "pipeline:.github/workflows/release_matrix_and_pdf.yml",
+      "type": "pipeline",
+      "name": "release_matrix_and_pdf.yml",
+      "filePath": ".github/workflows/release_matrix_and_pdf.yml",
+      "summary": "Workflow GitHub Actions phát hành đa nền tảng: biên dịch bài báo LaTeX bằng Tectonic, đính kèm PDF và kernel WASM vào release, đồng thời build ma trận binary native sheaf-cli cho Linux, macOS ARM64 và Windows rồi tải lên GitHub Release.",
+      "tags": [
+        "ci-cd",
+        "release",
+        "cross-platform",
+        "latex",
+        "wasm"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Ma trận build dùng include với target triple và tên asset khác nhau, kích hoạt trên push main, sự kiện release và workflow_dispatch."
+    },
+    {
+      "id": "config:.zenodo.json",
+      "type": "config",
+      "name": ".zenodo.json",
+      "filePath": ".zenodo.json",
+      "summary": "Siêu dữ liệu lưu trữ Zenodo cho bản phát hành v2.0.0 của sheaf-neuralese, mô tả phần mềm, giấy phép MIT, từ khóa, tác giả và các định danh liên quan (CLAIMS.md, ROADMAP.md).",
+      "tags": [
+        "configuration",
+        "metadata",
+        "zenodo",
+        "archival",
+        "documentation"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Tệp JSON theo schema lưu trữ Zenodo, với trường notes ghi rõ trạng thái bằng chứng (đo lường C10 trên chu trình 3 LLM tổng hợp) và giới hạn của chỉ số."
+    },
+    {
+      "id": "config:Cargo.toml",
+      "type": "config",
+      "name": "Cargo.toml",
+      "filePath": "Cargo.toml",
+      "summary": "Cấu hình workspace Cargo gốc khai báo hai crate thành viên sheaf-core và sheaf-cli cùng cấu hình profile release tối ưu (opt-level 3, LTO, codegen-units 1).",
+      "tags": [
+        "configuration",
+        "cargo",
+        "workspace",
+        "rust",
+        "build-system"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Workspace Cargo với resolver 2; profile.release bật LTO và một codegen unit để tạo nhị phân tối ưu."
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Tài liệu tổng quan dự án giới thiệu engine đại số tô-pô bằng Rust (Sheaf Laplacian O(d), phân rã Hodge rời rạc, đồng điều bền vững F2), tính năng mới v2.0.0, hướng dẫn nhanh và phần giải thích chi tiết bằng tiếng Việt.",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "overview",
+        "bilingual",
+        "quickstart"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "README song ngữ Anh–Việt có công thức toán LaTeX, huy hiệu CI và liên kết tới explainer, paper PDF và bản phát hành Zenodo."
+    },
+    {
+      "id": "config:codemeta.json",
+      "type": "config",
+      "name": "codemeta.json",
+      "filePath": "codemeta.json",
+      "summary": "Siêu dữ liệu phần mềm theo chuẩn CodeMeta 2.0 của sheaf-neuralese, mô tả tên, phiên bản 2.0.0, giấy phép MIT, kho mã nguồn, ngôn ngữ lập trình và tác giả.",
+      "tags": [
+        "configuration",
+        "metadata",
+        "codemeta",
+        "schema",
+        "documentation"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Tuân theo JSON-LD codemeta-2.0 với liên kết tới CLAIMS.md và REPRO.md."
+    },
+    {
+      "id": "document:lean/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "lean/README.md",
+      "summary": "Tài liệu hướng dẫn xác minh Lean 4 cho phần lõi đại số của sheaf-neuralese: liệt kê các tệp mô hình, cách chạy `lake build`, các tên định lý chính và giới hạn phạm vi của mô hình đại số rút gọn.",
+      "tags": [
+        "documentation",
+        "lean",
+        "verification",
+        "entry-point"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Tài liệu Markdown tiếng Anh với 5 mục, liệt kê tên định lý Lean và lưu ý chỉ dùng axiom chuẩn (propext, Classical.choice, Quot.sound), không có sorry hay axiom tùy chỉnh."
+    },
+    {
+      "id": "config:lean/lake-manifest.json",
+      "type": "config",
+      "name": "lake-manifest.json",
+      "filePath": "lean/lake-manifest.json",
+      "summary": "Manifest của Lake ghi nhận phiên bản định dạng 1.3.0, thư mục gói `.lake/packages`, danh sách gói phụ thuộc rỗng và tên gói `neuralese-lean-sheaf_neuralese`, cho biết dự án Lean không kéo thêm gói ngoài nào.",
+      "tags": [
+        "configuration",
+        "lean",
+        "lake",
+        "build-system"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Manifest JSON do Lake sinh ra; `packages` rỗng nghĩa là mô hình chỉ dựa vào thư viện chuẩn của Lean 4."
+    },
+    {
+      "id": "config:lean/lakefile.toml",
+      "type": "config",
+      "name": "lakefile.toml",
+      "filePath": "lean/lakefile.toml",
+      "summary": "Cấu hình build Lake khai báo gói `neuralese-lean-sheaf_neuralese` phiên bản 1.0.0, target mặc định `NeuraleseVerify` và một `lean_lib` cùng tên để biên dịch thư viện chứng minh Lean.",
+      "tags": [
+        "configuration",
+        "lean",
+        "lake",
+        "build-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:CITATION.cff",
+      "type": "file",
+      "name": "CITATION.cff",
+      "filePath": "CITATION.cff",
+      "summary": "Tệp trích dẫn theo định dạng Citation File Format (CFF) 1.2.0 cho Sheaf-Neuralese v2.0.0: tiêu đề, tác giả, giấy phép MIT, từ khóa nghiên cứu và DOI Zenodo của dự án.",
+      "tags": [
+        "configuration",
+        "metadata",
+        "citation",
+        "cff",
+        "archival"
+      ],
+      "complexity": "simple",
+      "languageNotes": "YAML CFF 1.2.0 với tác giả là tổ chức (alias thay vì họ/tên cá nhân) và các giá trị URL/repository-code/DOI cùng ngày phát hành 2026-12-14."
+    },
+    {
+      "id": "config:artifacts/sheaf_telemetry.json",
+      "type": "config",
+      "name": "sheaf_telemetry.json",
+      "filePath": "artifacts/sheaf_telemetry.json",
+      "summary": "Telemetry JSON đã commit do CLI sinh ra: ghi lại runtime_ms và các số đo của ba thí nghiệm tổng hợp (đối đồng điều bó tế bào 5-agent, phân rã Hodge rời rạc, đồng điều bền vững F2 Vietoris-Rips) kèm trường claim_scope khai báo rõ chúng là fixture tổng hợp, không phải đo lường trên LLM.",
+      "tags": [
+        "configuration",
+        "telemetry",
+        "artifact",
+        "cohomology",
+        "persistent-homology"
+      ],
+      "complexity": "simple",
+      "languageNotes": "JSON 30 dòng với 6 khóa cấp cao; các giá trị năng lượng/đối chứng dùng 6–14 chữ số thập phân và claim_scope được test claim_scope.rs kiểm tra nguyên văn."
+    },
+    {
+      "id": "config:crates/sheaf-cli/Cargo.toml",
+      "type": "config",
+      "name": "Cargo.toml",
+      "filePath": "crates/sheaf-cli/Cargo.toml",
+      "summary": "Cấu hình crate nhị phân sheaf-cli phiên bản 2.0.0, trỏ binary tới src/main.rs và phụ thuộc path vào crate sheaf-core cục bộ.",
+      "tags": [
+        "configuration",
+        "cargo",
+        "rust",
+        "build-system",
+        "cli"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Cargo manifest không có dependency ngoài nào ngoài crate nội bộ sheaf-core qua đường dẫn tương đối ../sheaf-core."
+    },
+    {
+      "id": "file:crates/sheaf-cli/src/main.rs",
+      "type": "file",
+      "name": "main.rs",
+      "filePath": "crates/sheaf-cli/src/main.rs",
+      "summary": "Điểm vào CLI sheaf-cli: chạy toàn bộ kịch bản xác minh tổng hợp — kiểm toán phổ bó tế bào phẳng và xoắn Möbius, cắt cạnh nghịch lý bằng khuếch tán nhiệt, phân rã Hodge 1-cochain, và đồng điều bền vững F2 Vietoris-Rips trên vòng tròn so với chuỗi tiến triển — rồi ghi báo cáo JSON ra sheaf_telemetry.json.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "rust",
+        "verification",
+        "telemetry",
+        "tested"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Một hàm xác minh lớn (~118 dòng) dựng các bó tế bào và đường đi tổng hợp bằng lập trình hàm (map/collect) và tự định dạng chuỗi JSON bằng format! thay vì dùng serializer."
+    },
+    {
+      "id": "function:crates/sheaf-cli/src/main.rs:run_full_verification",
+      "type": "function",
+      "name": "run_full_verification",
+      "filePath": "crates/sheaf-cli/src/main.rs",
+      "lineRange": [
+        11,
+        128
+      ],
+      "summary": "Chạy ba thí nghiệm tổng hợp trên sheaf-core (audit phổ phẳng/xoắn, cắt nghịch lý, phân rã Hodge, VR persistent homology), định dạng báo cáo JSON kèm runtime và ghi ra <out_dir>/sheaf_telemetry.json; trả về lỗi chuỗi nếu tạo thư mục hoặc ghi tệp thất bại.",
+      "tags": [
+        "verification",
+        "telemetry",
+        "orchestration",
+        "serialization"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Gọi lại spectral_audit, diffuse_and_excise_paradox, hodge_decompose_1cochain và compute_vr_persistent_homology; thời gian đo bằng Instant và JSON tự ghép bằng format! với bộ định dạng {:.12}/{:.6}/{:.14}."
+    },
+    {
+      "id": "function:crates/sheaf-cli/src/main.rs:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "crates/sheaf-cli/src/main.rs",
+      "lineRange": [
+        130,
+        140
+      ],
+      "summary": "Phân tích đối số dòng lệnh (lấy thư mục đầu ra ở vị trí thứ hai, mặc định là `artifacts`), gọi run_full_verification và thoát với mã 1 khi lỗi.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "argument-parsing",
+        "error-handling"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Bỏ qua tên tiểu lệnh (args[1]) và chỉ dùng args.get(2) cho thư mục đầu ra; không có thư viện clap nào được dùng."
+    },
+    {
+      "id": "file:crates/sheaf-cli/tests/claim_scope.rs",
+      "type": "file",
+      "name": "claim_scope.rs",
+      "filePath": "crates/sheaf-cli/tests/claim_scope.rs",
+      "summary": "Integration test đảm bảo telemetry đã commit (artifacts/sheaf_telemetry.json) tồn tại, đọc được và chứa nguyên văn trường claim_scope khai báo rằng các con số là từ fixture tổng hợp chứ không phải đo lường LLM.",
+      "tags": [
+        "test",
+        "integration-test",
+        "claim-scope",
+        "telemetry"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Test Rust không phụ thuộc ngoài, dùng env!(\"CARGO_MANIFEST_DIR\") để định vị artifact theo đường dẫn tương đối ../../artifacts/ và assert! trên chuỗi JSON thô."
+    },
+    {
+      "id": "function:crates/sheaf-cli/tests/claim_scope.rs:telemetry_discloses_synthetic_fixture_scope",
+      "type": "function",
+      "name": "telemetry_discloses_synthetic_fixture_scope",
+      "filePath": "crates/sheaf-cli/tests/claim_scope.rs",
+      "lineRange": [
+        5,
+        10
+      ],
+      "summary": "Đọc artifacts/sheaf_telemetry.json và khẳng định chuỗi chứa claim_scope \"synthetic_5_agent_o3_mobius_hodge_and_f2_vr_fixtures_not_llm_measurements\" để chặn việc ghi đè artifact làm mất phạm vi tuyên bố.",
+      "tags": [
+        "test",
+        "claim-scope",
+        "assertion",
+        "artifact-guard"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Test nhỏ nhất của repo: chỉ gọi fs::read_to_string + assert!(text.contains(...)), không phân tích cú pháp JSON."
+    },
+    {
+      "id": "config:crates/sheaf-core/Cargo.toml",
+      "type": "config",
+      "name": "Cargo.toml",
+      "filePath": "crates/sheaf-core/Cargo.toml",
+      "summary": "Cấu hình crate thư viện sheaf-core phiên bản 2.0.0: thư viện zero-dependency với entry point src/lib.rs, chứa lõi đại số tô-pô, Laplacian kết nối O(d), phân rã Hodge và đồng điều bền vững F2.",
+      "tags": [
+        "configuration",
+        "cargo",
+        "rust",
+        "library",
+        "build-system"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Không có mục [dependencies], khẳng định tính chất zero external crates của lõi."
+    },
+    {
+      "id": "file:crates/sheaf-core/src/lib.rs",
+      "type": "file",
+      "name": "lib.rs",
+      "filePath": "crates/sheaf-core/src/lib.rs",
+      "summary": "Gốc crate thư viện sheaf-core: tái xuất bốn mô-đun linalg (đại số tuyến tính, bộ giải Jacobi), sheaf_hodge (bó tế bào, Laplacian bó, phân rã Hodge), persistent_homology (VR persistent homology trên F2) và procrustes_learner (học vận chuyển trực giao O(d)).",
+      "tags": [
+        "entry-point",
+        "barrel",
+        "rust",
+        "module"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Tệp barrel 4 dòng chỉ gồm bốn khai báo `pub mod`; các import nội bộ được trích xuất thành importCount 4 nên hợp nhất sẽ sinh các cạnh imports."
+    },
+    {
+      "id": "file:crates/sheaf-core/src/persistent_homology.rs",
+      "type": "file",
+      "name": "persistent_homology.rs",
+      "filePath": "crates/sheaf-core/src/persistent_homology.rs",
+      "summary": "Hiện thực đồng điều bền vững Vietoris-Rips chính xác trên F2 cho phức 2-simplex (lọc theo bán kính, tương đương tuyến tính của các cột biên mod 2) để phát hiện bẫy suy luận lặp vòng tròn H1 so với chuỗi tiến triển H0.",
+      "tags": [
+        "persistent-homology",
+        "algebraic-topology",
+        "f2",
+        "vietoris-rips",
+        "tested"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Thu gọn cột biên bằng XOR trên vectơ chỉ số hàng đã sắp thay vì ma trận đầy đủ; các khoảng H1 sống quá max_radius nhận death = f64::INFINITY và được kẹp qua lifetime(cap_radius)."
+    },
+    {
+      "id": "class:crates/sheaf-core/src/persistent_homology.rs:PersistenceInterval",
+      "type": "class",
+      "name": "PersistenceInterval",
+      "filePath": "crates/sheaf-core/src/persistent_homology.rs",
+      "lineRange": [
+        5,
+        9
+      ],
+      "summary": "Khoảng bền vững [birth, death) của một lớp đồng điều cùng chiều của nó, với death = f64::INFINITY đánh dấu lớp thiết yếu còn sống tới hết lọc.",
+      "tags": [
+        "data-model",
+        "persistence",
+        "interval"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Struct nhỏ bốn trường công khai; phương thức lifetime nằm trong impl liền sau."
+    },
+    {
+      "id": "function:crates/sheaf-core/src/persistent_homology.rs:lifetime",
+      "type": "function",
+      "name": "lifetime",
+      "filePath": "crates/sheaf-core/src/persistent_homology.rs",
+      "lineRange": [
+        12,
+        19
+      ],
+      "summary": "Tính độ dài sống của khoảng bền vững: thay death vô hạn bằng cap_radius rồi trả về max(death_eff - birth, 0).",
+      "tags": [
+        "persistence",
+        "utility",
+        "metric"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Xử lý lớp thiết yếu bằng cách kẹp death vào bán kính lọc tối đa thay vì trả vô hạn."
+    },
+    {
+      "id": "class:crates/sheaf-core/src/persistent_homology.rs:PersistentHomologyReport",
+      "type": "class",
+      "name": "PersistentHomologyReport",
+      "filePath": "crates/sheaf-core/src/persistent_homology.rs",
+      "lineRange": [
+        23,
+        31
+      ],
+      "summary": "Kết quả phân tích VR persistent homology: số điểm, số đơn hình, bán kính lọc, danh sách khoảng H0/H1, độ bền H1 tối đa và cờ phát hiện vòng lặp tô-pô H1.",
+      "tags": [
+        "data-model",
+        "report",
+        "persistence",
+        "topology"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Struct output bất biến hoàn toàn; được CLI đọc các trường num_simplices, max_h1_loop_persistence và h1_topological_loop_detected."
+    },
+    {
+      "id": "class:crates/sheaf-core/src/persistent_homology.rs:Simplex",
+      "type": "class",
+      "name": "Simplex",
+      "filePath": "crates/sheaf-core/src/persistent_homology.rs",
+      "lineRange": [
+        34,
+        38
+      ],
+      "summary": "Đơn hình nội bộ của phức Vietoris-Rips: chiều (0/1/2), ba đỉnh (đệm 0 cho chiều thấp) và giá trị lọc bằng khoảng cách đường kính tối đa giữa các đỉnh.",
+      "tags": [
+        "data-model",
+        "internal",
+        "simplex",
+        "vietoris-rips"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Struct riêng (không pub) dùng mảng cố định [usize; 3] để tránh phân bổ động cho mỗi đơn hình."
+    },
+    {
+      "id": "function:crates/sheaf-core/src/persistent_homology.rs:euclid_dist",
+      "type": "function",
+      "name": "euclid_dist",
+      "filePath": "crates/sheaf-core/src/persistent_homology.rs",
+      "lineRange": [
+        40,
+        49
+      ],
+      "summary": "Tính khoảng cách Euclid giữa hai điểm đặc bằng căn bậc hai của tổng bình phương hiệu tọa độ.",
+      "tags": [
+        "utility",
+        "geometry",
+        "distance"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Duyệt bằng iterator zip/sum thay vì chỉ mục; phụ thuộc quy ước các điểm cùng chiều."
+    },
+    {
+      "id": "function:crates/sheaf-core/src/persistent_homology.rs:xor_sorted_cols",
+      "type": "function",
+      "name": "xor_sorted_cols",
+      "filePath": "crates/sheaf-core/src/persistent_homology.rs",
+      "lineRange": [
+        52,
+        75
+      ],
+      "summary": "Tính tổng đối xứng (XOR mod 2) của hai cột biên đã sắp xếp bằng phép trộn hai con trỏ, bỏ cặp chỉ số hàng trùng nhau (1+1=0) và giữ thứ tự tăng dần.",
+      "tags": [
+        "algebra",
+        "f2",
+        "linear-algebra",
+        "boundary-matrix"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Cốt lõi của thu gọn cột mod 2: kết quả vẫn sắp xếp nên phần tử lớn nhất (thấp/j) luôn nằm ở cuối vectơ."
+    },
+    {
+      "id": "function:crates/sheaf-core/src/persistent_homology.rs:compute_vr_persistent_homology",
+      "type": "function",
+      "name": "compute_vr_persistent_homology",
+      "filePath": "crates/sheaf-core/src/persistent_homology.rs",
+      "lineRange": [
+        78,
+        242
+      ],
+      "summary": "Xây phức Vietoris-Rips 2-skeleton tới max_radius, sắp đơn hình theo (giá trị lọc, chiều, đỉnh), rồi thu gọn cột ma trận biên F2 để đọc ra các khoảng H0 (cụm) và H1 (vòng lặp), trả về báo cáo kèm độ bền H1 tối đa và cờ vượt loop_persistence_threshold.",
+      "tags": [
+        "persistent-homology",
+        "algorithm",
+        "f2",
+        "boundary-matrix"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Thu gọn cột thưa kiểu left-to-right low(j) pivot với cols[j] là vectơ chỉ số hàng sắp tăng; ghép cặp đơn hình sinh (birth) với đơn hình triệt tiêu (death) và phân biệt lớp thiết yếu bằng death = f64::INFINITY."
+    },
+    {
+      "id": "function:crates/sheaf-core/src/persistent_homology.rs:test_vr_persistent_homology_distinguishes_cyclic_trap_from_linear_chain",
+      "type": "function",
+      "name": "test_vr_persistent_homology_distinguishes_cyclic_trap_from_linear_chain",
+      "filePath": "crates/sheaf-core/src/persistent_homology.rs",
+      "lineRange": [
+        249,
+        281
+      ],
+      "summary": "Unit test đối chứng: chứng minh VR persistent homology phát hiện vòng H1 trên quỹ đạo vòng tròn (bẫy lặp vòng tròn) và không phát hiện vòng nào trên chuỗi tiến triển tuyến tính.",
+      "tags": [
+        "test",
+        "persistent-homology",
+        "unit-test",
+        "topology"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Tạo điểm tổng hợp bằng công thức lượng giác trong test, gọi compute_vr_persistent_homology hai lần với cùng bán kính 2.0 và ngưỡng độ bền 0.55."
+    },
+    {
+      "id": "file:docs/explained.html",
+      "type": "file",
+      "name": "explained.html",
+      "filePath": "docs/explained.html",
+      "summary": "Trang giải thích song ngữ Anh/Việt cho Sheaf-Neuralese với 12 mục: trực giác về bó tế bào, holonomy và chỉ số bế tắc η, H0/H1, khuếch tán nhiệt và cắt nghịch lý, phân rã Hodge, đồng điều bền vững F2, Polar Procrustes, ghi chú hiện thực Rust/WASM, kết quả đo lại độc lập, điểm yếu trung thực và phán quyết.",
+      "tags": [
+        "documentation",
+        "explainer",
+        "bilingual",
+        "algebraic-topology"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "HTML tĩnh tự chứa (CSS nhúng, bố cục hai cột EN/VI, không JavaScript) với bảng đối chiếu số đã commit và số đo lại bằng NumPy và khối cảnh báo về giới hạn δ1 identity-only."
+    },
+    {
+      "id": "file:docs/index.html",
+      "type": "file",
+      "name": "index.html",
+      "filePath": "docs/index.html",
+      "summary": "Studio tương tác đại số tô-pô trên trình duyệt (tiếng Việt) với ba tab: radar nghịch lý bó tế bào O(d) kèm khuếch tán nhiệt và cắt cạnh nghịch lý, phân rã Hodge 1-cochain, và biểu đồ barcode đồng điều bền vững F2 Vietoris-Rips có thanh trượt bán kính; tải kernel wasm/sheaf_kernels.wasm và dùng nó cho bước bước nhiệt với fallback JavaScript khi tải thất bại.",
+      "tags": [
+        "entry-point",
+        "interactive",
+        "visualization",
+        "wasm",
+        "browser"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Toàn bộ toán (Jacobi eigen, chiếu hạng PSD, thu gọn cột F2) được hiện thực lại bằng JavaScript trong một khối script duy nhất; WebAssembly.instantiate nạp ./sheaf_kernels.wasm và gọi wasm_sheaf_heat_step qua Float64Array trên memory.buffer."
+    },
+    {
+      "id": "file:docs/sheaf_kernels.wasm",
+      "type": "file",
+      "name": "sheaf_kernels.wasm",
+      "filePath": "docs/sheaf_kernels.wasm",
+      "summary": "Kernel WebAssembly 2.888 byte biên dịch từ wasm/sheaf_kernels.c bằng clang (target wasm32, -msimd128, -nostdlib, --no-entry), xuất memory cùng các hàm wasm_sheaf_jacobi_eigen và wasm_sheaf_heat_step cho studio trình duyệt.",
+      "tags": [
+        "wasm",
+        "binary",
+        "numerical-kernel",
+        "eigensolver",
+        "browser"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Module WASM binary có phần xuất gồm memory, __wasm_call_ctors, wasm_sheaf_jacobi_eigen, wasm_sheaf_heat_step và các global __data_end/__heap_base; cờ target_features ghi simd128 dù mã nguồn không dùng intrinsic SIMD."
+    },
+    {
+      "id": "file:lean/NeuraleseVerify.lean",
+      "type": "file",
+      "name": "NeuraleseVerify.lean",
+      "filePath": "lean/NeuraleseVerify.lean",
+      "summary": "Tệp gốc thư viện Lean 4 của bộ xác minh NeuraleseVerify, chỉ gồm hai lệnh import gộp các mô-đun Basic (bổ đề đại số hữu tỉ) và SheafCohomology (đối đồng điều bó và phân rã Hodge trên tam giác).",
+      "tags": [
+        "lean",
+        "entry-point",
+        "verification",
+        "proof-assistant"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Tệp umbrella 2 dòng; root module không chứa định nghĩa nào mà chỉ import hai module con trong namespace Neuralese và Neuralese.Sheaf."
+    },
+    {
+      "id": "file:lean/NeuraleseVerify/Basic.lean",
+      "type": "file",
+      "name": "Basic.lean",
+      "filePath": "lean/NeuraleseVerify/Basic.lean",
+      "summary": "Bộ bổ đề đại số hữu tỉ dùng chung trên Rat, không phụ thuộc Mathlib: 2 > 0, 2 ≠ 0, x*x ≥ 0, x^2 ≥ 0, tính không âm/dương của phép chia, phép cộng, phép trừ theo thứ tự và x*x = 0 ⇒ x = 0.",
+      "tags": [
+        "lean",
+        "theorem-proving",
+        "rational-algebra",
+        "verification"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Mọi định lý chứng minh trong namespace Neuralese bằng các chiến thuật nhẹ decide +kernel, grind và Rat.mul_nonneg, không dùng Mathlib hay số thực dấu phẩy động."
+    },
+    {
+      "id": "file:lean/NeuraleseVerify/SheafCohomology.lean",
+      "type": "file",
+      "name": "SheafCohomology.lean",
+      "filePath": "lean/NeuraleseVerify/SheafCohomology.lean",
+      "summary": "Mô hình Lean 4 của bó tế bào vô hướng trên tam giác được lấp (3 đỉnh, 3 cạnh, một 2-simplex): định nghĩa δ0, δ1, tích trong cạnh và δ1ᵀ, rồi chứng minh phức đối bó δ1∘δ0 = 0, H0 = ker δ0 đúng là các 0-cochain hằng, tính trực giao exact–coexact, holonomy xoay 90° triệt tiêu H0, phân rã Pythagoras và một phân rã Hodge tường minh cho 1-cochain.",
+      "tags": [
+        "lean",
+        "theorem-proving",
+        "sheaf-cohomology",
+        "hodge-theory",
+        "verification"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Dùng cấu trúc V3/E3 trên Rat với DecidableEq, các chiến thuật cases/simp/grind và decide +kernel; mô hình chỉ cho hệ số tầm thường (identity) đúng như giới hạn của bản hiện thực Rust."
+    },
+    {
+      "id": "file:paper/main_sheaf_neuralese.tex",
+      "type": "file",
+      "name": "main_sheaf_neuralese.tex",
+      "filePath": "paper/main_sheaf_neuralese.tex",
+      "summary": "Bài báo LaTeX ngắn (article 11pt) mô tả Sheaf-Neuralese v2.0.0: định lý chướng ngại đối đồng điều và phân rã Hodge cho Laplacian bó O(d), phần F2 persistent homology của quỹ đạo suy luận, kèm bảng benchmark tổng hợp và hình telemetry.",
+      "tags": [
+        "paper",
+        "latex",
+        "documentation",
+        "algebraic-topology",
+        "benchmark"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Tệp LaTeX tự chứa với abstract nêu rõ các thí nghiệm là tổng hợp và không kiểm định dự đoán ảo giác; hình ở ../assets/sheaf_cohomology_telemetry.png và bảng booktabs đối chiếu các con số đã commit."
+    },
+    {
+      "id": "file:scripts/render_sheaf_telemetry.py",
+      "type": "file",
+      "name": "render_sheaf_telemetry.py",
+      "filePath": "scripts/render_sheaf_telemetry.py",
+      "summary": "Script Python vẽ banner khoa học 3 khung (1380×480) từ artifacts/sheaf_telemetry.json và lưu thành assets/sheaf_cohomology_telemetry.png: khung 1 vẽ vòng 5-agent với cạnh nghịch lý bị cắt, khung 2 biểu đồ thanh năng lượng phân rã Hodge, khung 3 barcode đồng điều bền vững F2.",
+      "tags": [
+        "script",
+        "visualization",
+        "pillow",
+        "telemetry",
+        "banner"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Phụ thuộc PIL (Image, ImageDraw, ImageFont) và tự dò phông DroidSans trong /system/fonts với fallback ImageFont.load_default(); gọi render_banner() ở cấp tệp qua __main__."
+    },
+    {
+      "id": "function:scripts/render_sheaf_telemetry.py:load_font",
+      "type": "function",
+      "name": "load_font",
+      "filePath": "scripts/render_sheaf_telemetry.py",
+      "lineRange": [
+        9,
+        13
+      ],
+      "summary": "Nạp phông TrueType theo đường dẫn và cỡ chữ, quay về phông mặc định của Pillow nếu không tìm thấy tệp phông.",
+      "tags": [
+        "utility",
+        "font",
+        "fallback"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Bắt OSError từ ImageFont.truetype để chạy được trên máy không có /system/fonts/DroidSans."
+    },
+    {
+      "id": "function:scripts/render_sheaf_telemetry.py:render_banner",
+      "type": "function",
+      "name": "render_banner",
+      "filePath": "scripts/render_sheaf_telemetry.py",
+      "lineRange": [
+        16,
+        118
+      ],
+      "summary": "Tạo ảnh RGB nền tối, vẽ ba khung thông tin từ dữ liệu telemetry (vòng holonomy 5-agent với cạnh cắt màu đỏ, thanh năng lượng exact/coexact/harmonic, barcode H0/H1), rồi tạo thư mục và lưu assets/sheaf_cohomology_telemetry.png.",
+      "tags": [
+        "visualization",
+        "rendering",
+        "pillow",
+        "telemetry"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Vẽ trực tiếp bằng toạ độ canvas cứng; tiêu đề nhúng cứng là v1.0.0 dù telemetry ghi v2.0.0 và một số nhãn năng lượng được vẽ tĩnh thay vì đọc hết từ JSON."
+    },
+    {
+      "id": "file:wasm/sheaf_kernels.c",
+      "type": "file",
+      "name": "sheaf_kernels.c",
+      "filePath": "wasm/sheaf_kernels.c",
+      "summary": "Kernel C freestanding cho wasm32 biên dịch thành docs/sheaf_kernels.wasm: hiện thực bộ giải trị riêng Jacobi vòng cho ma trận đối xứng thực (sắp tăng, kẹp giá trị dương) và một bước khuếch tán nhiệt của Laplacian bó trả về ứng suất bậc hai xᵀLx.",
+      "tags": [
+        "kernel",
+        "c",
+        "wasm",
+        "eigensolver",
+        "numerical"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Không dùng thư viện chuẩn (tự viết wasm_sqrt/wasm_fabs bọc __builtin_), biên dịch với --target=wasm32 -O3 -msimd128 -nostdlib -Wl,--no-entry -Wl,--export-all; mã hiện thực là vòng lặp scalar, không có intrinsic SIMD."
+    },
+    {
+      "id": "function:wasm/sheaf_kernels.c:wasm_sheaf_jacobi_eigen",
+      "type": "function",
+      "name": "wasm_sheaf_jacobi_eigen",
+      "filePath": "wasm/sheaf_kernels.c",
+      "lineRange": [
+        13,
+        66
+      ],
+      "summary": "Bộ giải trị riêng Jacobi vòng cho ma trận đối xứng thực n×n: lặp các phép xoay (p,q) để đưa phần ngoài đường chéo về dưới 1e-24, ghi trị riêng kẹp không âm vào out_eigs và sắp xếp tăng bằng insertion sort.",
+      "tags": [
+        "eigensolver",
+        "numerical",
+        "jacobi",
+        "wasm-export"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Làm việc trên ma trận a lưu hàng (column-major trùng hàng vì đối xứng), dùng tau/t/c/s và bỏ qua các phần tử xoay nhỏ hơn 1e-13; vòng lặp scalar, được xuất ra WASM."
+    },
+    {
+      "id": "function:wasm/sheaf_kernels.c:wasm_sheaf_heat_step",
+      "type": "function",
+      "name": "wasm_sheaf_heat_step",
+      "filePath": "wasm/sheaf_kernels.c",
+      "lineRange": [
+        69,
+        83
+      ],
+      "summary": "Thực hiện một bước khuếch tán nhiệt của bó tế bào x ← x − α·L_F·x vào vectơ x qua bộ đệm tmp, đồng thời trả về ứng suất bậc hai xᵀL_Fx (kẹp không âm).",
+      "tags": [
+        "kernels",
+        "sheaf-laplacian",
+        "diffusion",
+        "wasm-export"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Được studio trình duyệt gọi trực tiếp là sheafWasm.wasm_sheaf_heat_step(ptr_lap, ptr_x, ptr_tmp, n, alpha) trên vùng nhớ Float64Array."
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:crates/sheaf-core/src/linalg.rs",
+      "target": "function:crates/sheaf-core/src/linalg.rs:jacobi_symmetric_eigen",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/sheaf-core/src/linalg.rs",
+      "target": "function:crates/sheaf-core/src/linalg.rs:matmul",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/sheaf-core/src/linalg.rs",
+      "target": "function:crates/sheaf-core/src/linalg.rs:transpose",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/sheaf-core/src/linalg.rs",
+      "target": "function:crates/sheaf-core/src/linalg.rs:matvec",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/sheaf-core/src/linalg.rs",
+      "target": "function:crates/sheaf-core/src/linalg.rs:project_onto_psd_range",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/sheaf-core/src/linalg.rs",
+      "target": "function:crates/sheaf-core/src/linalg.rs:dot",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/sheaf-core/src/linalg.rs",
+      "target": "function:crates/sheaf-core/src/linalg.rs:norm_sq",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/linalg.rs:project_onto_psd_range",
+      "target": "function:crates/sheaf-core/src/linalg.rs:jacobi_symmetric_eigen",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/linalg.rs:norm_sq",
+      "target": "function:crates/sheaf-core/src/linalg.rs:dot",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/sheaf-core/src/procrustes_learner.rs",
+      "target": "function:crates/sheaf-core/src/procrustes_learner.rs:learn_orthogonal_transport_od",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/procrustes_learner.rs:learn_orthogonal_transport_od",
+      "target": "function:crates/sheaf-core/src/linalg.rs:transpose",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/procrustes_learner.rs:learn_orthogonal_transport_od",
+      "target": "function:crates/sheaf-core/src/linalg.rs:matmul",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/procrustes_learner.rs:learn_orthogonal_transport_od",
+      "target": "function:crates/sheaf-core/src/linalg.rs:jacobi_symmetric_eigen",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/procrustes_learner.rs:test_polar_procrustes_recovers_exact_od_connection_transport",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:rotation_2d_embedded",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/procrustes_learner.rs:test_polar_procrustes_recovers_exact_od_connection_transport",
+      "target": "function:crates/sheaf-core/src/linalg.rs:transpose",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/procrustes_learner.rs:test_polar_procrustes_recovers_exact_od_connection_transport",
+      "target": "function:crates/sheaf-core/src/linalg.rs:matmul",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/procrustes_learner.rs:test_polar_procrustes_recovers_exact_od_connection_transport",
+      "target": "function:crates/sheaf-core/src/procrustes_learner.rs:learn_orthogonal_transport_od",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "class:crates/sheaf-core/src/sheaf_hodge.rs:SheafEdge",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "class:crates/sheaf-core/src/sheaf_hodge.rs:SheafTriangle",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "class:crates/sheaf-core/src/sheaf_hodge.rs:CellularSheaf",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "class:crates/sheaf-core/src/sheaf_hodge.rs:HodgeDecomposition",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "class:crates/sheaf-core/src/sheaf_hodge.rs:SheafSpectralAudit",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "class:crates/sheaf-core/src/sheaf_hodge.rs:ParadoxResolutionReport",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:rotation_2d_embedded",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:mobius_flip_matrix",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:identity_matrix",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:build_delta0",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:build_delta1",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:build_sheaf_laplacian",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:spectral_audit",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:hodge_decompose_1cochain",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:diffuse_and_excise_paradox",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/sheaf_hodge.rs:build_sheaf_laplacian",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:build_delta0",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/sheaf_hodge.rs:build_sheaf_laplacian",
+      "target": "function:crates/sheaf-core/src/linalg.rs:transpose",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/sheaf_hodge.rs:build_sheaf_laplacian",
+      "target": "function:crates/sheaf-core/src/linalg.rs:matmul",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/sheaf_hodge.rs:spectral_audit",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:build_delta0",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/sheaf_hodge.rs:spectral_audit",
+      "target": "function:crates/sheaf-core/src/linalg.rs:transpose",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/sheaf_hodge.rs:spectral_audit",
+      "target": "function:crates/sheaf-core/src/linalg.rs:matmul",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/sheaf_hodge.rs:spectral_audit",
+      "target": "function:crates/sheaf-core/src/linalg.rs:jacobi_symmetric_eigen",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/sheaf_hodge.rs:spectral_audit",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:build_delta1",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/sheaf_hodge.rs:spectral_audit",
+      "target": "function:crates/sheaf-core/src/linalg.rs:norm_sq",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/sheaf_hodge.rs:hodge_decompose_1cochain",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:build_delta0",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/sheaf_hodge.rs:hodge_decompose_1cochain",
+      "target": "function:crates/sheaf-core/src/linalg.rs:transpose",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/sheaf_hodge.rs:hodge_decompose_1cochain",
+      "target": "function:crates/sheaf-core/src/linalg.rs:matmul",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/sheaf_hodge.rs:hodge_decompose_1cochain",
+      "target": "function:crates/sheaf-core/src/linalg.rs:project_onto_psd_range",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/sheaf_hodge.rs:hodge_decompose_1cochain",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:build_delta1",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/sheaf_hodge.rs:hodge_decompose_1cochain",
+      "target": "function:crates/sheaf-core/src/linalg.rs:norm_sq",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/sheaf_hodge.rs:hodge_decompose_1cochain",
+      "target": "function:crates/sheaf-core/src/linalg.rs:dot",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/sheaf_hodge.rs:diffuse_and_excise_paradox",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:spectral_audit",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/sheaf_hodge.rs:diffuse_and_excise_paradox",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:build_sheaf_laplacian",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/sheaf_hodge.rs:diffuse_and_excise_paradox",
+      "target": "function:crates/sheaf-core/src/linalg.rs:matvec",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/sheaf_hodge.rs:diffuse_and_excise_paradox",
+      "target": "function:crates/sheaf-core/src/linalg.rs:norm_sq",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/sheaf_hodge.rs:diffuse_and_excise_paradox",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:build_delta0",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/sheaf_hodge.rs:test_flat_sheaf_vs_mobius_holonomy_paradox_and_surgical_excision",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:identity_matrix",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/sheaf_hodge.rs:test_flat_sheaf_vs_mobius_holonomy_paradox_and_surgical_excision",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:spectral_audit",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/sheaf_hodge.rs:test_flat_sheaf_vs_mobius_holonomy_paradox_and_surgical_excision",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:rotation_2d_embedded",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/sheaf_hodge.rs:test_flat_sheaf_vs_mobius_holonomy_paradox_and_surgical_excision",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:diffuse_and_excise_paradox",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/sheaf_hodge.rs:test_hodge_decomposition_orthogonality_and_h1_hole_detection",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:spectral_audit",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/sheaf_hodge.rs:test_hodge_decomposition_orthogonality_and_h1_hole_detection",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:hodge_decompose_1cochain",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/sheaf_hodge.rs:test_hodge_decomposition_orthogonality_and_h1_hole_detection",
+      "target": "function:crates/sheaf-core/src/linalg.rs:norm_sq",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/sheaf-core/src/procrustes_learner.rs",
+      "target": "file:crates/sheaf-core/src/linalg.rs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:crates/sheaf-core/src/procrustes_learner.rs",
+      "target": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "file:crates/sheaf-core/src/linalg.rs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:crates/sheaf-core/src/linalg.rs",
+      "target": "function:crates/sheaf-core/src/linalg.rs:jacobi_symmetric_eigen",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/linalg.rs",
+      "target": "function:crates/sheaf-core/src/linalg.rs:matmul",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/linalg.rs",
+      "target": "function:crates/sheaf-core/src/linalg.rs:transpose",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/linalg.rs",
+      "target": "function:crates/sheaf-core/src/linalg.rs:matvec",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/linalg.rs",
+      "target": "function:crates/sheaf-core/src/linalg.rs:project_onto_psd_range",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/linalg.rs",
+      "target": "function:crates/sheaf-core/src/linalg.rs:dot",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/linalg.rs",
+      "target": "function:crates/sheaf-core/src/linalg.rs:norm_sq",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/procrustes_learner.rs",
+      "target": "function:crates/sheaf-core/src/procrustes_learner.rs:learn_orthogonal_transport_od",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/procrustes_learner.rs",
+      "target": "function:crates/sheaf-core/src/procrustes_learner.rs:test_polar_procrustes_recovers_exact_od_connection_transport",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "class:crates/sheaf-core/src/sheaf_hodge.rs:SheafEdge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "class:crates/sheaf-core/src/sheaf_hodge.rs:SheafTriangle",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "class:crates/sheaf-core/src/sheaf_hodge.rs:CellularSheaf",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "class:crates/sheaf-core/src/sheaf_hodge.rs:HodgeDecomposition",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "class:crates/sheaf-core/src/sheaf_hodge.rs:SheafSpectralAudit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "class:crates/sheaf-core/src/sheaf_hodge.rs:ParadoxResolutionReport",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:rotation_2d_embedded",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:mobius_flip_matrix",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:identity_matrix",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:build_delta0",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:build_delta1",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:build_sheaf_laplacian",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:spectral_audit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:hodge_decompose_1cochain",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:diffuse_and_excise_paradox",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:test_flat_sheaf_vs_mobius_holonomy_paradox_and_surgical_excision",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "function:crates/sheaf-core/src/sheaf_hodge.rs:test_hodge_decomposition_orthogonality_and_h1_hole_detection",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "file:crates/sheaf-cli/tests/claim_scope.rs",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "file:crates/sheaf-cli/src/main.rs",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "config:artifacts/sheaf_telemetry.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/release_matrix_and_pdf.yml",
+      "target": "file:paper/main_sheaf_neuralese.tex",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/release_matrix_and_pdf.yml",
+      "target": "file:crates/sheaf-cli/src/main.rs",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/release_matrix_and_pdf.yml",
+      "target": "file:docs/sheaf_kernels.wasm",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/release_matrix_and_pdf.yml",
+      "target": "file:wasm/sheaf_kernels.c",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:Cargo.toml",
+      "target": "config:crates/sheaf-core/Cargo.toml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:Cargo.toml",
+      "target": "config:crates/sheaf-cli/Cargo.toml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:Cargo.toml",
+      "target": "file:crates/sheaf-core/src/lib.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:Cargo.toml",
+      "target": "file:crates/sheaf-cli/src/main.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:crates/sheaf-core/src/persistent_homology.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:crates/sheaf-core/src/procrustes_learner.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:crates/sheaf-cli/src/main.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "config:artifacts/sheaf_telemetry.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:.zenodo.json",
+      "target": "config:codemeta.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:.zenodo.json",
+      "target": "document:README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:codemeta.json",
+      "target": "config:.zenodo.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:codemeta.json",
+      "target": "config:Cargo.toml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:codemeta.json",
+      "target": "document:README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:lean/README.md",
+      "target": "file:lean/NeuraleseVerify/SheafCohomology.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:lean/README.md",
+      "target": "file:lean/NeuraleseVerify/Basic.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:lean/README.md",
+      "target": "file:lean/NeuraleseVerify.lean",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:lean/README.md",
+      "target": "config:lean/lakefile.toml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:lean/lakefile.toml",
+      "target": "file:lean/NeuraleseVerify.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lean/lakefile.toml",
+      "target": "file:lean/NeuraleseVerify/Basic.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lean/lakefile.toml",
+      "target": "file:lean/NeuraleseVerify/SheafCohomology.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lean/lakefile.toml",
+      "target": "config:lean/lake-manifest.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:lean/lake-manifest.json",
+      "target": "file:lean/NeuraleseVerify.lean",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:crates/sheaf-cli/src/main.rs",
+      "target": "function:crates/sheaf-cli/src/main.rs:run_full_verification",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-cli/src/main.rs",
+      "target": "function:crates/sheaf-cli/src/main.rs:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-cli/tests/claim_scope.rs",
+      "target": "function:crates/sheaf-cli/tests/claim_scope.rs:telemetry_discloses_synthetic_fixture_scope",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/persistent_homology.rs",
+      "target": "class:crates/sheaf-core/src/persistent_homology.rs:PersistenceInterval",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/persistent_homology.rs",
+      "target": "function:crates/sheaf-core/src/persistent_homology.rs:lifetime",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/persistent_homology.rs",
+      "target": "class:crates/sheaf-core/src/persistent_homology.rs:PersistentHomologyReport",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/persistent_homology.rs",
+      "target": "class:crates/sheaf-core/src/persistent_homology.rs:Simplex",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/persistent_homology.rs",
+      "target": "function:crates/sheaf-core/src/persistent_homology.rs:euclid_dist",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/persistent_homology.rs",
+      "target": "function:crates/sheaf-core/src/persistent_homology.rs:xor_sorted_cols",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/persistent_homology.rs",
+      "target": "function:crates/sheaf-core/src/persistent_homology.rs:compute_vr_persistent_homology",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/sheaf-core/src/persistent_homology.rs",
+      "target": "function:crates/sheaf-core/src/persistent_homology.rs:test_vr_persistent_homology_distinguishes_cyclic_trap_from_linear_chain",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/render_sheaf_telemetry.py",
+      "target": "function:scripts/render_sheaf_telemetry.py:load_font",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/render_sheaf_telemetry.py",
+      "target": "function:scripts/render_sheaf_telemetry.py:render_banner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:wasm/sheaf_kernels.c",
+      "target": "function:wasm/sheaf_kernels.c:wasm_sheaf_jacobi_eigen",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:wasm/sheaf_kernels.c",
+      "target": "function:wasm/sheaf_kernels.c:wasm_sheaf_heat_step",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:crates/sheaf-cli/src/main.rs:main",
+      "target": "function:crates/sheaf-cli/src/main.rs:run_full_verification",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/persistent_homology.rs:compute_vr_persistent_homology",
+      "target": "function:crates/sheaf-core/src/persistent_homology.rs:euclid_dist",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/persistent_homology.rs:compute_vr_persistent_homology",
+      "target": "function:crates/sheaf-core/src/persistent_homology.rs:xor_sorted_cols",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/persistent_homology.rs:compute_vr_persistent_homology",
+      "target": "function:crates/sheaf-core/src/persistent_homology.rs:lifetime",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/sheaf-core/src/persistent_homology.rs:test_vr_persistent_homology_distinguishes_cyclic_trap_from_linear_chain",
+      "target": "function:crates/sheaf-core/src/persistent_homology.rs:compute_vr_persistent_homology",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:scripts/render_sheaf_telemetry.py:render_banner",
+      "target": "function:scripts/render_sheaf_telemetry.py:load_font",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "config:crates/sheaf-cli/Cargo.toml",
+      "target": "file:crates/sheaf-cli/src/main.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:crates/sheaf-cli/Cargo.toml",
+      "target": "config:crates/sheaf-core/Cargo.toml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:crates/sheaf-cli/Cargo.toml",
+      "target": "file:crates/sheaf-core/src/lib.rs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:crates/sheaf-core/Cargo.toml",
+      "target": "file:crates/sheaf-core/src/lib.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:crates/sheaf-core/Cargo.toml",
+      "target": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:crates/sheaf-core/Cargo.toml",
+      "target": "file:crates/sheaf-core/src/persistent_homology.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:crates/sheaf-core/Cargo.toml",
+      "target": "file:crates/sheaf-core/src/linalg.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:crates/sheaf-core/Cargo.toml",
+      "target": "file:crates/sheaf-core/src/procrustes_learner.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:crates/sheaf-cli/src/main.rs",
+      "target": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:crates/sheaf-cli/src/main.rs",
+      "target": "file:crates/sheaf-core/src/persistent_homology.rs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:crates/sheaf-cli/src/main.rs",
+      "target": "file:crates/sheaf-core/src/lib.rs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:crates/sheaf-cli/src/main.rs",
+      "target": "config:artifacts/sheaf_telemetry.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:crates/sheaf-core/src/lib.rs",
+      "target": "file:crates/sheaf-core/src/linalg.rs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:crates/sheaf-core/src/lib.rs",
+      "target": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:crates/sheaf-core/src/lib.rs",
+      "target": "file:crates/sheaf-core/src/persistent_homology.rs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:crates/sheaf-core/src/lib.rs",
+      "target": "file:crates/sheaf-core/src/procrustes_learner.rs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:crates/sheaf-core/src/persistent_homology.rs",
+      "target": "file:crates/sheaf-core/src/linalg.rs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:crates/sheaf-core/src/persistent_homology.rs",
+      "target": "file:wasm/sheaf_kernels.c",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:crates/sheaf-cli/tests/claim_scope.rs",
+      "target": "config:artifacts/sheaf_telemetry.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:crates/sheaf-cli/src/main.rs",
+      "target": "file:crates/sheaf-cli/tests/claim_scope.rs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "file:crates/sheaf-cli/tests/claim_scope.rs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:crates/sheaf-core/src/persistent_homology.rs",
+      "target": "file:crates/sheaf-cli/tests/claim_scope.rs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:artifacts/sheaf_telemetry.json",
+      "target": "file:crates/sheaf-cli/src/main.rs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:artifacts/sheaf_telemetry.json",
+      "target": "file:crates/sheaf-cli/tests/claim_scope.rs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:artifacts/sheaf_telemetry.json",
+      "target": "file:scripts/render_sheaf_telemetry.py",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:artifacts/sheaf_telemetry.json",
+      "target": "file:docs/index.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:artifacts/sheaf_telemetry.json",
+      "target": "file:paper/main_sheaf_neuralese.tex",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:artifacts/sheaf_telemetry.json",
+      "target": "file:docs/explained.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/index.html",
+      "target": "file:docs/sheaf_kernels.wasm",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:docs/index.html",
+      "target": "file:docs/explained.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/index.html",
+      "target": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/index.html",
+      "target": "file:crates/sheaf-core/src/persistent_homology.rs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/explained.html",
+      "target": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/explained.html",
+      "target": "file:crates/sheaf-core/src/persistent_homology.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/explained.html",
+      "target": "file:crates/sheaf-core/src/procrustes_learner.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/explained.html",
+      "target": "file:crates/sheaf-cli/src/main.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/explained.html",
+      "target": "file:wasm/sheaf_kernels.c",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/explained.html",
+      "target": "config:artifacts/sheaf_telemetry.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/explained.html",
+      "target": "file:docs/index.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:wasm/sheaf_kernels.c",
+      "target": "file:docs/sheaf_kernels.wasm",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/sheaf_kernels.wasm",
+      "target": "file:crates/sheaf-core/src/linalg.rs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:paper/main_sheaf_neuralese.tex",
+      "target": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:paper/main_sheaf_neuralese.tex",
+      "target": "file:crates/sheaf-core/src/persistent_homology.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:paper/main_sheaf_neuralese.tex",
+      "target": "file:crates/sheaf-core/src/procrustes_learner.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:paper/main_sheaf_neuralese.tex",
+      "target": "file:crates/sheaf-cli/src/main.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:paper/main_sheaf_neuralese.tex",
+      "target": "file:scripts/render_sheaf_telemetry.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:paper/main_sheaf_neuralese.tex",
+      "target": "config:artifacts/sheaf_telemetry.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/render_sheaf_telemetry.py",
+      "target": "config:artifacts/sheaf_telemetry.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "function:scripts/render_sheaf_telemetry.py:render_banner",
+      "target": "config:artifacts/sheaf_telemetry.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/render_sheaf_telemetry.py",
+      "target": "file:paper/main_sheaf_neuralese.tex",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:lean/NeuraleseVerify.lean",
+      "target": "file:lean/NeuraleseVerify/Basic.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:lean/NeuraleseVerify.lean",
+      "target": "file:lean/NeuraleseVerify/SheafCohomology.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:lean/NeuraleseVerify/Basic.lean",
+      "target": "file:lean/NeuraleseVerify/SheafCohomology.lean",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:lean/NeuraleseVerify/SheafCohomology.lean",
+      "target": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:CITATION.cff",
+      "target": "file:paper/main_sheaf_neuralese.tex",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:CITATION.cff",
+      "target": "file:crates/sheaf-core/src/lib.rs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:CITATION.cff",
+      "target": "config:codemeta.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:CITATION.cff",
+      "target": "config:.zenodo.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:CITATION.cff",
+      "target": "document:README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:crates/sheaf-core/src/lib.rs",
+      "target": "file:crates/sheaf-core/src/linalg.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:crates/sheaf-core/src/lib.rs",
+      "target": "file:crates/sheaf-core/src/persistent_homology.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:crates/sheaf-core/src/lib.rs",
+      "target": "file:crates/sheaf-core/src/procrustes_learner.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:crates/sheaf-core/src/lib.rs",
+      "target": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:crates/sheaf-core/src/procrustes_learner.rs",
+      "target": "file:crates/sheaf-core/src/linalg.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:crates/sheaf-core/src/procrustes_learner.rs",
+      "target": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:crates/sheaf-core/src/sheaf_hodge.rs",
+      "target": "file:crates/sheaf-core/src/linalg.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:crates/sheaf-core/src/persistent_homology.rs:compute_vr_persistent_homology",
+      "target": "function:crates/sheaf-core/src/persistent_homology.rs:test_vr_persistent_homology_distinguishes_cyclic_trap_from_linear_chain",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:core-topology",
+      "name": "Tầng lõi đại số tô-pô",
+      "description": "Nền toán học của engine: đại số tuyến tính zero-dependency với bộ giải Jacobi, bó tế bào stalk O(d) cùng toán tử đối biên và Sheaf Laplacian, phân rã Hodge rời rạc, học vận chuyển trực giao Procrustes và persistent homology Vietoris-Rips trên F2.",
+      "nodeIds": [
+        "file:crates/sheaf-core/src/lib.rs",
+        "file:crates/sheaf-core/src/linalg.rs",
+        "file:crates/sheaf-core/src/sheaf_hodge.rs",
+        "file:crates/sheaf-core/src/persistent_homology.rs",
+        "file:crates/sheaf-core/src/procrustes_learner.rs"
+      ]
+    },
+    {
+      "id": "layer:cli",
+      "name": "Tầng CLI & xác minh",
+      "description": "Điểm vào sheaf-cli chạy kịch bản xác minh tổng hợp (kiểm toán phổ bó phẳng và xoắn Möbius, cắt cạnh nghịch lý bằng khuếch tán nhiệt, phân rã Hodge, barcode F2) rồi ghi telemetry, kèm integration test bảo vệ trường claim_scope của artifact đã commit.",
+      "nodeIds": [
+        "file:crates/sheaf-cli/src/main.rs",
+        "file:crates/sheaf-cli/tests/claim_scope.rs"
+      ]
+    },
+    {
+      "id": "layer:lean-verification",
+      "name": "Tầng xác minh Lean 4",
+      "description": "Mô hình hình thức hóa bó tế bào vô hướng trên tam giác được lấp với các định lý δ1∘δ0 = 0, H0 = ker δ0, trực giao exact–coexact và phân rã Hodge, cùng cấu hình Lake để máy kiểm chứng độc lập với phần Rust.",
+      "nodeIds": [
+        "file:lean/NeuraleseVerify.lean",
+        "file:lean/NeuraleseVerify/Basic.lean",
+        "file:lean/NeuraleseVerify/SheafCohomology.lean",
+        "config:lean/lakefile.toml",
+        "config:lean/lake-manifest.json",
+        "document:lean/README.md"
+      ]
+    },
+    {
+      "id": "layer:wasm-kernel",
+      "name": "Tầng kernel WASM & studio trình duyệt",
+      "description": "Kernel C freestanding biên dịch thành wasm32 (bộ giải Jacobi vòng và một bước khuếch tán nhiệt trả về xᵀLx) cùng studio tương tác tải kernel đó để dựng radar nghịch lý, biểu đồ Hodge và barcode ngay trên trình duyệt.",
+      "nodeIds": [
+        "file:wasm/sheaf_kernels.c",
+        "file:docs/sheaf_kernels.wasm",
+        "file:docs/index.html"
+      ]
+    },
+    {
+      "id": "layer:documentation",
+      "name": "Tài liệu",
+      "description": "README tổng quan về engine v2.0.0, trang giải thích song ngữ Anh/Việt với 12 mục từ trực giác holonomy tới điểm yếu trung thực, và bài báo LaTeX trình bày định lý chướng ngại đối đồng điều cùng bảng benchmark tổng hợp.",
+      "nodeIds": [
+        "document:README.md",
+        "file:docs/explained.html",
+        "file:paper/main_sheaf_neuralese.tex"
+      ]
+    },
+    {
+      "id": "layer:telemetry",
+      "name": "Tầng telemetry & trực quan hóa",
+      "description": "Artifact JSON đã commit ghi runtime_ms và số đo của ba thí nghiệm tổng hợp kèm khai báo claim_scope, cùng script Python vẽ banner ba khung (vòng 5-agent bị cắt cạnh, năng lượng Hodge, barcode F2) trực tiếp từ artifact đó.",
+      "nodeIds": [
+        "config:artifacts/sheaf_telemetry.json",
+        "file:scripts/render_sheaf_telemetry.py"
+      ]
+    },
+    {
+      "id": "layer:ci-cd",
+      "name": "CI/CD & phát hành",
+      "description": "Hai workflow GitHub Actions: CI chạy toàn bộ kiểm thử Rust, build release CLI và chặn trôi lệch telemetry ngoài trường thời gian; workflow còn lại biên dịch PDF bằng Tectonic và phát hành ma trận binary native kèm kernel WASM lên GitHub Release.",
+      "nodeIds": [
+        "pipeline:.github/workflows/ci.yml",
+        "pipeline:.github/workflows/release_matrix_and_pdf.yml"
+      ]
+    },
+    {
+      "id": "layer:config-metadata",
+      "name": "Cấu hình & siêu dữ liệu",
+      "description": "Workspace Cargo gốc với profile release tối ưu và hai manifest crate con, cùng bộ siêu dữ liệu lưu trữ và trích dẫn (Zenodo, CodeMeta 2.0, CITATION.cff) phục vụ định danh DOI và phát hành v2.0.0.",
+      "nodeIds": [
+        "config:Cargo.toml",
+        "config:crates/sheaf-core/Cargo.toml",
+        "config:crates/sheaf-cli/Cargo.toml",
+        "config:.zenodo.json",
+        "config:codemeta.json",
+        "file:CITATION.cff"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "Tổng quan dự án",
+      "description": "Bắt đầu với README để nắm mục tiêu của Sheaf-Neuralese: một engine đại số tô-pô và hình học vi phân viết bằng Rust không phụ thuộc crate ngoài, dùng cho bầy AI tiềm ẩn. Tài liệu giới thiệu ba trụ cột là Sheaf Laplacian O(d) với phát hiện nghịch lý holonomy, phân rã Hodge rời rạc của 1-cochain và persistent homology trên F2, kèm hướng dẫn nhanh và phần giải thích tiếng Việt. Đây là bản đồ định hướng cho toàn bộ chuyến tham quan phía sau.",
+      "nodeIds": [
+        "document:README.md"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Cấu trúc workspace Cargo",
+      "description": "Dự án được tổ chức thành workspace Cargo gồm hai crate thành viên sheaf-core (thư viện lõi) và sheaf-cli (nhị phân xác minh), với profile release tối ưu opt-level 3, LTO và codegen-units 1. Tệp lib.rs là gốc crate thư viện, tái xuất bốn mô-đun linalg, sheaf_hodge, persistent_homology và procrustes_learner. Nắm cấu trúc này trước sẽ giúp bạn theo dõi cách các mô-đun toán học được ghép nối.",
+      "nodeIds": [
+        "config:Cargo.toml",
+        "config:crates/sheaf-core/Cargo.toml",
+        "config:crates/sheaf-cli/Cargo.toml",
+        "file:crates/sheaf-core/src/lib.rs"
+      ],
+      "languageLesson": "Trong Rust, `pub use` trong lib.rs đóng vai trò barrel file: tái xuất các mô-đun con để người dùng crate chỉ cần một đường dẫn công khai. Cấu hình `[workspace]` cho phép nhiều crate dùng chung một lockfile và profile release."
+    },
+    {
+      "order": 3,
+      "title": "Đại số tuyến tính zero-dependency",
+      "description": "Đây là nền tảng tính toán của toàn bộ engine: đại số tuyến tính mật độ không dùng crate ngoài, gồm bộ giải trị riêng Jacobi cho ma trận đối xứng, phép nhân ma trận và ma trận–vectơ, chuyển vị, phép chiếu trực giao lên miền của toán tử PSD. Vì các bước Sheaf Laplacian, phân rã Hodge và Procrustes đều gọi các hàm này, hiểu nó giúp giải thích vì sao dự án giữ được độ chính xác số học mà vẫn zero-dependency.",
+      "nodeIds": [
+        "file:crates/sheaf-core/src/linalg.rs"
+      ],
+      "languageLesson": "Rust quản lý bộ nhớ không cần garbage collector: ma trận thường được biểu diễn bằng cấu trúc lồng như `Vec<Vec<f64>>`, còn tham chiếu `&mut` cho phép vòng lặp Jacobi cập nhật ma trận tại chỗ mà không cấp phát thêm."
+    },
+    {
+      "order": 4,
+      "title": "Bó tế bào và Sheaf Laplacian",
+      "description": "sheaf_hodge.rs là lõi đại số tô-pô của bầy: nó dựng cellular sheaf với stalk O(d), các toán tử đối biên δ₀ và δ₁, Sheaf Laplacian, rồi thực hiện phân rã Hodge rời rạc của 1-cochain. Thư viện cũng cung cấp kiểm toán phổ để phát hiện nghịch lý holonomy qua chỉ số bất nhất quán η và thuật toán khuếch tán nhiệt cắt cạnh nghịch lý cực đại. Đây là nơi các khái niệm H⁰, H¹ và trực giao Exact ⊕ Coexact ⊕ Harmonic trở thành mã cụ thể.",
+      "nodeIds": [
+        "file:crates/sheaf-core/src/sheaf_hodge.rs"
+      ],
+      "languageLesson": "Rust gắn hành vi vào kiểu dữ liệu bằng khối `impl`, và các kiểu kết quả như `HodgeDecomposition` hay `SheafSpectralAudit` gom nhiều thành phần liên quan vào một cấu trúc có kiểu tường minh. Điều này giúp các bất biến toán học được kiểm tra ngay lúc biên dịch."
+    },
+    {
+      "order": 5,
+      "title": "Học vận chuyển trực giao O(d)",
+      "description": "Dựa trên đại số tuyến tính ở Bước 3 và kiểu dữ liệu bó ở Bước 4, procrustes_learner.rs ước lượng ma trận vận chuyển trực giao Q ∈ O(d) từ dữ liệu ghép cặp giữa hai agent bằng phân rã cực Procrustes. Đây là mô-đun thực nghiệm của v2.0.0, hỗ trợ đo holonomy trên chu trình 3 agent thật thay vì chỉ các hạn chế giả định. Kiểm thử đi kèm xác nhận khôi phục chính xác ma trận kết nối O(3).",
+      "nodeIds": [
+        "file:crates/sheaf-core/src/procrustes_learner.rs"
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Đồng điều bền vững F2",
+      "description": "persistent_homology.rs hiện thực Vietoris–Rips persistent homology chính xác trên F2 cho phức 2-simplex, dùng rút gọn cột ma trận biên từ trái sang phải theo modulo 2. Kết quả là các barcode H₀ và H₁ giúp phân biệt chuỗi tiến triển bình thường với bẫy suy luận vòng tròn S¹. Mô-đun này bổ sung chiều thời gian cho phân tích tĩnh của Sheaf Laplacian.",
+      "nodeIds": [
+        "file:crates/sheaf-core/src/persistent_homology.rs"
+      ],
+      "languageLesson": "Trên trường F2, phép cộng và phép trừ đều là XOR, nên biểu diễn cột biên bằng bit hoặc mảng boolean giúp rút gọn ma trận nhanh và chính xác. Đây là lý do các phép toán mod 2 trong Rust thường dùng toán tử bitwise thay vì số học thông thường."
+    },
+    {
+      "order": 7,
+      "title": "CLI xác minh và telemetry",
+      "description": "sheaf-cli là điểm vào thực thi: main.rs chạy kịch bản xác minh tổng hợp gồm kiểm toán phổ bó phẳng và xoắn Möbius, cắt cạnh nghịch lý bằng khuếch tán nhiệt, phân rã Hodge 1-cochain và barcode F2 Vietoris–Rips, rồi ghi báo cáo JSON ra artifacts/sheaf_telemetry.json. Artifact đã commit ghi lại runtime_ms, số đo của ba thí nghiệm và trường claim_scope nói rõ đây là fixture tổng hợp chứ không phải đo trên LLM. Integration test claim_scope.rs bảo vệ để tuyên bố giới hạn này không bị xóa nhầm.",
+      "nodeIds": [
+        "file:crates/sheaf-cli/src/main.rs",
+        "file:crates/sheaf-cli/tests/claim_scope.rs",
+        "config:artifacts/sheaf_telemetry.json"
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Xác minh hình thức bằng Lean 4",
+      "description": "Song song với phần Rust, thư mục lean chứa mô hình hình thức hóa bó tế bào vô hướng trên tam giác được lấp trong Lean 4, không phụ thuộc Mathlib. SheafCohomology.lean chứng minh phức đối bó δ₁∘δ₀ = 0, H₀ = ker δ₀ là các 0-cochain hằng, tính trực giao exact–coexact, holonomy xoay 90° triệt tiêu H₀ và một phân rã Hodge tường minh. lean/README.md và lakefile.toml hướng dẫn cách chạy lake build để máy kiểm chứng độc lập các định lý này.",
+      "nodeIds": [
+        "document:lean/README.md",
+        "file:lean/NeuraleseVerify.lean",
+        "file:lean/NeuraleseVerify/Basic.lean",
+        "file:lean/NeuraleseVerify/SheafCohomology.lean",
+        "config:lean/lakefile.toml"
+      ],
+      "languageLesson": "Lean 4 là trợ lý chứng minh kiểu phụ thuộc: mệnh đề toán học được viết như một kiểu dữ liệu và việc xây dựng một giá trị của kiểu đó chính là chứng minh. Tệp gốc chỉ cần `import` các mô-đun con để gộp toàn bộ thư viện chứng minh."
+    },
+    {
+      "order": 9,
+      "title": "Kernel WASM và studio trình duyệt",
+      "description": "Kernel C freestanding wasm/sheaf_kernels.c được biên dịch sang wasm32 với SIMD128 thành docs/sheaf_kernels.wasm, xuất bộ giải trị riêng Jacobi vòng và một bước khuếch tán nhiệt trả về ứng suất bậc hai xᵀLx. Studio docs/index.html tải kernel này để dựng ba tab tương tác: radar nghịch lý bó O(d), biểu đồ phân rã Hodge và barcode F2 có thanh trượt bán kính, với fallback JavaScript khi tải thất bại. Đây là cách đưa cùng một toán học từ Rust ra trình duyệt mà không cần backend.",
+      "nodeIds": [
+        "file:wasm/sheaf_kernels.c",
+        "file:docs/sheaf_kernels.wasm",
+        "file:docs/index.html"
+      ]
+    },
+    {
+      "order": 10,
+      "title": "Tài liệu giải thích và bài báo",
+      "description": "docs/explained.html là trang giải thích song ngữ Anh/Việt gồm 12 mục, đi từ trực giác về bó tế bào, holonomy và chỉ số η đến H₀/H¹, khuếch tán nhiệt, phân rã Hodge, persistent homology, Polar Procrustes và các điểm yếu trung thực. paper/main_sheaf_neuralese.tex đóng gói các định lý chướng ngại đối đồng điều và phân rã Hodge thành bài báo LaTeX ngắn kèm bảng benchmark tổng hợp và hình telemetry. Hai tài liệu này giúp nối kiến thức toán học với phần hiện thực Rust ở các bước trước.",
+      "nodeIds": [
+        "file:docs/explained.html",
+        "file:paper/main_sheaf_neuralese.tex"
+      ]
+    },
+    {
+      "order": 11,
+      "title": "Trực quan hóa telemetry",
+      "description": "scripts/render_sheaf_telemetry.py đọc artifacts/sheaf_telemetry.json ở Bước 7 và vẽ banner khoa học ba khung (1380×480) thành assets/sheaf_cohomology_telemetry.png. Khung thứ nhất minh họa vòng 5-agent với cạnh nghịch lý bị cắt, khung thứ hai là biểu đồ thanh năng lượng phân rã Hodge, và khung thứ ba là barcode đồng điều bền vững F2. Đây là mắt nối giữa dữ liệu số của CLI và hình ảnh được dùng trong README cùng bài báo.",
+      "nodeIds": [
+        "file:scripts/render_sheaf_telemetry.py"
+      ]
+    },
+    {
+      "order": 12,
+      "title": "CI/CD và phát hành đa nền tảng",
+      "description": "Hai workflow GitHub Actions vận hành chất lượng và phát hành: ci.yml chạy toàn bộ kiểm thử Rust, build bản release sheaf-cli, sinh lại telemetry rồi đối chiếu với artifact đã commit để chặn trôi lệch ngoài trường thời gian. release_matrix_and_pdf.yml biên dịch bài báo LaTeX bằng Tectonic, đính kèm PDF và kernel WASM vào release, đồng thời build binary native cho Linux, macOS ARM64 và Windows. Chúng khép kín vòng từ mã nguồn tới bản phát hành v2.0.0.",
+      "nodeIds": [
+        "pipeline:.github/workflows/ci.yml",
+        "pipeline:.github/workflows/release_matrix_and_pdf.yml"
+      ],
+      "languageLesson": "Trong GitHub Actions, `on` khai báo sự kiện kích hoạt, `jobs` mô tả các công việc chạy song song và `steps` là các bước tuần tự trong một job. Ma trận build (`matrix`) giúp kiểm thử hoặc biên dịch trên nhiều hệ điều hành từ một định nghĩa duy nhất."
+    },
+    {
+      "order": 13,
+      "title": "Siêu dữ liệu lưu trữ và trích dẫn",
+      "description": "Bộ siêu dữ liệu phục vụ định danh và trích dẫn bản phát hành: .zenodo.json mô tả phần mềm, giấy phép MIT, từ khóa và tác giả cho kho lưu trữ Zenodo, codemeta.json theo chuẩn CodeMeta 2.0, còn CITATION.cff cung cấp định dạng trích dẫn chính thức kèm DOI. Chúng liên kết với nhau và với README, Cargo.toml, bài báo để bảo đảm phiên bản 2.0.0 có thể được trích dẫn và truy vết nhất quán.",
+      "nodeIds": [
+        "config:.zenodo.json",
+        "config:codemeta.json",
+        "file:CITATION.cff"
+      ]
+    }
+  ]
+}

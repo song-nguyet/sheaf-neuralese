@@ -1,0 +1,944 @@
+{
+  "version": "1.0.0",
+  "analysisPolicy": "raw-bytes-v3",
+  "gitCommitHash": "a6ccb880856f6ed5d36c7facb1436d760859c07c",
+  "generatedAt": "2027-01-01T06:22:09.017Z",
+  "files": {
+    ".github/workflows/ci.yml": {
+      "filePath": ".github/workflows/ci.yml",
+      "contentHash": "7f4a6a332cf227eb3fb9697e2bb28e19ea5f4c6b25b5663e561107a71468b07b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 80,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/release_matrix_and_pdf.yml": {
+      "filePath": ".github/workflows/release_matrix_and_pdf.yml",
+      "contentHash": "4014e026d2f8e529fe5122e91fe9974f1b67340dfaaa9d99e9659c76add39488",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 80,
+      "hasStructuralAnalysis": false
+    },
+    ".zenodo.json": {
+      "filePath": ".zenodo.json",
+      "contentHash": "30edcbb0963de423b342ff52ccebfdd8f0c91ee9316b61bded5d39be9f6dc492",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 36,
+      "hasStructuralAnalysis": false
+    },
+    "CITATION.cff": {
+      "filePath": "CITATION.cff",
+      "contentHash": "469ea2914b6120dd32b2afcc1100a2a2d18a0c935bfccae6b4796a1aa5769a8d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": false
+    },
+    "Cargo.toml": {
+      "filePath": "Cargo.toml",
+      "contentHash": "89bc0f052f7d99d0f1cd0d610223122f61eafb97f8de849225af226be6f08681",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": false
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "e6aa9ab27f5a0f2568c8c50611343f3e6397bea103e8a08c5bf11d3692ecbdbe",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 86,
+      "hasStructuralAnalysis": false
+    },
+    "artifacts/sheaf_telemetry.json": {
+      "filePath": "artifacts/sheaf_telemetry.json",
+      "contentHash": "575ce6ae170c0e6813e1d91dffe7f4cd93e6ca18e473ed0aba84911c92eec103",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 31,
+      "hasStructuralAnalysis": false
+    },
+    "codemeta.json": {
+      "filePath": "codemeta.json",
+      "contentHash": "e29c23a074b17c1f96e5010674fe8fff399a7e7e84f929359c5504e055df969b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 37,
+      "hasStructuralAnalysis": false
+    },
+    "crates/sheaf-cli/Cargo.toml": {
+      "filePath": "crates/sheaf-cli/Cargo.toml",
+      "contentHash": "0ce91890a18e8269c039732f13f12e2c1f593c83063e6770adf64f8199c61e9f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 14,
+      "hasStructuralAnalysis": false
+    },
+    "crates/sheaf-cli/src/main.rs": {
+      "filePath": "crates/sheaf-cli/src/main.rs",
+      "contentHash": "2006c3655bac302840b94afc188b60f621d6735e4f89f4ab778b23443507e6aa",
+      "functions": [
+        {
+          "name": "run_full_verification",
+          "owner": "",
+          "params": [
+            "out_dir"
+          ],
+          "returnType": "Result<(), String>",
+          "exported": false,
+          "lineCount": 118
+        },
+        {
+          "name": "main",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "std",
+          "specifiers": [
+            "env"
+          ]
+        },
+        {
+          "source": "std",
+          "specifiers": [
+            "fs"
+          ]
+        },
+        {
+          "source": "std::path",
+          "specifiers": [
+            "PathBuf"
+          ]
+        },
+        {
+          "source": "std::time",
+          "specifiers": [
+            "Instant"
+          ]
+        },
+        {
+          "source": "sheaf_core::persistent_homology",
+          "specifiers": [
+            "compute_vr_persistent_homology"
+          ]
+        },
+        {
+          "source": "sheaf_core::sheaf_hodge",
+          "specifiers": [
+            "identity_matrix",
+            "rotation_2d_embedded",
+            "CellularSheaf",
+            "SheafEdge",
+            "SheafTriangle"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 141,
+      "hasStructuralAnalysis": true
+    },
+    "crates/sheaf-cli/tests/claim_scope.rs": {
+      "filePath": "crates/sheaf-cli/tests/claim_scope.rs",
+      "contentHash": "554cc9e73739e36b360bcb465b502a07efc43331c6eb419a4511fdea20364633",
+      "functions": [
+        {
+          "name": "telemetry_discloses_synthetic_fixture_scope",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 6
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "std",
+          "specifiers": [
+            "fs"
+          ]
+        },
+        {
+          "source": "std::path",
+          "specifiers": [
+            "Path"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": true
+    },
+    "crates/sheaf-core/Cargo.toml": {
+      "filePath": "crates/sheaf-core/Cargo.toml",
+      "contentHash": "f5388120f0c3e2c97047982e9d038e6c35755c4a4681a8390f7109b5211fa0ff",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 10,
+      "hasStructuralAnalysis": false
+    },
+    "crates/sheaf-core/src/lib.rs": {
+      "filePath": "crates/sheaf-core/src/lib.rs",
+      "contentHash": "7912ca4baae37e819ec041e142ed76bccd28eb1c769a811692f78938bfcbcf66",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 5,
+      "hasStructuralAnalysis": true
+    },
+    "crates/sheaf-core/src/linalg.rs": {
+      "filePath": "crates/sheaf-core/src/linalg.rs",
+      "contentHash": "30df062fb516bfa594f7af831f13431819f18490b19d22bd88c176abe3c4c6cf",
+      "functions": [
+        {
+          "name": "jacobi_symmetric_eigen",
+          "owner": "",
+          "params": [
+            "mat",
+            "n",
+            "max_sweeps"
+          ],
+          "returnType": "(Vec<f64>, Vec<f64>)",
+          "exported": true,
+          "lineCount": 80
+        },
+        {
+          "name": "matmul",
+          "owner": "",
+          "params": [
+            "a",
+            "m",
+            "k",
+            "b",
+            "n"
+          ],
+          "returnType": "Vec<f64>",
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "transpose",
+          "owner": "",
+          "params": [
+            "a",
+            "m",
+            "n"
+          ],
+          "returnType": "Vec<f64>",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "matvec",
+          "owner": "",
+          "params": [
+            "a",
+            "m",
+            "n",
+            "x"
+          ],
+          "returnType": "Vec<f64>",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "project_onto_psd_range",
+          "owner": "",
+          "params": [
+            "psd_mat",
+            "n",
+            "y",
+            "tol"
+          ],
+          "returnType": "(Vec<f64>, usize)",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "dot",
+          "owner": "",
+          "params": [
+            "a",
+            "b"
+          ],
+          "returnType": "f64",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "norm_sq",
+          "owner": "",
+          "params": [
+            "a"
+          ],
+          "returnType": "f64",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "jacobi_symmetric_eigen",
+        "matmul",
+        "transpose",
+        "matvec",
+        "project_onto_psd_range",
+        "dot",
+        "norm_sq"
+      ],
+      "totalLines": 162,
+      "hasStructuralAnalysis": true
+    },
+    "crates/sheaf-core/src/persistent_homology.rs": {
+      "filePath": "crates/sheaf-core/src/persistent_homology.rs",
+      "contentHash": "3e033802bc4470f720f932f3d88c65054e7ada6189426875ac48b0c8eb02b242",
+      "functions": [
+        {
+          "name": "lifetime",
+          "owner": "PersistenceInterval",
+          "params": [
+            "cap_radius"
+          ],
+          "returnType": "f64",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "euclid_dist",
+          "owner": "",
+          "params": [
+            "a",
+            "b"
+          ],
+          "returnType": "f64",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "xor_sorted_cols",
+          "owner": "",
+          "params": [
+            "a",
+            "b"
+          ],
+          "returnType": "Vec<usize>",
+          "exported": false,
+          "lineCount": 24
+        },
+        {
+          "name": "compute_vr_persistent_homology",
+          "owner": "",
+          "params": [
+            "points",
+            "max_radius",
+            "loop_persistence_threshold"
+          ],
+          "returnType": "PersistentHomologyReport",
+          "exported": true,
+          "lineCount": 165
+        },
+        {
+          "name": "test_vr_persistent_homology_distinguishes_cyclic_trap_from_linear_chain",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 33
+        }
+      ],
+      "classes": [
+        {
+          "name": "PersistenceInterval",
+          "methods": [
+            "lifetime"
+          ],
+          "properties": [
+            "dimension",
+            "birth",
+            "death"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "PersistentHomologyReport",
+          "methods": [],
+          "properties": [
+            "num_points",
+            "num_simplices",
+            "max_filtration_radius",
+            "h0_intervals",
+            "h1_intervals",
+            "max_h1_loop_persistence",
+            "h1_topological_loop_detected"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "Simplex",
+          "methods": [],
+          "properties": [
+            "dim",
+            "verts",
+            "filt"
+          ],
+          "exported": false,
+          "lineCount": 5
+        }
+      ],
+      "imports": [
+        {
+          "source": "",
+          "specifiers": [
+            "*"
+          ]
+        }
+      ],
+      "exports": [
+        "PersistenceInterval",
+        "lifetime",
+        "PersistentHomologyReport",
+        "compute_vr_persistent_homology"
+      ],
+      "totalLines": 283,
+      "hasStructuralAnalysis": true
+    },
+    "crates/sheaf-core/src/procrustes_learner.rs": {
+      "filePath": "crates/sheaf-core/src/procrustes_learner.rs",
+      "contentHash": "e52e79f13412bd32614fa4e1c1009d9e5628624234711d687378e3b7663c0d57",
+      "functions": [
+        {
+          "name": "learn_orthogonal_transport_od",
+          "owner": "",
+          "params": [
+            "x_u",
+            "x_v",
+            "n_samples",
+            "d"
+          ],
+          "returnType": "Vec<f64>",
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "test_polar_procrustes_recovers_exact_od_connection_transport",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 23
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "crate::linalg",
+          "specifiers": [
+            "jacobi_symmetric_eigen",
+            "matmul",
+            "transpose"
+          ]
+        },
+        {
+          "source": "",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "crate::sheaf_hodge",
+          "specifiers": [
+            "rotation_2d_embedded"
+          ]
+        }
+      ],
+      "exports": [
+        "learn_orthogonal_transport_od"
+      ],
+      "totalLines": 62,
+      "hasStructuralAnalysis": true
+    },
+    "crates/sheaf-core/src/sheaf_hodge.rs": {
+      "filePath": "crates/sheaf-core/src/sheaf_hodge.rs",
+      "contentHash": "99cfd55b09ebe47588d39c8430b2fdddbfd662bd3becd63ea61298c92d66e214",
+      "functions": [
+        {
+          "name": "rotation_2d_embedded",
+          "owner": "",
+          "params": [
+            "d",
+            "theta"
+          ],
+          "returnType": "Vec<f64>",
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "mobius_flip_matrix",
+          "owner": "",
+          "params": [
+            "d"
+          ],
+          "returnType": "Vec<f64>",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "identity_matrix",
+          "owner": "",
+          "params": [
+            "d"
+          ],
+          "returnType": "Vec<f64>",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "build_delta0",
+          "owner": "CellularSheaf",
+          "params": [],
+          "returnType": "Vec<f64>",
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "build_delta1",
+          "owner": "CellularSheaf",
+          "params": [],
+          "returnType": "Vec<f64>",
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "build_sheaf_laplacian",
+          "owner": "CellularSheaf",
+          "params": [],
+          "returnType": "Vec<f64>",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "spectral_audit",
+          "owner": "CellularSheaf",
+          "params": [],
+          "returnType": "SheafSpectralAudit",
+          "exported": true,
+          "lineCount": 33
+        },
+        {
+          "name": "hodge_decompose_1cochain",
+          "owner": "CellularSheaf",
+          "params": [
+            "y"
+          ],
+          "returnType": "HodgeDecomposition",
+          "exported": true,
+          "lineCount": 50
+        },
+        {
+          "name": "diffuse_and_excise_paradox",
+          "owner": "CellularSheaf",
+          "params": [
+            "x_init",
+            "steps"
+          ],
+          "returnType": "ParadoxResolutionReport",
+          "exported": true,
+          "lineCount": 77
+        },
+        {
+          "name": "test_flat_sheaf_vs_mobius_holonomy_paradox_and_surgical_excision",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 50
+        },
+        {
+          "name": "test_hodge_decomposition_orthogonality_and_h1_hole_detection",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 44
+        }
+      ],
+      "classes": [
+        {
+          "name": "SheafEdge",
+          "methods": [],
+          "properties": [
+            "u",
+            "v",
+            "r_u",
+            "r_v"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "SheafTriangle",
+          "methods": [],
+          "properties": [
+            "e_uv",
+            "e_vw",
+            "e_uw",
+            "sign_uv",
+            "sign_vw",
+            "sign_uw"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "CellularSheaf",
+          "methods": [
+            "build_delta0",
+            "build_delta1",
+            "build_sheaf_laplacian",
+            "spectral_audit",
+            "hodge_decompose_1cochain",
+            "diffuse_and_excise_paradox"
+          ],
+          "properties": [
+            "num_vertices",
+            "stalk_dim",
+            "edges",
+            "triangles"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "HodgeDecomposition",
+          "methods": [],
+          "properties": [
+            "exact_cochain",
+            "coexact_cochain",
+            "harmonic_cochain",
+            "exact_energy",
+            "coexact_energy",
+            "harmonic_energy",
+            "orthogonality_max_err",
+            "h1_betti_dim"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "SheafSpectralAudit",
+          "methods": [],
+          "properties": [
+            "d0_dim",
+            "d1_dim",
+            "h0_global_section_dim",
+            "holonomy_frustration_eta",
+            "max_eigenvalue",
+            "cochain_complex_d1_d0_err",
+            "globally_consistent"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "ParadoxResolutionReport",
+          "methods": [],
+          "properties": [
+            "eta_before_cut",
+            "residual_energy_before_cut",
+            "excised_edge_index",
+            "excised_edge_endpoints",
+            "eta_after_cut",
+            "residual_energy_after_cut",
+            "h0_dim_after_cut"
+          ],
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "imports": [
+        {
+          "source": "crate::linalg",
+          "specifiers": [
+            "dot",
+            "jacobi_symmetric_eigen",
+            "matmul",
+            "matvec",
+            "norm_sq",
+            "project_onto_psd_range",
+            "transpose"
+          ]
+        },
+        {
+          "source": "",
+          "specifiers": [
+            "*"
+          ]
+        }
+      ],
+      "exports": [
+        "SheafEdge",
+        "SheafTriangle",
+        "CellularSheaf",
+        "HodgeDecomposition",
+        "SheafSpectralAudit",
+        "ParadoxResolutionReport",
+        "rotation_2d_embedded",
+        "mobius_flip_matrix",
+        "identity_matrix",
+        "build_delta0",
+        "build_delta1",
+        "build_sheaf_laplacian",
+        "spectral_audit",
+        "hodge_decompose_1cochain",
+        "diffuse_and_excise_paradox"
+      ],
+      "totalLines": 429,
+      "hasStructuralAnalysis": true
+    },
+    "docs/explained.html": {
+      "filePath": "docs/explained.html",
+      "contentHash": "c3d0bfc3195ccbc7112267975168081e3b3a4a77777afb5fb3ff18d182122527",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 210,
+      "hasStructuralAnalysis": false
+    },
+    "docs/index.html": {
+      "filePath": "docs/index.html",
+      "contentHash": "37feda5e4830c3ba257cb7cbbc9ee6931b5d646d2df5defe05f366425e1f9dc5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 572,
+      "hasStructuralAnalysis": false
+    },
+    "docs/sheaf_kernels.wasm": {
+      "filePath": "docs/sheaf_kernels.wasm",
+      "contentHash": "cd3a896211f1b844dfd657e4a5d69f0d6646dc997c7b9569449fd45d5c6dee71",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": false
+    },
+    "lean/NeuraleseVerify.lean": {
+      "filePath": "lean/NeuraleseVerify.lean",
+      "contentHash": "c3761f3d709fa71ee2a3636cad7da75e4f3256e5287f47d165a562f3dc75a484",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": false
+    },
+    "lean/NeuraleseVerify/Basic.lean": {
+      "filePath": "lean/NeuraleseVerify/Basic.lean",
+      "contentHash": "251509456e776a47470590d711d23d80d91ddafc0168cc429d2cb350f278ce41",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 47,
+      "hasStructuralAnalysis": false
+    },
+    "lean/NeuraleseVerify/SheafCohomology.lean": {
+      "filePath": "lean/NeuraleseVerify/SheafCohomology.lean",
+      "contentHash": "c798776bd7ba19cd175c32a7da89848addc8f57dc83d818573f64acc9d80f7dc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 148,
+      "hasStructuralAnalysis": false
+    },
+    "lean/README.md": {
+      "filePath": "lean/README.md",
+      "contentHash": "39acb681f49d13cdf020819de322052ce0b6c068494637aaa73f41f46c1dba30",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 30,
+      "hasStructuralAnalysis": false
+    },
+    "lean/lake-manifest.json": {
+      "filePath": "lean/lake-manifest.json",
+      "contentHash": "e6fb6a62f204b6a68068a2a9d0e8025c9bdd6da944dbc4a743515e6c3cf7603b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": false
+    },
+    "lean/lakefile.toml": {
+      "filePath": "lean/lakefile.toml",
+      "contentHash": "f4578c980b6e2caff73bf3e90a82f9712195cdb8718798b5fa966e533e346d6c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": false
+    },
+    "paper/main_sheaf_neuralese.tex": {
+      "filePath": "paper/main_sheaf_neuralese.tex",
+      "contentHash": "07f556ed446cbf1f41ccd37f2ec05405d212c2d59231e2eed70fa0d23f654834",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 59,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/render_sheaf_telemetry.py": {
+      "filePath": "scripts/render_sheaf_telemetry.py",
+      "contentHash": "2a06fa5b04f080e5e7fd8669ed442980a77901ad249cc9cf5a00ba46535fd9ec",
+      "functions": [
+        {
+          "name": "load_font",
+          "params": [
+            "path",
+            "size"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "render_banner",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 103
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "math",
+          "specifiers": [
+            "math"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "PIL",
+          "specifiers": [
+            "Image",
+            "ImageDraw",
+            "ImageFont"
+          ]
+        }
+      ],
+      "exports": [
+        "load_font",
+        "render_banner"
+      ],
+      "totalLines": 123,
+      "hasStructuralAnalysis": true
+    },
+    "wasm/sheaf_kernels.c": {
+      "filePath": "wasm/sheaf_kernels.c",
+      "contentHash": "3b01ef622e08bbebfa9980a1493eb597755588a6ad1eecb261057b0aea7c90e0",
+      "functions": [
+        {
+          "name": "wasm_sqrt",
+          "owner": "",
+          "params": [
+            "x"
+          ],
+          "returnType": "double",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "wasm_fabs",
+          "owner": "",
+          "params": [
+            "x"
+          ],
+          "returnType": "double",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "wasm_sheaf_jacobi_eigen",
+          "owner": "",
+          "params": [
+            "a",
+            "out_eigs",
+            "n",
+            "max_sweeps"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 54
+        },
+        {
+          "name": "wasm_sheaf_heat_step",
+          "owner": "",
+          "params": [
+            "lap",
+            "x",
+            "tmp",
+            "n",
+            "alpha"
+          ],
+          "returnType": "double",
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "wasm_sheaf_jacobi_eigen",
+        "wasm_sheaf_heat_step"
+      ],
+      "totalLines": 84,
+      "hasStructuralAnalysis": true
+    }
+  }
+}

@@ -1,0 +1,1275 @@
+{
+  "version": 1,
+  "generatedAt": "2027-01-01T06:34:21Z",
+  "files": {
+    "README.md": {
+      "overview": "Đây là tài liệu định hướng của toàn bộ dự án: nó tuyên bố SHEAF-NEURALESE là engine đại số tô-pô và hình học vi phân viết bằng Rust không phụ thuộc crate ngoài, dùng để phát hiện nghịch lý toàn cục trong bầy AI tiềm ẩn. README giới thiệu ba trụ cột (Sheaf Laplacian O(d) với chỉ số bất nhất quán η, phân rã Hodge rời rạc, persistent homology trên F2), sau đó đưa quickstart và phần giải thích tiếng Việt. Đây là điểm neo cho tour: mỗi tệp nguồn ở các bước sau đều được nhắc tên ở đây, nên đọc README trước sẽ giúp bạn biết mình đang đi tới đâu trong mã.",
+      "sections": [
+        {
+          "title": "Tiêu đề, huy hiệu và trạng thái bằng chứng",
+          "lineRange": [
+            1,
+            28
+          ],
+          "explanation": "Phần đầu xác lập danh tính dự án: tiêu đề, liên kết tới trang explainer song ngữ, DOI Zenodo cho phiên bản `2.0.0`, rồi một hàng huy hiệu (CI, Live Studio, release v2.0.0, zero external crates, MIT). Điểm quan trọng nhất về mặt phương pháp nằm ở dòng evidence status: nó nói rõ `artifacts/sheaf_telemetry.json` chỉ chứa **fixture tổng hợp** (5 agent, chu trình Möbius O(3), Hodge, F2 Vietoris–Rips) chứ không phải phép đo trên LLM, và phép đo chu trình 3 LLM thật (`0.8924`) nằm ở repo khác. Câu cuối còn nhấn mạnh artifact không phải thước đo chân lý ngữ nghĩa — một tuyên bố tự giới hạn đáng chú ý vì nó chống lại việc đọc quá đà các con số đẹp.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Cập nhật v2.0.0",
+          "lineRange": [
+            30,
+            36
+          ],
+          "explanation": "Mục What's New liệt kê ba thay đổi của phiên bản: module Polar Procrustes `O(d)` (khôi phục transport trực giao trên sheaf tổng hợp và hỗ trợ phép đo holonomy 3 LLM thật), kernel LLVM `wasm32` SIMD128 kèm binary đa hệ điều hành và PDF LaTeX đã biên dịch, và lưu ý rằng quickstart không đổi. Dòng cuối cố ý khẳng định core Rust zero-dependency vẫn là con đường kiểm thử chuẩn tắc, tức là các tính năng mới không thay thế đường xác minh cốt lõi. Khi đọc tiếp, hãy coi ba mục này là bản đồ các tệp bạn sẽ gặp.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Ba trụ cột toán học",
+          "lineRange": [
+            38,
+            55
+          ],
+          "explanation": "Đoạn mở đầu nêu giới hạn lý thuyết một cách trung thực: đồng thuận toàn cục tương ứng với vector bất động dưới holonomy của mọi chu trình tại một đỉnh gốc; một chu trình không đồng nhất **vẫn có thể** có vector bất động, còn chu trình xoắn 5 cạnh trong bài không có, nên mới sinh frustration phổ dương. Tiếp đó là ba khối đánh số tương ứng đúng ba mô-đun: (1) `sheaf_hodge.rs` dựng δ₀, δ₁, `L_F = δ₀ᵀδ₀`, η = λ_min và phẫu thuật cạnh nghịch lý; (2) `hodge_decompose_1cochain` tách `C¹ = im δ₀ ⊕ im δ₁ᵀ ⊕ ker Δ₁`; (3) `persistent_homology.rs` rút gọn cột ma trận biên trên F2 cho barcode H₀/H₁. Đọc khối này như một bản đồ khái niệm: mỗi công thức ở đây đều xuất hiện lại nguyên văn trong code.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Quickstart",
+          "lineRange": [
+            57,
+            69
+          ],
+          "explanation": "Ba lệnh quickstart là toàn bộ đường kiểm chứng: `cargo test --release` chạy unit test của core, `cargo build --release` tạo binary, và `sheaf-cli verify-all ./artifacts` sinh lại telemetry JSON. Lưu ý tinh tế: `main.rs` thực tế bỏ qua tham số thứ nhất và đọc thư mục từ `args.get(2)`, nên chữ `verify-all` chỉ mang tính biểu tượng — mọi tên lệnh con đều được chấp nhận miễn tham số thứ hai là thư mục đích. Đây là lý do lệnh trong README vẫn chạy đúng mà không cần một bộ parser tham số thực thụ.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Giải thích tiếng Việt và giấy phép",
+          "lineRange": [
+            71,
+            85
+          ],
+          "explanation": "Phần tiếng Việt tóm tắt cùng nội dung ba trụ cột nhưng đặt trong khung diễn giải: câu hỏi trung tâm là tại sao từng cặp agent hợp lý cục bộ mà cả bầy lại rơi vào nghịch lý toàn cục hoặc kẹt vòng lặp. Nó nhấn mạnh các phép kiểm cụ thể (η = λ_min > 0 chứng minh không tồn tại thế giới quan nhất quán; sai số trực giao Hodge < 1e-12; bắt bẫy S¹ trong không gian tiềm ẩn trước khi mô hình lặp chữ). Tệp kết thúc bằng tuyên bố giấy phép MIT, khớp với trường `license` trong các `Cargo.toml`.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "Cargo.toml": {
+      "overview": "Manifest workspace ở gốc repo, khai báo hai crate thành viên `sheaf-core` và `sheaf-cli` và profile release dùng chung. Nó là bước 2 của tour vì quyết định cách các mô-đun toán học được biên dịch và tối ưu trước khi ta đọc code. Không có `[dependencies]` nào ở cấp workspace — đó là cách ràng buộc zero-dependency được thực thi ngay từ cấu hình.",
+      "sections": [
+        {
+          "title": "Khai báo workspace và members",
+          "lineRange": [
+            1,
+            6
+          ],
+          "explanation": "`[workspace]` với `resolver = \"2\"` gộp hai crate dưới một lockfile và một thư mục `target/` chung, còn `members` liệt kê `crates/sheaf-core` (thư viện) và `crates/sheaf-cli` (nhị phân). Nhờ vậy `cargo test --release` ở gốc sẽ chạy test của cả hai crate, và CLI tham chiếu core bằng đường dẫn nội bộ thay vì phiên bản trên crates.io. Đây là lý do toàn bộ dự án build được mà không cần mạng.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Profile release tối ưu",
+          "lineRange": [
+            8,
+            11
+          ],
+          "explanation": "`opt-level = 3`, `lto = true`, `codegen-units = 1` là bộ ba đánh đổi thời gian biên dịch lấy hiệu năng chạy. Với code số học dày đặc vòng lặp như Jacobi hay rút gọn cột ma trận, LTO cho phép inline xuyên crate (ví dụ `matmul` gọi từ `sheaf_hodge`) còn `codegen-units = 1` loại bỏ rào cản tối ưu giữa các đơn vị biên dịch. Cái giá là build release chậm hơn rõ rệt, điều này giải thích vì sao CI và quickstart đều dùng `--release` có chủ đích.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "crates/sheaf-core/Cargo.toml": {
+      "overview": "Manifest của crate thư viện lõi. Nó chỉ chứa metadata gói và khai báo `[lib]`, hoàn toàn không có mục `[dependencies]` — đây là bằng chứng cấu hình cho tuyên bố zero-external-crate của dự án. Ở bước 2 của tour, tệp này cho thấy core là một crate thuần Rust không kéo theo bất kỳ thư viện bên thứ ba nào.",
+      "sections": [
+        {
+          "title": "Metadata gói và khai báo lib",
+          "lineRange": [
+            1,
+            9
+          ],
+          "explanation": "Tên `sheaf-core`, phiên bản `2.0.0`, edition 2021, giấy phép MIT; trường `description` liệt kê đúng bốn năng lực của thư viện (cohomology H¹, connection Laplacian O(d), Hodge decomposition, F2 persistent homology). Khối `[lib]` chỉ định `path = \"src/lib.rs\"`, tức là `lib.rs` là gốc crate — cùng tệp mà bước 2 của tour đọc tiếp. Việc không có `[dependencies]` không phải sơ suất: nó khiến mọi lần thêm crate ngoài đều phải sửa manifest một cách có ý thức, biến ràng buộc kiến trúc thành ràng buộc build.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "crates/sheaf-cli/Cargo.toml": {
+      "overview": "Manifest của crate nhị phân `sheaf-cli`, công cụ chạy kịch bản xác minh và ghi telemetry. Nó khai báo target `[[bin]]` và chỉ phụ thuộc duy nhất vào `sheaf-core` qua đường dẫn tương đối. Ở bước 2 của tour, tệp này cho thấy CLI không có dependency bên ngoài nào (không `serde`, không `clap`), điều giải thích vì sao `main.rs` tự format JSON bằng tay.",
+      "sections": [
+        {
+          "title": "Binary target và phụ thuộc nội bộ",
+          "lineRange": [
+            1,
+            13
+          ],
+          "explanation": "Khối `[package]` đặt tên, phiên bản và mô tả cho CLI; `[[bin]]` chỉ định tên binary `sheaf-cli` và đường dẫn `src/main.rs`. Mục `[dependencies]` chỉ có một dòng: `sheaf-core = { path = \"../sheaf-core\" }`, tức là biên dịch trực tiếp từ mã nguồn trong workspace chứ không qua registry. Hệ quả thực tiễn: CLI có thể gọi thẳng các hàm nội bộ như `spectral_audit` và `compute_vr_persistent_homology` mà không cần API công khai ổn định, nhưng đổi lại nó phải tự viết mọi thứ mà crate tiện ích thường cung cấp — như việc sinh JSON trong `main.rs`.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "crates/sheaf-core/src/lib.rs": {
+      "overview": "Gốc của crate thư viện, chỉ gồm bốn dòng khai báo mô-đun công khai. Đây là tệp nhỏ nhưng quyết định toàn bộ bề mặt API: mọi đường dẫn như `sheaf_core::sheaf_hodge::CellularSheaf` hay `sheaf_core::linalg::matmul` đều bắt đầu từ đây. Ở bước 2 của tour, nó là sơ đồ ghép nối bốn mô-đun mà các bước 3–6 sẽ đọc lần lượt.",
+      "sections": [
+        {
+          "title": "Bốn mô-đun công khai",
+          "lineRange": [
+            1,
+            4
+          ],
+          "explanation": "`pub mod` (chứ không phải `pub use`) đưa từng mô-đun ra ngoài với đường dẫn riêng: `linalg` (đại số tuyến tính), `sheaf_hodge` (bó tế bào, Laplacian, Hodge, phẫu thuật), `persistent_homology` (Vietoris–Rips trên F2) và `procrustes_learner` (học transport O(d)). Cách này giữ namespace phẳng, dễ đọc, nhưng buộc người dùng viết đường dẫn đầy đủ hai tầng thay vì import ngắn kiểu barrel re-export. Thứ tự khai báo cũng phản ánh thứ tự phụ thuộc: `linalg` đứng trước vì ba mô-đun còn lại đều `use crate::linalg::...`.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "crates/sheaf-core/src/linalg.rs": {
+      "overview": "Nền tính toán của toàn engine: đại số tuyến tính mật độ viết tay, không crate ngoài. Tệp cung cấp bộ giải trị riêng Jacobi cho ma trận đối xứng, nhân ma trận/ma trận–vector, chuyển vị, phép chiếu trực giao lên miền của toán tử PSD, cùng hai tiện ích `dot`/`norm_sq`. Ở bước 3 của tour, đây là nơi giải thích vì sao Sheaf Laplacian, Hodge decomposition và Procrustes đều quy về cùng một primitive: phân rã trị riêng của ma trận đối xứng.",
+      "sections": [
+        {
+          "title": "Hợp đồng của bộ giải Jacobi",
+          "lineRange": [
+            1,
+            6
+          ],
+          "explanation": "Hai dòng đầu là doc mô-đun, sau đó là doc của `jacobi_symmetric_eigen`. Hợp đồng rất cụ thể: nhận ma trận `mat` phẳng `n*n`, trả về `(eigenvalues_ascending, eigenvectors_col_major_flat)` trong đó vector riêng thứ `k` nằm ở cột `k` và được truy cập bằng `vecs[i * n + k]`. Việc ghi rõ quy ước bố cục bộ nhớ ngay trong doc là quan trọng vì toàn bộ code phía sau (Hodge, Procrustes) phụ thuộc vào nó mà không có kiểu `Matrix` nào bảo vệ nhầm lẫn hàng/cột.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Vòng lặp cyclic Jacobi",
+          "lineRange": [
+            7,
+            68
+          ],
+          "explanation": "Hàm copy `mat` sang `a` (vì cần cập nhật tại chỗ) và khởi tạo `v` là ma trận đơn vị — nơi tích lũy các phép quay. Mỗi sweep tính tổng bình phương các phần tử ngoài đường chéo và thoát sớm khi `< 1e-24`, rồi lần lượt khử từng cặp `(p, q)` với `p < q`, bỏ qua nếu `|apq| < 1e-14`. Công thức `tau` và cách chọn dấu của `t` là dạng ổn định số của phép quay Jacobi: nó tránh mất chính xác khi `tau` lớn, điều mà công thức ngây thơ `t = sign(tau)/(|tau| + sqrt(1+tau²))` không làm được nếu viết sai dấu. Sau khi quay, hai phần tử `apq`/`aqp` được đặt đúng bằng 0 thay vì để sai số tích lũy, và ma trận vector riêng `v` được cập nhật cùng phép quay — đó là lý do `v` không cần tính lại sau vòng lặp.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Sắp xếp trị riêng và trả kết quả",
+          "lineRange": [
+            70,
+            86
+          ],
+          "explanation": "Sau khi hội tụ, các trị riêng nằm trên đường chéo của `a` nhưng không theo thứ tự. Hàm tạo vector chỉ số `order` rồi `sort_by` theo `partial_cmp` với `unwrap_or(Equal)` để không panic nếu có NaN — một lựa chọn phòng thủ hiếm gặp nhưng hợp lý trong code số học. Kết quả được dựng lại thành `eigvals` tăng dần và `eigvecs` bố cục row-major `[row * n + col]`, với cột `new_col` lấy từ cột `old_col` của `v`. Chính bước hoán vị cột này khiến quy ước bố cục trong doc trở nên thiết yếu: nếu đảo nhầm, mọi phép chiếu ở `sheaf_hodge.rs` sẽ chiếu lên sai không gian.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Nhân ma trận",
+          "lineRange": [
+            88,
+            105
+          ],
+          "explanation": "`matmul` kiểm tra kích thước bằng `assert_eq!` rồi nhân theo thứ tự vòng lặp `i–p–j`, tức là duyệt hàng của `A` và cộng dồn vào hàng của `C`. Cấu trúc này thân thiện với cache cho ma trận row-major và cho phép một tối ưu nhỏ nhưng hiệu quả: nếu `aip == 0.0` thì bỏ qua toàn bộ vòng `j`, rất có lợi vì các toán tử δ₀, δ₁ ở `sheaf_hodge.rs` là ma trận thưa. Không có kiểm tra tràn hay NaN — đây là primitive nội bộ, giả định đầu vào đã đúng kích thước.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Chuyển vị",
+          "lineRange": [
+            107,
+            117
+          ],
+          "explanation": "`transpose` nhận `A: [m x n]` và trả `Aᵀ: [n x m]`, ánh xạ chỉ số `at[j * m + i] = a[i * n + j]`. Hàm được gọi rất nhiều lần trong `sheaf_hodge.rs` (mỗi lần dựng `δ₀ᵀ`, `δ₁ᵀ`) và trong `procrustes_learner.rs`, nên việc nó cấp phát một vector mới mỗi lần là chi phí đáng kể nhưng chấp nhận được ở kích thước ma trận của dự án (vài chục chiều). Chú ý `assert_eq!(a.len(), m * n)` bảo vệ chống truyền nhầm thứ tự kích thước — lỗi rất dễ xảy ra vì cả hai đều là `usize`.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Nhân ma trận–vector",
+          "lineRange": [
+            119,
+            132
+          ],
+          "explanation": "`matvec` tính `y = A x` bằng cách với mỗi hàng `i` lấy tổng `a[i*n+j] * x[j]`. Đây là primitive được gọi trong mỗi bước của vòng khuếch tán nhiệt (`x ← x - α L x`) và khi tính đối biên `δ₀ x` để đo ứng suất cạnh, nên hiệu năng của nó ảnh hưởng trực tiếp tới thời gian chạy của `diffuse_and_excise_paradox`. Hàm không tận dụng cấu trúc thưa của Laplacian, điều chấp nhận được vì `d0` chỉ khoảng 5–18 đỉnh nhân stalk_dim.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Chiếu lên miền của toán tử PSD",
+          "lineRange": [
+            134,
+            153
+          ],
+          "explanation": "Đây là hàm tinh tế nhất của tệp. Thay vì tính nghịch đảo giả Moore–Penrose một cách tường minh, nó phân rã trị riêng `M = B Bᵀ` (đối xứng, nửa xác định dương), rồi chỉ giữ các cặp trị riêng `> tol`, cộng dồn `(uᵢᵀ y) uᵢ` — đúng là phép chiếu trực giao lên `im(M)`. Cách này ổn định số hơn nhiều so với nghịch đảo `(BᵀB)⁺` và trả kèm `rank` (số chiều ảnh), thứ mà `hodge_decompose_1cochain` dùng để tính số Betti. Cái bẫy: `tol` là ngưỡng tuyệt đối 1e-7, nên trị riêng rất nhỏ do nhiễu số có thể bị loại hoặc bị tính nhầm là dương tùy độ lớn ma trận; đây là lý do các test dùng sai số 1e-11 chứ không phải 1e-15.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Tích vô hướng và năng lượng",
+          "lineRange": [
+            155,
+            161
+          ],
+          "explanation": "`dot` dùng `zip` + `map` + `sum` để tính tích vô hướng, còn `norm_sq` chỉ là `dot(a, a)` — cố ý trả về bình phương chuẩn thay vì chuẩn. Việc tránh `sqrt` không chỉ là tối ưu vi mô: các đại lượng như năng lượng Hodge và ứng suất cạnh vốn được định nghĩa bằng bình phương chuẩn, nên so sánh trực tiếp `norm_sq` giữ nguyên độ chính xác và tránh sai số làm tròn của căn bậc hai. Chỉ những nơi thực sự cần độ dài Euclid (như `persistent_homology.rs`) mới gọi `.sqrt()`.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "crates/sheaf-core/src/sheaf_hodge.rs": {
+      "overview": "Lõi đại số tô-pô của bầy: định nghĩa bó tế bào với stalk `O(d)`, dựng các toán tử đối biên δ₀ và δ₁, Sheaf Laplacian, thực hiện phân rã Hodge rời rạc của 1-cochain, và chạy thuật toán khuếch tán nhiệt để cắt cạnh nghịch lý cực đại. Đây là nơi các khái niệm H⁰, H¹ và phân tích trực giao `Exact ⊕ Coexact ⊕ Harmonic` trở thành code cụ thể. Bước 4 của tour đọc tệp này như cầu nối giữa `linalg.rs` (primitive) và `main.rs` (người dùng).",
+      "sections": [
+        {
+          "title": "Mô-đun và import",
+          "lineRange": [
+            1,
+            6
+          ],
+          "explanation": "Doc mô-đun tóm tắt bốn năng lực: cohomology H⁰/H¹, connection Laplacian `O(d)`, Hodge decomposition và phẫu thuật chu trình nghịch lý. Khối `use` kéo đúng bảy primitive từ `crate::linalg`: `dot`, `jacobi_symmetric_eigen`, `matmul`, `matvec`, `norm_sq`, `project_onto_psd_range`, `transpose`. Danh sách này là một bản kiểm kê các thao tác số học mà tệp cần — không có phụ thuộc ngoài nào, và mọi phép phân rã trị riêng trong tệp đều đi qua `jacobi_symmetric_eigen` với số sweep cố định.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Kiểu dữ liệu mô tả phức bó",
+          "lineRange": [
+            8,
+            35
+          ],
+          "explanation": "`SheafEdge` lưu hai đỉnh `u`, `v` và hai ánh xạ hạn chế `r_u`, `r_v` kích thước `stalk_dim × stalk_dim` bố cục row-major; công thức đối biên sẽ là `R_u x_u - R_v x_v`, nên chiều của `r_u` và `r_v` phải khớp nhau. `SheafTriangle` không lưu đỉnh mà lưu **chỉ số cạnh** `e_uv`, `e_vw`, `e_uw` kèm ba dấu `±1` — đây chính là dữ liệu của ma trận biên 2, và việc dùng chỉ số cạnh (thay vì đỉnh) là điều kiện để δ₁ nhân được với 1-cochain. `CellularSheaf` gói tất cả lại với `num_vertices`, `stalk_dim`, `edges`, `triangles`; giả định ngầm là mọi stalk cùng chiều `d` và các cạnh được đánh số theo đúng thứ tự trong vector.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Kiểu báo cáo kết quả",
+          "lineRange": [
+            37,
+            69
+          ],
+          "explanation": "Ba struct này là hợp đồng dữ liệu giữa core và CLI/JSON. `HodgeDecomposition` chứa cả ba cochain lẫn ba năng lượng, sai số trực giao lớn nhất và `h1_betti_dim` — tức là vừa trả kết quả vừa trả bằng chứng kiểm chứng. `SheafSpectralAudit` gói số chiều `C⁰`/`C¹`, `h0_global_section_dim`, chỉ số bất nhất quán `holonomy_frustration_eta`, trị riêng lớn nhất (dùng để chọn bước khuếch tán), sai số `||δ₁δ₀||` và cờ `globally_consistent`. `ParadoxResolutionReport` ghi trạng thái trước/sau khi cắt: η, năng lượng dư, chỉ số cạnh bị cắt, cặp đỉnh đầu mút và số chiều H⁰ sau cắt. Việc dùng struct có kiểu tường minh thay vì tuple giúp `main.rs` đọc từng trường bằng tên, giảm nguy cơ hoán vị nhầm khi format JSON.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Các ma trận O(d) dựng sẵn",
+          "lineRange": [
+            71,
+            103
+          ],
+          "explanation": "Ba hàm này sinh các phần tử của nhóm trực giao dùng trong ví dụ và test. `rotation_2d_embedded` bắt đầu bằng ma trận đơn vị rồi ghi bốn phần tử của khối quay 2×2 vào mặt phẳng `(0,1)` — chỉ số `m[0], m[1], m[d], m[d+1]` chính là các vị trí `(0,0), (0,1), (1,0), (1,1)` trong bố cục row-major; có guard `d >= 2` để tránh panic với stalk 1 chiều. `mobius_flip_matrix` là đơn vị với `m[0] = -1`, tức phép phản xạ lật trục 0 — phần tử `O(d)` có định thức `-1`, đúng loại holonomy tạo ra dải Möbius. `identity_matrix` là trường hợp tầm thường. Cả ba đều trả `Vec<f64>` phẳng thay vì kiểu ma trận, nhất quán với toàn bộ engine.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Dựng đối biên δ₀ và δ₁",
+          "lineRange": [
+            105,
+            145
+          ],
+          "explanation": "`build_delta0` tạo ma trận `[|E|·d, |V|·d]`: với mỗi cạnh, khối hàng `e·d..(e+1)·d` nhận `+r_u` tại cột của `u` và `-r_v` tại cột của `v`, nên `(δ₀x)_e = R_u x_u - R_v x_v`. `build_delta1` tạo `[|F|·d, |E|·d]` và với mỗi tam giác chỉ ghi `sign_uv`, `sign_vw`, `sign_uw` vào các khối cột tương ứng của ba cạnh — ngầm giả định ánh xạ hạn chế từ cạnh lên mặt là **đồng nhất**. Đây là điểm cần nhớ: với hạn chế không tầm thường, `δ₁δ₀ ≠ 0` và toàn bộ lập luận trực giao của Hodge sẽ sai; README cũng thừa nhận ví dụ Hodge chỉ dùng hạn chế tầm thường. Mã không kiểm tra giả định này mà chỉ đo `||δ₁δ₀||` trong `spectral_audit`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Sheaf Laplacian và kiểm toán phổ",
+          "lineRange": [
+            147,
+            191
+          ],
+          "explanation": "`build_sheaf_laplacian` chỉ là `δ₀ᵀδ₀`, trả ma trận `[|V|·d, |V|·d]` đối xứng nửa xác định dương. `spectral_audit` lặp lại phép dựng đó (không tái dùng để giữ hàm thuần) rồi phân rã Jacobi 50 sweep, đếm các trị riêng `|λ| ≤ 1e-7` để lấy `h0_global_section_dim` — tức `dim ker L_F = dim H⁰`, và lấy trị riêng nhỏ nhất (kẹp `max(0.0)`) làm η. Nếu có tam giác, nó dựng thêm δ₁ và đo `||δ₁δ₀||_F` bằng `norm_sq(...).sqrt()`; ngược lại trả 0.0. Hai điều đáng chú ý: ngưỡng 1e-7 là tuyệt đối nên với Laplacian có phổ lớn, một trị riêng nhiễu nhỏ vẫn có thể bị đếm là không; và `globally_consistent = h0_dim >= d` là heuristic cho trường hợp liên thông một thành phần — về mặt lý thuyết đúng, nhưng nếu đồ thị không liên thông thì H⁰ có số chiều lớn hơn `d` một cách chính đáng.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Phân rã Hodge trực giao của 1-cochain",
+          "lineRange": [
+            193,
+            244
+          ],
+          "explanation": "Hàm nhận `y ∈ C¹` (dài `|E|·d`) và tách thành ba phần. Phần exact lấy bằng cách chiếu `y` lên miền của Laplacian hạ `Δ₁^{down} = δ₀δ₀ᵀ`, vì `im(δ₀δ₀ᵀ) = im(δ₀)`; phần coexact lấy bằng cách chiếu **cũng `y` gốc** lên miền của `Δ₁^{up} = δ₁ᵀδ₁` — hợp lệ chỉ vì `im δ₀ ⟂ im δ₁ᵀ` khi `δ₁δ₀ = 0`, nên không cần chiếu phần dư. Phần harmonic được tính bằng phép trừ `y - y_exact - y_coexact`, cách làm đảm bảo ba phần cộng lại đúng bằng `y` bất kể sai số chiếu, nhưng cũng có nghĩa mọi sai số sẽ dồn vào harmonic thay vì bị phát hiện. Năng lượng từng phần dùng `norm_sq`; sai số trực giao là max của ba trị tuyệt đối tích vô hướng; và `h1_betti = d1 - (rank_down + rank_up)` dùng `saturating_sub` để không underflow nếu ngưỡng `tol` đếm dư chiều. Đây chính là chỗ `project_onto_psd_range` ở bước 3 được dùng đúng mục đích.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Khuếch tán nhiệt và phẫu thuật cạnh nghịch lý",
+          "lineRange": [
+            246,
+            324
+          ],
+          "explanation": "Thuật toán chạy gradient descent trên năng lượng Dirichlet: `x ← x - α L x` với `α = 0.85 / max(λ_max, 1.0)`, hệ số 0.85 giữ bước đi dưới ngưỡng mất ổn định `2/λ_max`. Sau mỗi bước, vector được chuẩn hóa về chuẩn đơn vị nếu chuẩn > 1e-9 — chi tiết quan trọng vì với bó bị xoắn, `ker L = 0` nên gradient descent sẽ hội tụ về 0 và mọi thông tin về cạnh nghịch lý biến mất. Sau `steps` bước, nó tính `δ₀x` và chọn `e* = argmax ||(δ₀x)_e||²` — cạnh chịu ứng suất harmonic lớn nhất. Cạnh đó bị **xóa khỏi vector** (kèm việc bỏ toàn bộ tam giác), sheaf sửa được kiểm toán lại, rồi khuếch tán lần hai từ `x_init` với `2*steps` bước. Một bất đối xứng đáng chú ý: vòng thứ hai **không** chuẩn hóa vector, nên năng lượng dư sau cắt được đo trên một vector có thể đã co về rất nhỏ — đó là lý do `residual_energy_after_cut` gần 0 một cách dễ dàng, và cần đọc cùng η sau cắt chứ không chỉ riêng năng lượng.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Test: phẳng, Möbius và phẫu thuật",
+          "lineRange": [
+            327,
+            381
+          ],
+          "explanation": "Test đầu tiên dựng ba tình huống trên cùng stalk `d = 2`. Vành 4 agent với transport đồng nhất cho `H⁰ = 2` (hai chiều tự do của stalk) và `η < 1e-12`. Vành thứ hai nhân `rotation_2d_embedded(d, π/4)` trên mỗi cạnh: sau bốn cạnh tổng monodromy là quay `π`, tức `-I`, nên không còn vector bất động nào, `H⁰ = 0` và `η > 0.10` — đây là phiên bản 4 cạnh của nghịch lý Escher/liar. Cuối cùng `diffuse_and_excise_paradox` với `x0` cố định và 90 bước phải cắt đúng một cạnh để `η < 1e-11`, `H⁰` trở lại 2 và năng lượng dư `< 1e-8`. Các ngưỡng này rất chặt, nên test vừa kiểm tra tính đúng đắn toán học vừa kiểm tra độ ổn định số của toàn bộ pipeline Jacobi → chiếu → khuếch tán.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Test: trực giao Hodge và lỗ H¹",
+          "lineRange": [
+            383,
+            428
+          ],
+          "explanation": "Phức thử nghiệm có 5 đỉnh, 6 cạnh: tam giác `(0,1,2)` được lấp bởi một face với dấu `+1, +1, -1`, còn chu trình `1→2→3→4→1` để hở. Vì stalk `d = 1`, mỗi thành phần là scalar. Test kiểm bốn điều: `||δ₁δ₀|| < 1e-13` (phức đối bó đúng), `h1_betti_dim == 1` (đúng một lỗ 1 chiều), sai số trực giao `< 1e-11`, và `harmonic_energy > 0.25` (lưu thông quanh lỗ hở phải rơi vào thành phần harmonic). Cuối cùng là định luật Pythagoras của Hodge: `||y||² = ||y_exact||² + ||y_coexact||² + ||y_harm||²` sai khác `< 1e-10` — phép kiểm mạnh nhất vì nó bắt được cả ba phép chiếu cùng lúc. Đáng chú ý là test không kiểm `coexact_energy > 0` dù `y` được chọn có xoáy trên tam giác; năng lượng coexact thực tế dương nhưng không được khẳng định, một kẽ hở nhỏ trong độ phủ test.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "crates/sheaf-core/src/procrustes_learner.rs": {
+      "overview": "Mô-đun thực nghiệm của v2.0.0: ước lượng ma trận vận chuyển trực giao `Q ∈ O(d)` trực tiếp từ các cặp quan sát tiềm ẩn của hai agent, bằng phân rã cực Procrustes. Nó khép vòng giữa `linalg.rs` (bộ giải Jacobi) và `sheaf_hodge.rs` (kiểu bó): thay vì giả định các `r_u`, `r_v` đã biết, module này học chúng từ dữ liệu. Ở bước 5 của tour, đây là cầu nối cho phép đo holonomy trên chu trình agent thật.",
+      "sections": [
+        {
+          "title": "Mục tiêu và ràng buộc",
+          "lineRange": [
+            1,
+            9
+          ],
+          "explanation": "Doc mô-đun phát biểu bài toán chính xác: tìm `Q ∈ O(d)` cực tiểu `||X_u Qᵀ - X_v||_F²` từ các quan sát ghép cặp, trong Rust không phụ thuộc crate. Ký hiệu `X_u, X_v: [N × d]` cho thấy mỗi agent có `N` mẫu trong không gian tiềm ẩn `d` chiều, và `Q` phải là ma trận trực giao chứ không phải ma trận khả nghịch tổng quát — ràng buộc này chính là điều bảo toàn hình học của sheaf. Khối `use` chỉ cần ba hàm từ `linalg`: `jacobi_symmetric_eigen`, `matmul`, `transpose`, cho thấy toàn bộ thuật toán quy về phép phân rã trị riêng của một ma trận `d × d`.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Phân rã cực để học transport",
+          "lineRange": [
+            10,
+            30
+          ],
+          "explanation": "Hàm kiểm tra kích thước, rồi tính `M = X_vᵀ X_u` (`d × d`). Nghiệm Procrustes trực giao có dạng đóng `Q = M (MᵀM)^{-1/2}`; ở đây `MᵀM` đối xứng nửa xác định dương nên có thể phân rã Jacobi 50 sweep và dựng `(MᵀM)^{-1/2} = V diag(1/√λᵢ) Vᵀ` bằng cách cộng dồn từng cặp trị riêng/vector riêng. Chi tiết phòng thủ là `evals[col].max(1e-12).sqrt()`: nếu `M` suy biến (dữ liệu không trải đủ `d` chiều), trị riêng 0 sẽ bị kẹp thành `1e-12` thay vì gây chia cho 0 hay `inf`, đổi lại `Q` khi đó không còn thực sự trực giao và hàm không trả cờ cảnh báo nào. So với Kabsch dùng SVD kèm sửa dấu định thức, cách này giữ nguyên cả các `Q` có `det = -1`, điều cần thiết để biểu diễn phép phản xạ Möbius.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Test khôi phục O(3) có phản xạ",
+          "lineRange": [
+            32,
+            61
+          ],
+          "explanation": "Test chọn `d = 3`, `N = 48` và dựng `q_true` bằng `rotation_2d_embedded(d, 0.73)` (quay 0.73 rad trong mặt phẳng `(0,1)`), sau đó gán `q_true[8] = -1.0` — chỉ số 8 trong bố cục row-major 3×3 là phần tử `(2,2)`, tức lật trục thứ ba, biến ma trận thành phần tử `O(3)` có định thức `-1`. Dữ liệu `x_u` là các hàm sin/cos tất định (không ngẫu nhiên, nên test tái lập được), và `x_v = X_u Qᵀ` được tạo bằng chính `transpose` + `matmul` của module. Hàm phải khôi phục `Q` với sai số tuyệt đối lớn nhất `< 1e-10`, một ngưỡng rất chặt chứng minh phân rã cực hoạt động đúng với cả phản xạ — điều mà nhiều cách ước lượng transport chỉ làm được với `SO(3)`.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "crates/sheaf-core/src/persistent_homology.rs": {
+      "overview": "Hiện thực Vietoris–Rips persistent homology chính xác trên trường F2 cho phức tối đa 2-simplex, dùng rút gọn cột ma trận biên từ trái sang phải. Kết quả là các khoảng bền vững H₀ (cụm) và H₁ (vòng), cho phép phân biệt quỹ đạo suy luận tiến triển với bẫy vòng tròn S¹. Ở bước 6 của tour, mô-đun này bổ sung chiều thời gian (filtration) cho phân tích tĩnh của Sheaf Laplacian.",
+      "sections": [
+        {
+          "title": "Kiểu dữ liệu và khoảng bền vững",
+          "lineRange": [
+            1,
+            49
+          ],
+          "explanation": "`PersistenceInterval` lưu `dimension`, `birth`, `death`, với quy ước `death = f64::INFINITY` cho lớp thiết yếu; phương thức `lifetime(cap_radius)` thay vô cực bằng bán kính tối đa để mọi so sánh đều hữu hạn và kẹp kết quả `max(0.0)`. `PersistentHomologyReport` gói số điểm, số simplex, bán kính filtration, hai danh sách khoảng, độ bền H₁ lớn nhất và cờ phát hiện vòng. `Simplex` là struct private với `verts: [usize; 3]` cố định 3 phần tử — lựa chọn có chủ ý để tránh cấp phát `Vec` cho hàng nghìn simplex, đổi lại phải quy ước phần tử thừa bằng 0. `euclid_dist` tính khoảng cách bằng tổng bình phương rồi `sqrt`, không kiểm tra độ dài hai vector.",
+          "tourOrder": 6
+        },
+        {
+          "title": "XOR cột trên F2",
+          "lineRange": [
+            51,
+            75
+          ],
+          "explanation": "`xor_sorted_cols` là trái tim của số học mod 2: nó hợp hai vector chỉ số hàng đã sắp xếp và loại bỏ phần tử xuất hiện ở cả hai — chính là tổng đối xứng, tức phép cộng vector trên F2. Cài đặt dùng hai con trỏ kiểu merge sort nên chạy tuyến tính theo tổng độ dài thay vì dựng bảng băm. Kết quả vẫn giữ thứ tự tăng dần, điều kiện bắt buộc để bước sau lấy `cols[j].last()` làm phần tử pivot (lowest row = chỉ số lớn nhất). Nếu thứ tự bị phá, toàn bộ thuật toán rút gọn sẽ so sánh sai pivot.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Dựng phức Vietoris–Rips",
+          "lineRange": [
+            77,
+            135
+          ],
+          "explanation": "Hàm nhận danh sách điểm, bán kính tối đa và ngưỡng độ bền. Trước hết nó tính ma trận khoảng cách đối xứng `n × n` (chỉ tính nửa trên rồi phản chiếu). Sau đó dựng ba tầng simplex: 0-simplex với `filt = 0.0`; 1-simplex nếu khoảng cách `≤ max_radius`, với `filt` bằng chính khoảng cách; 2-simplex nếu cả ba cạnh đều trong bán kính, với `filt` bằng **cạnh dài nhất** — đúng định nghĩa phức clique của Vietoris–Rips, nơi một tam giác chỉ xuất hiện khi cả ba đỉnh đôi một đủ gần. Việc lọc 2-simplex bằng `duv > max_radius` trước vòng `w` là tối ưu cắt tỉa sớm. Không có simplex chiều cao hơn, nên H₂ luôn tầm thường — giới hạn được nêu rõ trong doc mô-đun.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Sắp thứ tự filtration và dựng cột biên",
+          "lineRange": [
+            137,
+            176
+          ],
+          "explanation": "Các simplex được sắp theo bộ ba khóa `(filt, dim, verts)`: filtration tăng dần, cùng giá trị thì chiều thấp trước, cùng chiều thì thứ tự từ điển đỉnh. Đây là điều kiện để một filtration hợp lệ — mọi mặt của một simplex phải xuất hiện trước nó. Sau đó hai mảng ánh xạ `v_idx` (đỉnh → chỉ số filtration) và `e_idx` (cặp đỉnh → chỉ số cạnh) được dựng để tra cứu O(1); cạnh không tồn tại giữ giá trị `usize::MAX`. Cột biên được lưu thưa dưới dạng `Vec<Vec<usize>>`: 0-simplex rỗng, 1-simplex hai chỉ số đỉnh, 2-simplex ba chỉ số cạnh, tất cả sắp xếp tăng dần. Trên F2 không có dấu nên chỉ cần danh sách chỉ số — đây là lý do biểu diễn này vừa gọn vừa nhanh.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Rút gọn cột và ghép cặp sinh–diệt",
+          "lineRange": [
+            178,
+            209
+          ],
+          "explanation": "Đây là thuật toán chuẩn của persistent homology. Với mỗi cột `j` theo thứ tự filtration, nó lặp: lấy `low_row` là chỉ số hàng lớn nhất còn lại; nếu hàng đó đã có chủ (`pivot_owner`), XOR cột `j` với cột của chủ để triệt tiêu; nếu chưa, đăng ký `j` làm chủ của hàng, đánh dấu `paired_row`, và ghi nhận một cặp sinh–diệt: simplex `low_row` sinh lớp, simplex `j` giết nó. Khoảng có `death - birth <= 1e-10` bị bỏ vì là nhiễu số. Chiều của khoảng lấy từ `simplices[low_row].dim`, tức chiều của simplex **sinh**, và kết quả được phân loại vào `h0_intervals` hoặc `h1_intervals`; các chiều khác bị bỏ qua. Vòng `while let` với `break` ở nhánh else là điểm dễ đọc sai nhất: chỉ nhánh đăng ký pivot mới thoát vòng, còn nhánh XOR tiếp tục cho tới khi cột rỗng hoặc tìm được pivot mới.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Lớp thiết yếu và báo cáo",
+          "lineRange": [
+            211,
+            242
+          ],
+          "explanation": "Sau khi rút gọn, một cột rỗng và chưa từng bị ghép làm `low_row` tương ứng với lớp đồng điều không bao giờ chết trong bán kính khảo sát — lớp thiết yếu. Hàm tạo khoảng với `death = f64::INFINITY`, phân loại theo chiều và bỏ qua chiều 2. Với H₁, độ bền được tính qua `lifetime(max_radius)` để vô cực trở thành hữu hạn, rồi lấy max; cờ `h1_topological_loop_detected` bật khi độ bền đó vượt ngưỡng do người gọi truyền vào. Lưu ý: H₀ thiết yếu (các cụm không bao giờ nhập) cũng được báo với `death` vô cực nhưng không ảnh hưởng tới quyết định phát hiện vòng — ngưỡng chỉ áp cho H₁.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Test phân biệt vòng tròn và chuỗi tiến triển",
+          "lineRange": [
+            244,
+            282
+          ],
+          "explanation": "Test dựng hai quỹ đạo 16 điểm trong R⁴. Quỹ đạo thứ nhất nằm trên đường tròn bán kính 1 với nhiễu nhỏ ở hai tọa độ phụ; comment giải thích trực giác: vòng tròn sinh ra khi cạnh dài khoảng `2·sin(π/16) ≈ 0.39` và chết khi tam giác đều xuất hiện ở khoảng `√3 ≈ 1.73`. Test khẳng định cờ phát hiện bật và độ bền `> 1.15` (giá trị kỳ vọng ~1.34). Quỹ đạo thứ hai là chuỗi tiến triển `t = 0.25k` uốn nhẹ, không có vòng, nên cờ phải tắt và độ bền `< 0.05`. Cặp đối chứng này chính là bằng chứng thực nghiệm cho tuyên bố của dự án: barcode H₁ phân biệt được bẫy suy luận vòng tròn với tiến triển tuyến tính.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "crates/sheaf-cli/src/main.rs": {
+      "overview": "Điểm vào thực thi của toàn dự án: chạy một kịch bản xác minh tổng hợp gồm kiểm toán phổ bó phẳng và bó xoắn Möbius, phẫu thuật cạnh nghịch lý bằng khuếch tán nhiệt, phân rã Hodge của 1-cochain, và barcode F2 Vietoris–Rips, rồi ghi báo cáo JSON. Bước 7 của tour coi tệp này là nơi mọi mô-đun ở các bước 3–6 gặp nhau và tạo ra artifact được commit. Vì không dùng `serde_json`, toàn bộ JSON được format bằng tay — một quyết định trực tiếp từ ràng buộc zero-dependency.",
+      "sections": [
+        {
+          "title": "Import và khung hàm xác minh",
+          "lineRange": [
+            1,
+            13
+          ],
+          "explanation": "Các import chỉ gồm thư viện chuẩn (`env`, `fs`, `PathBuf`, `Instant`) và hai mô-đun của `sheaf-core`: `compute_vr_persistent_homology` cùng nhóm `identity_matrix`, `rotation_2d_embedded`, `CellularSheaf`, `SheafEdge`, `SheafTriangle`. `run_full_verification` nhận thư mục đích, trả `Result<(), String>` (dùng `String` thay vì kiểu lỗi tùy biến để giữ đơn giản), khởi động đồng hồ `Instant::now()` ngay dòng đầu và tạo thư mục bằng `create_dir_all` trước khi làm bất cứ việc gì. Đồng hồ này đo toàn bộ ba thí nghiệm, nên `runtime_ms` trong artifact bao gồm cả thời gian dựng ma trận và phân rã trị riêng.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Thí nghiệm 1: bó phẳng, Möbius và phẫu thuật",
+          "lineRange": [
+            15,
+            54
+          ],
+          "explanation": "Stalk `d = 3`, `id = identity_matrix(3)`. Bó phẳng là vành 5 agent với `r_u = r_v = id` trên mọi cạnh. Bó xoắn dùng `rot_paradox = rotation_2d_embedded(3, π/5)` với `rot_paradox[8] = -1.0`: chỉ số 8 là phần tử `(2,2)`, tức lật trục thứ ba. Vì mọi cạnh đều dùng cùng `r_u` và `r_v = id`, holonomy quanh chu trình 5 cạnh là lũy thừa bậc 5: phép quay `5·π/5 = π` (bằng `-I₂` trên mặt phẳng `(0,1)`) nhân với `(-1)⁵ = -1` trên trục 2 — tổng lại đúng bằng `-I₃`, không có vector bất động, nên `H⁰ = 0` và η dương (0.381966 theo artifact). Vector khởi tạo là cos tất định của chỉ số, rồi `diffuse_and_excise_paradox(&x_init, 100)` chạy 100 bước khuếch tán trước khi cắt cạnh.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Thí nghiệm 2: Hodge trên phức có tam giác",
+          "lineRange": [
+            56,
+            79
+          ],
+          "explanation": "Vì `id1 = vec![1.0]`, stalk ở đây là 1 chiều nên mọi ánh xạ hạn chế là scalar 1. Đồ thị có 5 đỉnh, 6 cạnh: tam giác `(0,1,2)` được lấp bởi một `SheafTriangle` với các cạnh `e_uv = 0` (`0→1`), `e_vw = 1` (`1→2`), `e_uw = 2` (`0→2`) và dấu `+1, +1, -1`; ba cạnh còn lại tạo chu trình hở `2→3→4→1`. Cấu trúc này cố ý tạo đúng một lỗ H¹. Hàm gọi `spectral_audit` để lấy `||δ₁δ₀||` rồi `hodge_decompose_1cochain` với vector `y` cố định có cả xoáy trên tam giác lẫn lưu thông quanh lỗ. Chú ý `r_v: id1` ở cạnh cuối là `id1` bị move (không `clone`), chi tiết Rust hợp lệ vì đó là lần dùng cuối.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Thí nghiệm 3: bẫy vòng tròn so với chuỗi tiến triển",
+          "lineRange": [
+            81,
+            98
+          ],
+          "explanation": "Hai quỹ đạo 18 điểm trong R⁴. `loop_traj` đặt điểm thứ `k` tại góc `2πk/18` với hai tọa độ nhiễu điều hòa nhỏ, tạo một vòng S¹ gần phẳng. `chain_traj` là đường thẳng `t = 0.24k` uốn nhẹ theo sin, không bao giờ khép kín. Cả hai được đưa vào `compute_vr_persistent_homology` với cùng tham số `max_radius = 2.0` và ngưỡng độ bền `0.55`, nên khác biệt đầu ra chỉ đến từ hình học quỹ đạo chứ không từ cấu hình. Sau đó `t0.elapsed()` được đổi sang mili-giây và lưu vào `ms`, giá trị sẽ xuất hiện trong `runtime_ms`.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Sinh JSON bằng format! và ghi tệp",
+          "lineRange": [
+            100,
+            128
+          ],
+          "explanation": "Đây là phần dài nhất và dễ lỗi nhất của tệp: một chuỗi format duy nhất chứa toàn bộ JSON, với 22 tham số vị trí truyền vào theo đúng thứ tự xuất hiện. Vì không có `serde_json`, mọi dấu ngoặc phải escape thủ công (`{{` và `}}`), và các placeholder dùng định dạng số cố định như `{:.12}`, `{:.6}`, `{:.14}` để kết quả ổn định giữa các lần chạy — điều kiện để CI so sánh artifact. Chuỗi `claim_scope` được hard-code ngay trong template, không tính từ dữ liệu, và cũng chính là chuỗi mà integration test bảo vệ. Cuối cùng `fs::write` ghi `sheaf_telemetry.json` vào thư mục đích rồi `println!` in ra stdout; lỗi ghi được chuyển thành `String` qua `map_err`. Rủi ro cố hữu: thêm một trường mà quên tham số sẽ lỗi biên dịch, nhưng đặt sai thứ tự thì vẫn biên dịch được và tạo ra JSON sai kiểu — không có kiểm tra runtime nào bắt được.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Hàm main và xử lý tham số",
+          "lineRange": [
+            130,
+            140
+          ],
+          "explanation": "`main` thu tham số dòng lệnh, lấy `args.get(2)` làm thư mục đích và mặc định `artifacts` nếu thiếu. Tham số thứ nhất (`args[1]`, thường là `verify-all`) bị bỏ qua hoàn toàn, nên CLI chấp nhận mọi tên lệnh con — một lựa chọn tối giản giải thích vì sao README dùng `verify-all` mà không cần parser. Lỗi từ `run_full_verification` được in ra stderr qua `eprintln!` và thoát với mã 1, đủ để CI phát hiện thất bại. Không có `--help`, không kiểm tra tham số thừa: công cụ này là script xác minh chứ không phải ứng dụng CLI đa dụng.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "crates/sheaf-cli/tests/claim_scope.rs": {
+      "overview": "Integration test duy nhất của crate CLI, và là một bài kiểm tra về tính trung thực khoa học hơn là về code. Nó đọc artifact telemetry đã commit và khẳng định trường `claim_scope` vẫn tuyên bố đây là fixture tổng hợp, không phải phép đo trên LLM. Ở bước 7 của tour, tệp này là chốt chặn để tuyên bố giới hạn không bị xóa nhầm trong các lần tái sinh artifact.",
+      "sections": [
+        {
+          "title": "Chốt chặn claim_scope",
+          "lineRange": [
+            1,
+            10
+          ],
+          "explanation": "Test dựng đường dẫn từ `env!(\"CARGO_MANIFEST_DIR\")` — hằng chuỗi được nhúng lúc biên dịch — rồi `join` hai cấp lên để trỏ tới `artifacts/sheaf_telemetry.json` ở gốc repo, nhờ vậy test chạy đúng dù `cargo test` được gọi từ đâu. Nó đọc toàn bộ tệp bằng `fs::read_to_string` với `expect` báo lỗi rõ ràng nếu artifact không đọc được, rồi `assert!` rằng văn bản chứa **đúng nguyên văn** chuỗi `\"claim_scope\": \"synthetic_5_agent_o3_mobius_hodge_and_f2_vr_fixtures_not_llm_measurements\"`. Ba điểm đáng chú ý: đây là so khớp chuỗi chứ không parse JSON, nên chỉ cần artifact còn chuỗi đó ở bất kỳ đâu là test qua; khoảng trắng và thứ tự khóa phải khớp chính xác với `main.rs`; và test không kiểm tra các con số, nên CI vẫn phải có bước so sánh riêng để chống trôi lệch số liệu.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "artifacts/sheaf_telemetry.json": {
+      "overview": "Artifact đã commit, là đầu ra của `sheaf-cli` và là dữ liệu đầu vào cho script vẽ hình, README và bài báo. Nó ghi thời gian chạy, trường `claim_scope` nói rõ phạm vi bằng chứng, và số đo của ba thí nghiệm: cohomology bó (phẳng/xoắn/sau phẫu thuật), phân rã Hodge, và persistent homology F2 Vietoris–Rips. Ở bước 7 của tour, đây là nơi các con số của code trở thành bằng chứng có thể trích dẫn — và cũng là tệp mà integration test bảo vệ.",
+      "sections": [
+        {
+          "title": "Metadata và phạm vi tuyên bố",
+          "lineRange": [
+            1,
+            4
+          ],
+          "explanation": "Ba trường đầu định danh artifact: `engine` ghi phiên bản và bản chất zero-dependency, `runtime_ms` là 1.42 (thời gian chạy toàn bộ ba thí nghiệm, rất nhỏ vì kích thước ma trận chỉ vài chục chiều), và `claim_scope` là chuỗi dài khẳng định dữ liệu chỉ gồm fixture tổng hợp 5 agent O(3) Möbius, Hodge và F2 VR — không phải phép đo LLM. Trường `claim_scope` không phải metadata trang trí: nó là đối tượng của một integration test, nên việc xóa hay sửa nó sẽ làm hỏng build. Đọc artifact mà bỏ qua dòng này là đọc sai bản chất bằng chứng.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Số đo cohomology bó",
+          "lineRange": [
+            5,
+            14
+          ],
+          "explanation": "Khối `cellular_sheaf_cohomology` chứa kết quả thí nghiệm 1 với stalk `d = 3`. Bó phẳng cho `h0_dim = 3` và `eta ≈ 0` (in 12 chữ số thập phân đều 0) — đúng kỳ vọng vì ba chiều tự do của stalk đều là section toàn cục. Bó xoắn cho `h0_dim = 0` và `eta = 0.381966` (xấp xỉ `(3-√5)/2`), xác nhận holonomy `-I₃` giết toàn bộ H⁰. Cạnh bị phẫu thuật là `[2, 3]`, tức cạnh chỉ số 2 nối đỉnh 2 và 3 — cạnh chịu ứng suất harmonic lớn nhất sau 100 bước khuếch tán với vector khởi tạo cos cố định, nên con số này phụ thuộc `x_init` chứ không phải bất biến của bó. Sau khi cắt, `post_excision_eta` và `post_excision_residual_energy` đều 0, `h0_dim` trở lại 3: đồng thuận toàn cục được khôi phục chính xác.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Số đo phân rã Hodge",
+          "lineRange": [
+            15,
+            22
+          ],
+          "explanation": "Khối `discrete_hodge_theory` ứng với phức 5 đỉnh, 6 cạnh có một tam giác được lấp. `cochain_complex_d1_d0_norm` bằng 0 ở 14 chữ số, xác nhận `δ₁δ₀ = 0` — điều kiện để phân rã trực giao hợp lệ. `h1_betti_number = 1` khớp với đúng một lỗ hở. Ba năng lượng `0.277273` (exact), `2.253333` (coexact) và `4.659394` (harmonic) cộng lại xấp xỉ `7.19`, bằng `||y||²` của vector 1-cochain đầu vào — đây là định luật Pythagoras của Hodge được kiểm bằng số. `orthogonality_max_error` bằng 0 cho thấy ba thành phần trực giao tới độ chính xác in được, mạnh hơn ngưỡng `1e-11` mà test yêu cầu.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Số đo persistent homology F2",
+          "lineRange": [
+            23,
+            30
+          ],
+          "explanation": "Khối cuối so sánh hai quỹ đạo 18 điểm. Bẫy vòng tròn tạo 851 simplex (đỉnh + cạnh + tam giác trong bán kính 2.0) với `circular_trap_max_h1_persistence = 1.38481` và `circular_trap_detected = true` — thanh H₁ sống rất lâu, đúng dấu hiệu của một lỗ S¹. Chuỗi tiến triển có `max_h1_persistence` in ra `0.00000` và cờ `false`, tức không có vòng bền nào vượt ngưỡng 0.55. Cặp đối chứng này là bằng chứng định lượng cho tuyên bố cốt lõi của mô-đun: phân biệt được vòng lặp suy luận với tiến triển tuyến tính chỉ từ hình học của quỹ đạo tiềm ẩn. Lưu ý các số được làm tròn 5 chữ số, nên `0.00000` có thể là giá trị rất nhỏ chứ không chắc tuyệt đối bằng 0.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "lean/README.md": {
+      "overview": "Tệp hướng dẫn cho thư mục `lean` — mô hình Lean 4 mô phỏng lõi đại số tô-pô của dự án. Nó nói rõ đây là một mô hình rút gọn (kernel-only), chỉ dùng `decide +kernel` trên số hữu tỉ `Rat`, không cần Mathlib, và liệt kê các định lý then chốt cùng giới hạn phạm vi. Đây là điểm neo của Bước 8 trong tour: nó giải thích cách chạy `lake build` để máy kiểm chứng độc lập các tuyên bố toán học song song với bản Rust.",
+      "sections": [
+        {
+          "title": "Giới thiệu và nguồn gốc mô hình",
+          "lineRange": [
+            1,
+            5
+          ],
+          "explanation": "Phần mở đầu xác định mục tiêu: đây là mô hình Lean 4 chỉ cho phần kernel, không phải bản chuyển toàn bộ repo. Liên kết tới `neuralese-lean-verify` cho thấy bộ chứng minh này là một bản sao (mirror) của một audit suite bên ngoài, được đưa vào repo để người đọc có thể kiểm chứng tại chỗ.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Danh sách tệp",
+          "lineRange": [
+            7,
+            9
+          ],
+          "explanation": "Hai tệp được nêu: `SheafCohomology.lean` là mô hình chính, `Basic.lean` là các bổ trợ đại số hữu tỉ dùng chung. Việc tách riêng lớp bổ trợ giúp mô-đun chính chỉ tập trung vào cấu trúc bó, và cho phép tái sử dụng các bổ đề `Rat` ở nơi khác.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Cách chạy lake build",
+          "lineRange": [
+            11,
+            17
+          ],
+          "explanation": "Hướng dẫn yêu cầu toolchain Lean 4.39+ và chạy `lake build` trong thư mục `lean`. Đây chính là giao điểm với `lakefile.toml`: Lake đọc cấu hình thư viện `NeuraleseVerify` rồi biên dịch toàn bộ các tệp `.lean` theo đồ thị `import`.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Cam kết không sorry, không axiom",
+          "lineRange": [
+            19,
+            21
+          ],
+          "explanation": "Điểm quan trọng nhất về mặt tin cậy: mọi số học hữu hạn/ chính xác đều được đóng bằng `decide +kernel`, không có `sorry`, không axiom tự định nghĩa, không native-evaluation. Các axiom bắc cầu còn lại chỉ là `propext`, `Classical.choice`, `Quot.sound` — tức là những axiom nền của chính Lean, nên chứng minh không phụ thuộc vào giả thiết ẩn nào của tác giả.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Tên các định lý then chốt",
+          "lineRange": [
+            23,
+            24
+          ],
+          "explanation": "Danh sách tên định lý đóng vai trò bản đồ tra cứu nhanh: từ `cochain_complex` (δ₁∘δ₀ = 0) đến `hodge_cochain_identity`. Đọc danh sách này trước rồi mới mở `SheafCohomology.lean` sẽ giúp định vị từng khối chứng minh nhanh hơn nhiều.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Giới hạn phạm vi",
+          "lineRange": [
+            26,
+            29
+          ],
+          "explanation": "Phần này tự rào: mô hình đại số rút gọn, KHÔNG chứng minh tương đương với bản Rust/Python/JavaScript/WASM, cũng không chứng minh các tuyên bố benchmark thực nghiệm. Đây là kiểu ghi chú trung thực (honest scoping) rất đáng chú ý — nó ngăn người đọc suy diễn quá mức từ một chứng minh hình thức sang toàn bộ hệ thống.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "lean/NeuraleseVerify.lean": {
+      "overview": "Tệp gốc (root module) của thư viện Lean: chỉ gồm hai dòng `import` gộp `Basic` và `SheafCohomology`. Trong Lean 4, tệp gốc chính là nơi khai báo toàn bộ bề mặt công khai của thư viện — biên dịch tệp này sẽ kéo theo toàn bộ cây phụ thuộc. Đây là mảnh ghép nhỏ nhưng thiết yếu của Bước 8, và nó khớp với `[[lean_lib]] name = \"NeuraleseVerify\"` trong `lakefile.toml`.",
+      "sections": [
+        {
+          "title": "Gộp mô-đun con",
+          "lineRange": [
+            1,
+            2
+          ],
+          "explanation": "Hai dòng import tạo thành barrel cho thư viện chứng minh: `Basic` phải đứng trước vì `SheafCohomology` dùng các bổ đề `Rat` trong đó. Vì Lean biên dịch theo đồ thị import, tệp này không chứa logic nào — nó chỉ đảm bảo `lake build` chạm tới mọi định lý, và người dùng chỉ cần `import NeuraleseVerify` là có tất cả.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "lean/NeuraleseVerify/Basic.lean": {
+      "overview": "Lớp bổ trợ đại số hữu tỉ dùng chung, xây trên `Std` (không Mathlib). Mọi bất đẳng thức cơ bản về bình phương, phép chia và hiệu số đều được chứng minh trên `Rat` để các chứng minh phía sau có thể dùng `grind` mà vẫn giữ tính chính xác tuyệt đối. Tệp này là nền của Bước 8 và là ví dụ sạch về cách viết chứng minh nhỏ, có thể tái dùng.",
+      "sections": [
+        {
+          "title": "Khai báo mục tiêu mô-đun",
+          "lineRange": [
+            1,
+            9
+          ],
+          "explanation": "Chỉ import `Std` và đặt vấn đề trong khối doc-comment `/-! ... -/`. Lý do chọn `Rat` thay vì `Float`: số học hữu tỉ là chính xác tuyệt đối nên kernel có thể kiểm tra từng bước, điều không làm được với số thực dấu phẩy động.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Hằng số 2 dương và khác 0",
+          "lineRange": [
+            11,
+            16
+          ],
+          "explanation": "Mở `namespace Neuralese` và chứng minh hai sự kiện nền: `(0:Rat) < 2` bằng `decide +kernel` (tính toán cụ thể, đóng bằng kernel, không cần tactic phức tạp) và `2 ≠ 0` bằng `grind`. Đây là mẫu phân biệt hai phong cách: việc hữu hạn thì `decide`, việc suy luận thì `grind`.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Bình phương không âm",
+          "lineRange": [
+            17,
+            28
+          ],
+          "explanation": "`rat_mul_self_nonneg` chia trường hợp theo dấu của `x`; ở nhánh âm, nó lật dấu bằng `-x` rồi dùng `(-x)*(-x) = x*x`. Sau đó `rat_sq_nonneg` quy `x^2` về `x*x` để tái dùng bổ đề trước. Cách chia nhỏ như vậy giúp tránh phụ thuộc vào automation nặng và giữ chứng minh dễ đọc.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Tính dương của phép chia",
+          "lineRange": [
+            30,
+            37
+          ],
+          "explanation": "Hai bổ đề `rat_div_nonneg` và `rat_div_pos` đều mở `Rat.div_def` để biến chia thành nhân với nghịch đảo, rồi dùng `Rat.inv_pos`. Đây chính là các bổ đề mà phần năng lượng Hodge và các bất đẳng thức chuẩn sẽ cần, nên chúng được đặt ở lớp dùng chung thay vì lặp lại trong mô-đun bó.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Bổ đề thứ tự và suy ra bằng grind",
+          "lineRange": [
+            38,
+            44
+          ],
+          "explanation": "Bốn bổ đề cuối (`rat_add_pos`, `rat_sub_nonneg_of_le`, `rat_le_of_sub_nonneg`, `rat_nonneg_of_sq_zero`) đều đóng bằng một dòng `grind`. Chúng là các phép biến đổi qua lại giữa `a ≤ b` và `0 ≤ b - a`, cùng quy tắc \"bình phương bằng 0 thì bằng 0\" — những bước đệm mà các chứng minh hình học phía sau gọi liên tục.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "lean/NeuraleseVerify/SheafCohomology.lean": {
+      "overview": "Mô hình hình thức chính: bó tế bào vô hướng trên một tam giác được lấp (3 đỉnh, 3 cạnh, 1 mặt 2-simplex). Tệp chứng minh phức đối bó δ₁∘δ₀ = 0, mô tả H⁰ như các 0-cochain hằng, tính trực giao exact–coexact, holonomy xoay 90° triệt tiêu mọi tiết diện toàn cục, và cuối cùng dựng một phân rã Hodge tường minh. Đây là đối trọng hình thức của `sheaf_hodge.rs` và là trọng tâm của Bước 8.",
+      "sections": [
+        {
+          "title": "Khai báo mô hình",
+          "lineRange": [
+            1,
+            14
+          ],
+          "explanation": "Doc-comment liệt kê chính xác bốn kết quả sẽ được chứng minh và chỉ rõ chúng phản chiếu `crates/sheaf-core/src/sheaf_hodge.rs`. Việc ghi rõ \"scalar cellular sheaf trên tam giác được lấp\" ngay từ đầu rất quan trọng: nó giới hạn phạm vi — không có hệ số O(d), không có phức tổng quát.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Không gian 0-cochain và 1-cochain",
+          "lineRange": [
+            16,
+            28
+          ],
+          "explanation": "`V3` (ba giá trị tại đỉnh) là C⁰, `E3` (ba giá trị tại cạnh, đặt tên theo cặp đỉnh `y01`, `y12`, `y02`) là C¹. Cả hai là `structure` với trường `Rat` và derive `DecidableEq`, `Repr` — điều này cho phép dùng `decide` và in giá trị khi gỡ lỗi, đồng thời tránh phải định nghĩa kiểu véc-tơ tổng quát.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Đối biên δ₀, δ₁ và tích vô hướng",
+          "lineRange": [
+            30,
+            40
+          ],
+          "explanation": "`d0` lấy hiệu giữa hai đầu mút của mỗi cạnh — dạng rời rạc của gradient; `d1` là `y01 + y12 - y02`, tức tổng có dấu quanh tam giác [0,1,2] (định hướng cạnh `02` ngược chiều). `coexact phi` chính là chuyển vị của δ₁: `⟨phi, phi, -phi⟩`, thể hiện rằng ảnh của δ₁ᵀ là các 1-cochain \"curl\" thuần. `dotE` là tích vô hướng Euclid trên C¹, công cụ để phát biểu trực giao.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Phức đối bó và mô tả H⁰",
+          "lineRange": [
+            42,
+            56
+          ],
+          "explanation": "`cochain_complex` chứng minh δ₁(δ₀x) = 0 bằng cách `cases x` rồi `simp` mở định nghĩa và `grind` — minh họa mẫu chứng minh \"khai triển rồi để arithmetic solver đóng\". `h0_iff_constant` phát biểu mạnh hơn: hạt nhân của δ₀ đúng bằng các 0-cochain hằng, chứng minh hai chiều bằng `constructor`, cho thấy trên đồ thị liên thông thì \"không bất đồng\" tương đương \"mọi đỉnh bằng nhau\".",
+          "tourOrder": 8
+        },
+        {
+          "title": "Trực giao exact–coexact",
+          "lineRange": [
+            58,
+            67
+          ],
+          "explanation": "`exact_coexact_orthogonal` nói `dotE (d0 x) (coexact phi) = 0`: ảnh của δ₀ vuông góc với ảnh của δ₁ᵀ. `exact_coexact_factor` giải thích WHY: tích vô hướng đó bằng `phi * d1 (d0 x)`, và vì phức đối bó triệt tiêu nên bằng 0. Đây chính là lõi đại số của phân rã Hodge, và là bổ đề được tái dùng ở phần sau.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Holonomy xoay 90 độ",
+          "lineRange": [
+            69,
+            84
+          ],
+          "explanation": "`quarterTurn v = (-v.2, v.1)` mô hình hóa ánh xạ vận chuyển xoay 90°. `frustrated_holonomy_kills_H0` chứng minh điểm bất động duy nhất là vectơ 0 — nên vòng xoắn không có tiết diện phẳng khác không, tức H⁰ = 0. `quarterTurn_iters` bổ sung bằng `decide +kernel`: hai lần xoay bằng `-I` (phản xạ Möbius), bốn lần bằng identity, giải thích vì sao vòng Möbius vẫn \"đóng\" nhưng bị xoắn.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Định lý Pythagoras cho phân rã Hodge",
+          "lineRange": [
+            86,
+            99
+          ],
+          "explanation": "`hodge_energy_split` phát biểu dạng tổng quát: nếu `y = e + c + h` theo từng thành phần và ba thành phần đôi một trực giao thì `‖y‖² = ‖e‖² + ‖c‖² + ‖h‖²`. Lưu ý cách phát biểu: giả thiết tổng được viết thành ba đẳng thức theo từng cạnh (`hsum`, `hsum2`, `hsum3`) thay vì đẳng thức cấu trúc, vì `E3` không có instance cộng — một chi tiết hiện thực đáng để ý.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Dựng phân rã Hodge tường minh",
+          "lineRange": [
+            101,
+            117
+          ],
+          "explanation": "Mở lại namespace và định nghĩa phân rã cụ thể: `hodgePhi y := d1 y / 3` (hệ số coexact, chia 3 vì δ₁ᵀδ₁ = 3 trên tam giác), `hodgeCoexact`, rồi `hodgeExact = y - coexact` và `hodgePotential` dựng 0-cochain có δ₀ đúng bằng phần exact. Không có thành phần harmonic vì tam giác được lấp có H¹ = 0 — chính là điều doc-comment nêu.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Kiểm chứng các thuộc tính phân rã",
+          "lineRange": [
+            118,
+            147
+          ],
+          "explanation": "Ba định lý cuối khép kín câu chuyện: `hodge_cochain_identity` (phần exact nằm trong hạt nhân δ₁), `hodgeExact_is_exact` (nó thực sự là ảnh của δ₀ qua `hodgePotential`), `hodge_sum` (tổng hai phần đúng bằng `y`), `hodge_orthogonal` và `hodge_energy_decomposition` (Pythagoras). Đáng chú ý: `hodge_orthogonal` không tính lại mà `rw [← hodgeExact_is_exact y]` rồi gọi bổ đề tổng quát — một ví dụ đẹp về tái dùng chứng minh thay vì grind lại từ đầu.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "lean/lakefile.toml": {
+      "overview": "Cấu hình Lake cho thư viện Lean: khai báo tên gói, phiên bản, target mặc định và một `lean_lib` duy nhất. Nó không chứa logic toán học nhưng quyết định cách `lake build` biên dịch thư mục `NeuraleseVerify/`. Thuộc Bước 8 — phần \"hướng dẫn chạy\" của tour dựa trực tiếp vào tệp này.",
+      "sections": [
+        {
+          "title": "Khai báo gói và thư viện",
+          "lineRange": [
+            1,
+            5
+          ],
+          "explanation": "`name` đặt tên gói, `version` theo phiên bản mô hình, `defaultTargets` chỉ định `NeuraleseVerify` là thứ được build khi không truyền đối số. Khối `[[lean_lib]]` ánh xạ thư viện tới thư mục cùng tên — vì vậy `NeuraleseVerify.lean` là gốc thư mục `lean/` chính là tệp gốc mà Lake tìm kiếm, và `import NeuraleseVerify.SheafCohomology` hoạt động theo đường dẫn tương đối.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "wasm/sheaf_kernels.c": {
+      "overview": "Kernel C \"freestanding\" biên dịch sang `wasm32` với cờ `-msimd128`, cung cấp hai hàm cho studio trình duyệt: bộ giải trị riêng Jacobi vòng cho ma trận đối xứng, và một bước khuếch tán nhiệt trả về ứng suất bậc hai xᵀLx. Không có `main`, không thư viện chuẩn, chỉ dùng builtin toán học. Đây là nội dung của Bước 9 — cầu nối giữa toán học Rust và bản JS trong trình duyệt.",
+      "sections": [
+        {
+          "title": "Header và lệnh biên dịch",
+          "lineRange": [
+            1,
+            2
+          ],
+          "explanation": "Dòng comment thứ hai chính là hợp đồng build: `clang --target=wasm32 -O3 -msimd128 -nostdlib -Wl,--no-entry -Wl,--export-all`. `--no-entry` vì đây là thư viện chứ không phải chương trình, `--export-all` để mọi hàm không `static` đều hiện ra trong `instance.exports`. Đây cũng là lý do tệp `.wasm` chỉ cần nạp là dùng được, không cần glue code.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Bọc hàm toán học an toàn",
+          "lineRange": [
+            4,
+            10
+          ],
+          "explanation": "`wasm_sqrt` chặn đầu vào âm để tránh NaN — cần thiết vì vòng lặp Jacobi tính `sqrt(1 + τ²)` với số học dấu phẩy động có thể sai số. `wasm_fabs` chỉ là wrapper mỏng quanh `__builtin_fabs` để giữ mã dễ đọc. Vì không có `libm`, các builtin này do LLVM hạ xuống instruction wasm tương ứng.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Quét phần ngoài đường chéo",
+          "lineRange": [
+            12,
+            22
+          ],
+          "explanation": "`wasm_sheaf_jacobi_eigen` nhận ma trận `n×n` phẳng (`a[p*n+q]`), mảng đầu ra và số vòng quét tối đa. Mỗi vòng tính tổng bình phương các phần tử ngoài đường chéo `off`; nếu `off < 1e-24` thì dừng sớm — tiêu chí hội tụ dựa trên chuẩn Frobenius của phần ngoài chéo, đúng bản chất của phép quay Jacobi.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Phép quay Jacobi và cập nhật ma trận",
+          "lineRange": [
+            23,
+            51
+          ],
+          "explanation": "Với từng cặp (p,q), công thức `τ = (aqq-app)/(2·apq)` rồi chọn nhánh dấu để `t` không mất độ chính xác khi `τ` lớn — đây là mẹo số học kinh điển, tránh phép trừ triệt tiêu. Sau đó `c = 1/√(1+t²)`, `s = t·c` và ma trận được cập nhật tại chỗ cho cả hàng và cột (đối xứng), nhờ vậy không cần cấp phát thêm bộ nhớ — điều quan trọng trong môi trường wasm không có allocator động ở đây.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Trích trị riêng và sắp xếp",
+          "lineRange": [
+            52,
+            66
+          ],
+          "explanation": "Đường chéo sau hội tụ chính là các trị riêng; kernel kẹp giá trị âm về 0 (`v > 0 ? v : 0`) — vì L_F là PSD nên trị riêng âm chỉ là nhiễu số, đúng tinh thần `Math.max(0, ...)` trong bản JS. Cuối cùng insertion sort tăng dần để λ₀ luôn ở vị trí đầu, thuận tiện cho việc đọc chỉ số η = λ_min ngay trong studio.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Một bước khuếch tán nhiệt",
+          "lineRange": [
+            68,
+            83
+          ],
+          "explanation": "`wasm_sheaf_heat_step` tính `tmp = L·x` và đồng thời tích lũy `stress = xᵀLx` trong cùng vòng lặp — tái dùng phép nhân ma trận-vectơ cho hai mục đích. Sau đó cập nhật `x ← x - α·tmp` bằng `tmp` đã tính, tránh ghi đè `x` khi còn đang đọc. Stress được kẹp không âm trước khi trả về, khớp với cách CLI dùng nó như năng lượng bất đồng.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "docs/sheaf_kernels.wasm": {
+      "overview": "Tệp nhị phân WebAssembly (2.888 byte) là kết quả biên dịch của `wasm/sheaf_kernels.c`. Phần export section khai báo `memory` cùng ba hàm: `__wasm_call_ctors`, `wasm_sheaf_jacobi_eigen` và `wasm_sheaf_heat_step` — đúng hai hàm mà `docs/index.html` gọi. Custom section `target_features` xác nhận các cờ `simd128`, `bulk-memory`, `multivalue`. Đây là artifact của Bước 9, được nạp trực tiếp bằng `WebAssembly.instantiate`.",
+      "sections": [
+        {
+          "title": "Cấu trúc nhị phân và các export",
+          "lineRange": [
+            1,
+            11
+          ],
+          "explanation": "`file` nhận diện đây là `data`, và `xxd` cho thấy magic `0061 736d` (\"\\0asm\") cùng version 1 — một module wasm hợp lệ. Phần export section chứa `memory` (index 0) và hai hàm thực thi: `wasm_sheaf_jacobi_eigen` (kiểu `(i32,i32,i32,i32)->()` — con trỏ `a`, `out_eigs`, `n`, `max_sweeps`) và `wasm_sheaf_heat_step` (kiểu `(i32,i32,i32,i32,f64)->f64`, trả `stress`), cùng `__wasm_call_ctors` do linker sinh ra. Tên module trong name section là `sheaf_kernels.wasm` và producer là clang 21.1.8; các chuỗi `simd128`, `bulk-memory` xác nhận cờ biên dịch. Vì toàn bộ dữ liệu truyền qua con trỏ byte, phía JS phải ghi `Float64Array` vào `memory.buffer` tại các offset cố định (như `1024`, `1200`, `1232` trong `index.html`) trước khi gọi — đây là gotcha lớn nhất khi dùng kernel này.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "docs/index.html": {
+      "overview": "Studio tương tác một trang (571 dòng) tái hiện cùng bộ toán học trong trình duyệt bằng JavaScript thuần, có kernel WASM tăng tốc và fallback JS khi nạp thất bại. Ba tab tương ứng ba ý tưởng: radar nghịch lý holonomy O(2) trên vòng 5 agent, phân rã Hodge trực giao của 1-cochain, và barcode đồng điều bền vững F₂ với thanh trượt bán kính. Đây là phần trình diễn của Bước 9, đọc cùng `wasm/sheaf_kernels.c` sẽ thấy rõ hai bản hiện thực song song.",
+      "sections": [
+        {
+          "title": "Head, CSS và thẻ chia sẻ",
+          "lineRange": [
+            1,
+            52
+          ],
+          "explanation": "Trang đặt `lang=\"vi\"` và dùng CSS biến (`--emerald`, `--coral`...) để mã hóa ngữ nghĩa: xanh = nhất quán, đỏ = nghịch lý. Các media query ở 600/640/520px chuyển lưới 3 cột và 4 cột thống kê thành một hoặc hai cột — đây là lý do studio vẫn đọc được trên điện thoại. Phần `og:*` trỏ tới ảnh social preview trên GitHub, nên URL phải tuyệt đối.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Header và điều hướng ba tab",
+          "lineRange": [
+            54,
+            66
+          ],
+          "explanation": "Ba nút gọi `setTab(i)` và một `pill` trạng thái kernel. Việc để `class=\"active\"` tĩnh trên tab 0 khớp với `activeTab = 0` trong script — nếu đổi mặc định ở một nơi mà quên nơi kia, giao diện sẽ hiển thị tab sai ngay từ lần vẽ đầu.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Tab 0: markup radar holonomy",
+          "lineRange": [
+            68,
+            98
+          ],
+          "explanation": "Toolbar có bốn hành động: chế độ phẳng, chế độ Möbius, cắt cạnh nghịch lý, và khởi tạo lại vector. Hai canvas (`cvSheaf` vẽ đồ thị 5 agent, `cvLap` vẽ phổ trị riêng) cùng bốn ô thống kê dim H⁰, η, năng lượng mâu thuẫn và cạnh bị cắt. Các id này là hợp đồng với JS phía dưới (`sH0`, `sEta`, `sStress`, `sCut`).",
+          "tourOrder": 9
+        },
+        {
+          "title": "Tab 1 và tab 2: markup Hodge và barcode",
+          "lineRange": [
+            100,
+            157
+          ],
+          "explanation": "Tab Hodge cung cấp ba mẫu 1-cochain (hỗn hợp, thuần điều hòa, exact) và một `codebox` in log phân rã. Tab đồng điều có hai nút chọn quỹ đạo (vòng tròn vs chuỗi tiến triển) cùng slider bán kính ε từ 0.05 tới 1.95 bước 0.02. Thanh trượt gọi `drawPh()` mỗi lần `oninput`, nghĩa là chỉ vẽ lại chứ không tính lại persistence — chi tiết hiệu năng quan trọng vì bước rút gọn ma trận biên là phần đắt nhất.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Nạp WASM và bộ giải Jacobi bằng JS",
+          "lineRange": [
+            159,
+            211
+          ],
+          "explanation": "IIFE bất đồng bộ `loadSheafWasm` bọc `fetch` + `instantiate` trong `try/catch` rỗng: nếu tệp wasm thiếu hoặc trình duyệt chặn, `sheafWasm` giữ `null` và toàn bộ studio chuyển sang đường JS — đây là thiết kế fallback có chủ đích. `jacobiEigen` là bản sao gần từng dòng của kernel C, nhưng có thêm tích lũy vector riêng `v` để có thể chiếu lên không gian con (dùng cho Hodge), và trả `vals` đã kẹp không âm cùng `vecs` đã sắp xếp tăng dần.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Dựng Sheaf Laplacian và khuếch tán",
+          "lineRange": [
+            213,
+            348
+          ],
+          "explanation": "`buildSheaf` dựng δ₀ dày đặc (10×10 khi 5 agent × d=2), nhân chuyển vị để có `L = δ₀ᵀδ₀`, rồi đếm trị riêng dưới `1e-6` để lấy dim H⁰ và λ_min làm η. Góc xoắn chỉ là `π/5` mỗi cạnh, nên cả vòng tích lũy đúng π (tức `-I` trong O(2)) — đó là nguồn gốc nghịch lý. `stepSheafDiffusion` ưu tiên gọi `wasm_sheaf_heat_step` với các offset bộ nhớ cố định `1024/1200/1232`, và chỉ fallback sang JS khi không có kernel; ở chế độ Möbius chưa cắt, vector được chuẩn hóa lại về độ dài 2.2 mỗi khung để dao động không tắt dần và người xem luôn thấy ứng suất. Phần vẽ tô cạnh đỏ khi sai số > 0.15, và vẽ mũi tên stalk bên trong mỗi đỉnh.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Tab Hodge: chiếu lên không gian con",
+          "lineRange": [
+            350,
+            425
+          ],
+          "explanation": "`projectRange` là mảnh ghép then chốt: nó phân rã ma trận PSD, giữ các trị riêng > `1e-7` (tức phần có hạng thực) và chiếu `y` lên các vector riêng đó — đây chính là phép chiếu trực giao lên `im(δ₀)` và `im(δ₁ᵀ)` mà không cần nghịch đảo. Phần dư `y - pEx - pCo` là thành phần harmonic. `sampleCochain` dựng phức V=5, E=6 với tam giác được lấp (0,1,2) và lỗ 4 cạnh, rồi in cả kiểm tra Pythagoras và sai số tích vô hướng lớn nhất — một cách tự kiểm chứng ngay trên trình duyệt.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Đồng điều bền vững F₂",
+          "lineRange": [
+            427,
+            496
+          ],
+          "explanation": "`xorCols` hợp nhất hai cột đã sắp xếp bằng phép đối xứng — trên F₂, cộng chính là XOR nên biên của hai đơn hình triệt tiêu phần chung. `setPhTrajectory` sinh 14 điểm (vòng tròn hoặc chuỗi), liệt kê mọi 0/1/2-simplex trong bán kính R=2.0, sắp theo giá trị lọc rồi rút gọn cột trái-sang-phải với pivot `low(j)`. Một cặp (birth, death) chỉ được ghi nhận khi `death - birth > 1e-6`, và simplex sinh ra quyết định thanh đó thuộc H₀ hay H₁ — đúng thuật toán chuẩn, chạy hoàn toàn trên mảng chỉ số chứ không dùng ma trận thưa.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Vẽ barcode và khởi động",
+          "lineRange": [
+            498,
+            571
+          ],
+          "explanation": "`drawPh` vẽ phức VR tại bán kính ε hiện tại (2-simplex trước, rồi 1-simplex), và quyết định \"TRAP\" khi thanh H₁ dài nhất vượt 0.5 — ngưỡng tuyệt đối, chính là điểm yếu được nêu trong `docs/explained.html`. Trục barcode ánh xạ bán kính [0,2] sang pixel với đường đứt màu vàng đánh dấu ε. `anim` chỉ gọi `stepSheafDiffusion` khi đang ở tab 0 để tiết kiệm CPU, và khối cuối chạy bốn lệnh khởi tạo rồi bật vòng `requestAnimationFrame`.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "docs/explained.html": {
+      "overview": "Trang giải thích song ngữ Anh/Việt gồm 12 mục, đóng vai trò cầu nối giữa toán học và mã nguồn: từ trực giác bó tế bào, holonomy và chỉ số η, tới H⁰/H¹, khuếch tán nhiệt, phân rã Hodge, persistent homology, Polar Procrustes, và cuối cùng là các điểm yếu trung thực cùng phán quyết. Điểm đặc biệt là mọi con số đều được đo lại độc lập bằng NumPy và ghi rõ chỗ nào claim vượt quá mã. Đây là tư liệu chính của Bước 10.",
+      "sections": [
+        {
+          "title": "Head, hero và mục lục",
+          "lineRange": [
+            1,
+            58
+          ],
+          "explanation": "Trang dùng biến CSS và lưới hai cột `.cols` để đặt bản EN và VI cạnh nhau, tự gập thành một cột dưới 820px. Hero nêu đúng câu hỏi trung tâm: vì sao các agent có thể đồng thuận từng cặp mà vẫn không có thế giới quan toàn cục. Mục lục 12 mục cho thấy cấu trúc lập luận đi từ trực giác đến hiện thực rồi đến phê bình — thứ tự này nên được giữ khi đọc.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Bài toán: vòng phiên dịch viên",
+          "lineRange": [
+            61,
+            68
+          ],
+          "explanation": "Ẩn dụ năm phiên dịch viên ngồi vòng tròn diễn đạt chính xác hiện tượng: mọi cái bắt tay cục bộ đều ổn nhưng đi hết vòng thì nghĩa đảo ngược. Đoạn này cũng nêu hai hình ảnh tương đương là dải Möbius và cầu thang Escher — cùng một cấu trúc toán học \"cục bộ phẳng, toàn cục xoắn\".",
+          "tourOrder": 10
+        },
+        {
+          "title": "Bó tế bào nói dễ hiểu",
+          "lineRange": [
+            70,
+            81
+          ],
+          "explanation": "Định nghĩa stalk là \"bó lúa dựng tại điểm\", ánh xạ hạn chế là \"quy tắc dịch\" vào không gian so sánh chung, và công thức δ₀ hiện ngay dưới dạng công thức. Câu quan trọng nhất về mặt khái niệm: `xᵀL_F x = ‖δ₀x‖²` — Laplacian bó chính là đồng hồ đo tổng năng lượng bất đồng, điều mà tab 0 của studio trực quan hóa.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Holonomy và chỉ số bế tắc η",
+          "lineRange": [
+            83,
+            100
+          ],
+          "explanation": "Holonomy được giải thích bằng phép mang mũi tên quanh vòng trên mặt cầu, rồi công thức tích các ánh xạ cạnh. Bảng số đo cho thấy vòng phẳng có dim H⁰ = 3, η = 0 còn vòng xoắn có dim H⁰ = 0, η = 0.381966. Điểm tinh tế được nêu rõ: η = 2 − 2cos(π/5) và với xoắn nhỏ thì η ≈ Θ²/25, nên gần nhất quán rất khó phân biệt với nhất quán — cần sàn nhiễu trước khi dùng η để chứng nhận bất cứ điều gì.",
+          "tourOrder": 10
+        },
+        {
+          "title": "H⁰, H¹ và nhất quán một phần",
+          "lineRange": [
+            102,
+            111
+          ],
+          "explanation": "Hai công thức `H⁰ = ker δ₀` và `H¹ = ker δ₁ / im δ₀ ≅ ker Δ₁` được đặt cạnh nhau, rồi phần quan trọng nhất là hai phản ví dụ: một cạnh lật trục cho dim H⁰ = 2 với η = 0 (η một mình không đủ kết luận), và thêm một đỉnh cô lập khiến cờ `globally_consistent` (điều kiện `h0_dim ≥ d`) trả `true` sai. Đây là ví dụ mẫu về việc điều kiện đúng trên đồ thị liên thông bị áp dụng ngoài miền hợp lệ.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Khuếch tán nhiệt và cắt nghịch lý",
+          "lineRange": [
+            113,
+            122
+          ],
+          "explanation": "Mô tả `x ← x − αL_F x` với `α = 0.85/λ_max` và quy tắc cắt cạnh có ứng suất lớn nhất, rồi nêu số đo tái lập được: cạnh (2,3) với stress 0.1371 so với 0.1346 — biên chỉ 1.9% và phụ thuộc trạng thái khởi tạo. Phần phê bình rất đáng chú ý: trên chu trình đơn, cắt bất kỳ cạnh nào cũng khôi phục nhất quán, nên thí nghiệm không chứng minh tiêu chí ứng suất chọn được cạnh tốt; và với hai chu trình xoắn chung đỉnh, một lần cắt để lại η ≈ 0.22–0.32.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Phân rã Hodge",
+          "lineRange": [
+            124,
+            133
+          ],
+          "explanation": "Ẩn dụ dòng sông tách thành chảy xuống dốc, xoáy trong ao và dòng quanh đảo ánh xạ đúng vào exact / coexact / harmonic. Số đo khớp telemetry từng chữ số (0.277273 / 2.253333 / 4.659394). Nhưng phần cảnh báo là điểm yếu lớn nhất của dự án: δ₁ chỉ dựng với hạn chế identity, nên khi dùng ánh xạ O(d) thật thì `‖δ₁δ₀‖ = 0.818`, các thành phần hết trực giao và tổng năng lượng 12.46 so với 7.45 — claim Hodge đúng cho hệ số tầm thường, sai như đã hiện thực cho bó O(d) tổng quát.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Đồng điều bền vững trên F₂",
+          "lineRange": [
+            135,
+            144
+          ],
+          "explanation": "Giải thích trực giác bóng nở và sự kiện sống/chết, kèm ghi chú rằng trên F₂ thì 1+1=0 nên cạnh chung của hai tam giác triệt tiêu — chính là nền tảng của `xorCols`. Số đo: 18 điểm trên vòng nhiễu cho bền 1.38481 (phát hiện), chuỗi tiến triển cho 0.00000 (không phát hiện). Hai cảnh báo định lượng: ngưỡng 0.55 là tuyệt đối nên thu nhỏ vòng 10× thì bẫy bị bỏ sót; và chi phí O(n³) khiến quỹ đạo hàng nghìn trạng thái nằm ngoài tầm nếu không có landmark subsampling.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Polar Procrustes và ghi chú hiện thực",
+          "lineRange": [
+            146,
+            164
+          ],
+          "explanation": "Công thức `Q = M(MᵀM)^{-1/2}` với `M = X_vᵀX_u` được giải thích như phép chồng hai đám mây điểm rồi chỉ giữ phần xoay. Số đo: khôi phục chính xác 7.8×10⁻¹⁶, và sai số tăng êm theo nhiễu σ. Kiểu hỏng nguy hiểm nhất: neo thiếu hạng trả ma trận không trực giao (sai số 1.0) vì trị riêng bị chặn sàn 10⁻¹² thay vì báo lỗi — phá mọi bảo đảm η ở mục 3. Phần hiện thực nêu thêm ba điểm: mọi thứ dày đặc nên O((|V|d)³) không mở rộng tới d=768, ánh xạ không được kiểm tra trực giao (nhân 10⁻⁴ làm dim H⁰ báo sai 15), và \"SIMD128\" chỉ là cờ biên dịch chứ kernel là mã scalar.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Đo lại độc lập, điểm yếu và phán quyết",
+          "lineRange": [
+            166,
+            209
+          ],
+          "explanation": "Mục 10 ghi rõ phương pháp: đọc mã qua GitHub API, tái lập mọi công thức bằng NumPy, chạy đúng kịch bản CLI cộng các ca đối kháng test không phủ; bảng đối chiếu cho thấy mọi con số đã commit đều tái lập được — \"khoảng trống nằm ở tính tổng quát, không phải số học\". Mục 11 tập hợp năm điểm yếu trong khối `warn` và danh sách điều chưa chứng minh (không có đường nhập agent thật, chưa nối η với hành vi, chưa hiệu chuẩn sàn nhiễu). Mục 12 kết luận: lõi vững và trung thực khác thường, nhưng cần sửa tương thích δ₁, thêm chốt liên thông/trực giao/hạng và chuẩn hóa ngưỡng PH thì η mới thành phép đo thay vì màn trình diễn.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "paper/main_sheaf_neuralese.tex": {
+      "overview": "Bài báo LaTeX ngắn (58 dòng) đóng gói các định lý chướng ngại đối đồng điều và phân rã Hodge thành văn bản học thuật, kèm hình telemetry và bảng benchmark tổng hợp. Nó nhắc lại cùng công thức δ₀ và L_F như `sheaf_hodge.rs` nhưng ở ngôn ngữ toán, và phần abstract tự rào rằng các thí nghiệm không kiểm chứng khả năng dự đoán ảo giác. Đây là nửa còn lại của Bước 10, bổ sung cho trang giải thích bằng giọng học thuật.",
+      "sections": [
+        {
+          "title": "Preamble, tiêu đề và tác giả",
+          "lineRange": [
+            1,
+            12
+          ],
+          "explanation": "Chỉ dùng các gói chuẩn (`amsmath`, `booktabs`, `graphicx`, `hyperref`) — không có gói lạ, nên biên dịch bằng Tectonic trong CI rất nhẹ. Tiêu đề nêu đủ ba trụ cột: đối đồng điều bó H¹, connection Laplacian O(d) và đồng điều bền vững F₂. Dòng tác giả gắn cứng release `v2.0.0`, tạo ràng buộc phiên bản với README và metadata trích dẫn.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Abstract với giới hạn phạm vi",
+          "lineRange": [
+            14,
+            19
+          ],
+          "explanation": "Abstract mô tả đúng ba thí nghiệm tổng hợp và nêu một quan sát toán học tinh tế: holonomy khác identity vẫn có thể giữ một vectơ khác không cố định, nên \"xoắn\" không tự động phá hết tiết diện. Câu cuối là rào trung thực quan trọng nhất: các thí nghiệm không kiểm tra liệu những đại lượng này có dự đoán ảo giác hay không.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Thiết lập bó tế bào",
+          "lineRange": [
+            21,
+            23
+          ],
+          "explanation": "Định nghĩa phức 2 chiều có hướng, stalk R^d tại đỉnh và cạnh, ánh xạ hạn chế trực giao học được bằng Polar Decomposition `Q = M(MᵀM)^{-1/2}`. Công thức δ₀ ở đây khớp chính xác với `d0` trong `SheafCohomology.lean` và với phép trừ `ru*x_u - rv*x_v` trong `index.html`, chỉ khác là tổng quát cho O(d) chứ không phải vô hướng.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Định lý chướng ngại và Hodge",
+          "lineRange": [
+            24,
+            30
+          ],
+          "explanation": "Định lý phát biểu tương đương: tồn tại tiết diện toàn cục khác không khi và chỉ khi η = λ_min(L_F) = 0. Tiếp đó là phân rã trực giao `y = y_exact + y_coexact + y_harmonic` với `ker(Δ₁) ≅ H¹`. Câu cuối cùng là một caveat hiếm thấy trong văn bản toán: face operator được hiện thực chỉ với hạn chế identity và không hiện thực coboundary xoắn tổng quát — cùng điểm yếu mà `docs/explained.html` mục 11 nêu.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Đồng điều bền vững F₂",
+          "lineRange": [
+            32,
+            33
+          ],
+          "explanation": "Định nghĩa Vietoris–Rips 2-skeleton từ quỹ đạo latent và phép rút gọn ma trận biên thưa trên F₂ bằng loại trừ pivot `low(j)`. Diễn giải: khoảng H₁ sống lâu (`d_k - b_k ≥ τ_loop`) là bằng chứng cho chu trình giới hạn S¹ trong động lực Chain-of-Thought liên tục — đúng giả thuyết mà tab 2 của studio minh họa.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Hình telemetry",
+          "lineRange": [
+            35,
+            40
+          ],
+          "explanation": "Figure chèn `../assets/sheaf_cohomology_telemetry.png` — chính là ảnh do `scripts/render_sheaf_telemetry.py` sinh ra từ `artifacts/sheaf_telemetry.json`. Đường dẫn tương đối này là lý do CI phải render hình trước khi biên dịch PDF. Caption ghi runtime 2.87 ms, khác 2.39 ms trong telemetry đã commit, tức hai lần chạy khác nhau.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Bảng benchmark tổng hợp",
+          "lineRange": [
+            42,
+            58
+          ],
+          "explanation": "Bảng ba cột (benchmark / tiêu chí toán học / kết quả) tóm tắt năm phép đo: dim H⁰ và η của bầy phẳng so với chu trình Möbius, cắt cạnh nghịch lý, khôi phục Procrustes, phân rã Hodge và chênh lệch persistence H₁ giữa bẫy S¹ và chuỗi acyclic. Dùng `booktabs` (`\\toprule`/`\\midrule`/`\\bottomrule`) thay vì `\\hline` cho bảng sạch hơn. Con số ở đây khớp `artifacts/sheaf_telemetry.json`, nên bảng vừa là tóm tắt vừa là bản kiểm tra chéo.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "scripts/render_sheaf_telemetry.py": {
+      "overview": "Script Python dùng Pillow vẽ banner khoa học ba khung (1380×480) từ `artifacts/sheaf_telemetry.json` thành `assets/sheaf_cohomology_telemetry.png`. Khung 1 minh họa vòng 5 agent với cạnh nghịch lý bị cắt, khung 2 là biểu đồ thanh năng lượng Hodge, khung 3 là barcode F₂. Đây là mắt nối của Bước 11 giữa dữ liệu số của CLI và hình ảnh dùng trong README cùng bài báo.",
+      "sections": [
+        {
+          "title": "Docstring và import",
+          "lineRange": [
+            1,
+            6
+          ],
+          "explanation": "Docstring nêu đúng đầu ra và nguồn dữ liệu, tạo hợp đồng rõ ràng cho CI. Chỉ import `json`, `math`, `os` và Pillow — không có numpy hay matplotlib, nên script chạy được trong môi trường tối giản. Việc vẽ tay bằng `ImageDraw` cho phép kiểm soát chính xác từng pixel, đổi lại phải tự tính tọa độ.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Nạp font có dự phòng",
+          "lineRange": [
+            9,
+            13
+          ],
+          "explanation": "`load_font` thử mở TrueType và rơi về `ImageFont.load_default()` khi gặp `OSError`. Đây là phòng vệ cần thiết vì các đường dẫn `/system/fonts/...` bên dưới chỉ tồn tại trên máy Android cụ thể; trên CI khác, script vẫn chạy nhưng chữ nhỏ hơn. Nếu không có fallback này, CI sẽ chết vì lỗi font chứ không phải lỗi dữ liệu.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Nạp JSON và vẽ header",
+          "lineRange": [
+            16,
+            38
+          ],
+          "explanation": "Đường dẫn gốc được suy ra từ `__file__` để script chạy đúng dù gọi từ đâu — chi tiết quan trọng cho workflow. Canvas 1380×480 với nền tối, rồi một header bo góc chứa tiêu đề và dòng phụ có `data['runtime_ms']`. Chú ý: tiêu đề ghi \"v1.0.0\" trong khi repo là v2.0.0 — một lệch phiên bản nhỏ nhưng đáng để sửa.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Khung 1: holonomy và cắt cạnh",
+          "lineRange": [
+            40,
+            64
+          ],
+          "explanation": "Toạ độ 5 đỉnh được tính bằng `cos/sin` với offset `-π/2` để đỉnh A0 nằm trên cùng, tạo bố cục ổn định. Cạnh bị cắt được xác định từ `sc['excised_paradox_edge']` (một cặp `(u,v)`) và tô đỏ đậm hơn; các cạnh còn lại màu xanh. Bốn dòng thống kê in lần lượt bầy phẳng, nghịch lý Möbius, cạnh bị cắt và trạng thái sau cắt — tất cả đọc trực tiếp từ JSON nên hình không thể lệch số liệu.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Khung 2: biểu đồ năng lượng Hodge",
+          "lineRange": [
+            66,
+            92
+          ],
+          "explanation": "Ba năng lượng exact/coexact/harmonic được chuẩn hóa theo `tot = max(tổng, 1e-9)` — mẫu số có sàn để tránh chia cho 0 khi cochain bằng 0. Mỗi thanh có chiều rộng tỉ lệ `398 * (val/tot)` và chỉ vẽ khi `bw > 4`, tránh thanh mảnh vô nghĩa. Ba dòng chân in `‖δ₁δ₀‖_F`, sai số trực giao và β₁, đều ở dạng `:.1e` để lộ ngay bậc độ lớn (0.0e+00 nghĩa là chính xác máy).",
+          "tourOrder": 11
+        },
+        {
+          "title": "Khung 3: barcode F₂",
+          "lineRange": [
+            94,
+            113
+          ],
+          "explanation": "Năm thanh H₀ được vẽ cùng độ dài cố định (mang tính minh họa hơn là dữ liệu thật), nhưng thanh H₁ dùng giá trị thực `circular_trap_max_h1_persistence` và độ dài pixel cố định — một lựa chọn thẩm mỹ chứ không ánh xạ theo trục bán kính như trong studio. Nhãn \"TRAP!\" và \"CLEAN\" cộng màu đỏ/xanh thể hiện đúng phán quyết của thuật toán. Dòng cuối in số đơn hình đã rút gọn để người đọc thấy chi phí tính toán.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Lưu tệp và điểm vào",
+          "lineRange": [
+            115,
+            122
+          ],
+          "explanation": "`os.makedirs(..., exist_ok=True)` đảm bảo thư mục `assets/` tồn tại trước khi lưu, nên script chạy được trên checkout sạch. `if __name__ == \"__main__\"` giữ script có thể import mà không tạo hiệu ứng phụ. In đường dẫn sau khi lưu giúp log CI dễ đọc và xác nhận hình đã được sinh.",
+          "tourOrder": 11
+        }
+      ]
+    },
+    ".github/workflows/ci.yml": {
+      "overview": "Workflow GitHub Actions giữ chất lượng cho lõi đại số tô-pô: chạy `cargo test --release`, build `sheaf-cli`, sinh lại telemetry rồi đối chiếu với artifact đã commit, bỏ qua các trường thời gian và cho dung sai số thực nhỏ. Đây là Bước 12 — cơ chế chặn \"trôi lệch\" (drift gate) khiến các con số trong README không thể lặng lẽ thay đổi.",
+      "sections": [
+        {
+          "title": "Kích hoạt và job",
+          "lineRange": [
+            1,
+            11
+          ],
+          "explanation": "`on` chạy khi push lên `main` hoặc khi mở pull request, đủ để chặn cả thay đổi trực tiếp lẫn qua review. Job có tên `verify-algebraic-topology-core` chạy trên `ubuntu-latest` — một job duy nhất, tuần tự, vì các bước sau phụ thuộc vào bước build trước.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Checkout, toolchain và kiểm thử",
+          "lineRange": [
+            12,
+            20
+          ],
+          "explanation": "Hai action được ghim bằng commit SHA thay vì tag (`actions/checkout@11d5960a...`, `dtolnay/rust-toolchain@e3de266...`) — thực hành bảo mật supply-chain: tag có thể bị di chuyển, SHA thì không. Sau đó `cargo test --release` chạy toàn bộ test, rồi build và chạy `sheaf-cli verify-all ./artifacts` để sinh lại JSON, in ra log để dễ so sánh khi lỗi.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Thiết lập drift gate",
+          "lineRange": [
+            21,
+            34
+          ],
+          "explanation": "Script Python nhúng qua heredoc `<<'PY'` (dấu nháy đơn để bash không nội suy `$`). `VOLATILE` liệt kê các trường được phép thay đổi giữa các lần chạy (`runtime_ms`, `wall_clock_ms`, `generated_at`...), và `clean` đệ quy loại chúng khỏi cả dict lẫn list. `REL_TOL = 1e-4`, `ABS_TOL = 1e-6` cho phép sai khác dấu phẩy động nhỏ mà vẫn bắt được thay đổi thực chất.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Hàm so sánh đệ quy",
+          "lineRange": [
+            35,
+            59
+          ],
+          "explanation": "`diffs(a, b, path)` duyệt song song hai cấu trúc và trả về danh sách bộ ba (đường dẫn, giá trị cũ, giá trị mới). Thứ tự kiểm tra rất quan trọng: `bool` phải xét TRƯỚC `int/float` vì trong Python `True == 1`, nếu không sẽ bỏ sót lỗi kiểu. Dict so sánh cả tập khóa trước khi đệ quy, list so sánh độ dài trước khi zip — nhờ vậy thông báo lỗi luôn chỉ ra đúng vị trí thay vì chỉ nói \"khác\".",
+          "tourOrder": 12
+        },
+        {
+          "title": "Vòng so sánh và thoát lỗi",
+          "lineRange": [
+            60,
+            79
+          ],
+          "explanation": "Với mỗi `artifacts/**/*.json`, script lấy bản đã commit bằng `git show HEAD:<path>` — so sánh với HEAD chứ không với working tree, nên chính xác là kiểm tra \"artifact mới sinh có khớp bản đã commit không\". Nếu tệp chưa được track thì chỉ in WARN và bỏ qua. Khi có drift, in tối đa 20 khác biệt mỗi tệp rồi `sys.exit(1)` để fail job; nếu sạch, in thông điệp xác nhận kèm dung sai đã dùng, giúp người đọc log biết chính xác điều gì được bảo đảm.",
+          "tourOrder": 12
+        }
+      ]
+    },
+    ".github/workflows/release_matrix_and_pdf.yml": {
+      "overview": "Workflow GitHub Actions chịu trách nhiệm phát hành đa nền tảng: biên dịch bài báo LaTeX bằng Tectonic, đính kèm PDF và kernel WASM vào release, đồng thời build binary native của sheaf-cli cho Linux x86_64, macOS ARM64 và Windows x86_64. Đây là một trong hai workflow của dự án (cùng với ci.yml) và tương ứng với bước tour số 12 về CI/CD và phát hành đa nền tảng.",
+      "sections": [
+        {
+          "title": "Trigger, permissions và jobs",
+          "lineRange": [
+            1,
+            13
+          ],
+          "explanation": "Workflow chạy khi push lên nhánh `main`, khi một release được publish hoặc edit, và khi kích hoạt thủ công bằng `workflow_dispatch`. Đáng chú ý là workflow xin quyền `contents: write` ở cấp toàn cục — cần thiết để bước sau có thể upload asset lên GitHub Release bằng `gh release upload`. Phần `jobs` khai báo hai job độc lập: một job dựng PDF bài báo và một job ma trận binary native.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Job build-paper-pdf và upload release",
+          "lineRange": [
+            14,
+            36
+          ],
+          "explanation": "Job `build-paper-pdf` chạy trên `ubuntu-latest`, checkout mã nguồn và cài Tectonic rồi biên dịch `paper/main_sheaf_neuralese.tex`, sau đó sao chép kết quả thành tên có phiên bản `Sheaf_Neuralese_Paper_v2.0.pdf`. Artifact upload luôn gom cả PDF và `docs/sheaf_kernels.wasm` để lưu trữ. Bước đính kèm lên release chỉ chạy khi sự kiện là `release` (`if: github.event_name == 'release'`); biến `RELEASE_TAG` được kiểm tra bằng tham số mở rộng `:?` để fail sớm nếu thiếu tag, và cờ `--clobber` cho phép ghi đè asset đã tồn tại khi release được sửa.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Ma trận build native ba nền tảng",
+          "lineRange": [
+            38,
+            52
+          ],
+          "explanation": "Job `build-native-binaries` dùng `strategy.matrix.include` để mô tả ba tổ hợp `os`/`target`/`asset`: Ubuntu với `x86_64-unknown-linux-gnu`, macOS với `aarch64-apple-darwin`, và Windows với `x86_64-pc-windows-msvc`. `fail-fast: false` đảm bảo một nền tảng lỗi không hủy các nền tảng còn lại, hữu ích khi cần biết đầy đủ lỗi của từng đích. `runs-on` tham chiếu `matrix.os` để chọn runner tương ứng.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Build, đóng gói và phát hành binary",
+          "lineRange": [
+            53,
+            79
+          ],
+          "explanation": "Các bước cài Rust toolchain với target trong ma trận rồi chạy `cargo build --release --target ...`; sau đó script bash tách nhánh trên Windows để đổi tên `sheaf-cli.exe` sang đúng asset, còn nền tảng khác dùng `sheaf-cli`. Mỗi binary được upload thành artifact riêng (`bin-${asset}`), và nếu là sự kiện release thì gọi `gh release upload` kèm `--clobber`. Cách viết `shell: bash` trên cả Windows giúp dùng chung một script điều kiện cho cả ba runner.",
+          "tourOrder": 12
+        }
+      ]
+    },
+    ".zenodo.json": {
+      "overview": "Tệp siêu dữ liệu theo định dạng Zenodo dùng để định danh bản phát hành v2.0.0 của Sheaf-Neuralese trong kho lưu trữ Zenodo. Nó mô tả tiêu đề, mô tả khoa học, giấy phép MIT, tác giả, từ khóa và các liên kết liên quan, đồng thời ghi rõ giới hạn phạm vi tuyên bố (claim scope). Tệp thuộc bước tour số 13 về siêu dữ liệu lưu trữ và trích dẫn.",
+      "sections": [
+        {
+          "title": "Định danh và mô tả phần mềm",
+          "lineRange": [
+            1,
+            13
+          ],
+          "explanation": "Khối đầu khai báo tiêu đề đầy đủ của phần mềm, `upload_type: software`, ngày công bố `2026-12-14`, phiên bản `2.0.0` và giấy phép `MIT`. Trường `description` chứa HTML nhấn mạnh kết quả đo C10 trên chu trình 3-LLM tổng hợp (holonomy 0.8924, cắt cạnh cho 64 global sections) và nói thẳng đây không phải thước đo chân lý ngữ nghĩa. `creators` ghi tác giả Song Nguyệt với affiliation độc lập.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Từ khóa, liên kết và ghi chú phạm vi",
+          "lineRange": [
+            14,
+            35
+          ],
+          "explanation": "`keywords` gồm các khái niệm cốt lõi như cellular-sheaves, algebraic-topology, hodge-theory, persistent-homology và rust. `related_identifiers` trỏ tới `CLAIMS.md` (quan hệ `isDocumentedBy`) và `ROADMAP.md` (`isSupplementedBy`) bằng URL. Trường `notes` bổ sung ngữ cảnh Neuralese Baseline 2026 (v5.0.0), nhấn mạnh holonomy từ Procrustes trên tập con rời nhau không phải độ cong của ý nghĩa, và ghi nhận số lần tái lập độc lập là 0 tính đến 2026-12-16 — một ví dụ về minh bạch phạm vi tuyên bố.",
+          "tourOrder": 13
+        }
+      ]
+    },
+    "codemeta.json": {
+      "overview": "Tệp siêu dữ liệu theo chuẩn CodeMeta 2.0 (JSON-LD), mô tả Sheaf-Neuralese như một `SoftwareSourceCode` với phiên bản 2.0.0. Nó cung cấp cùng thông tin định danh như .zenodo.json nhưng ở định dạng chuẩn học thuật dùng cho các công cụ và kho mã nguồn, và thuộc bước tour số 13.",
+      "sections": [
+        {
+          "title": "Ngữ cảnh JSON-LD và định danh",
+          "lineRange": [
+            1,
+            12
+          ],
+          "explanation": "`@context` trỏ tới schema CodeMeta 2.0 và `@type` khai báo `SoftwareSourceCode`, giúp máy đọc hiểu cấu trúc tệp. Tệp ghi `name`, `version` 2.0.0, mô tả khoa học kèm tuyên bố giới hạn phạm vi, giấy phép dạng URL SPDX (`MIT.html`), `codeRepository` trên GitHub và hai `programmingLanguage` là Rust và WebAssembly. Việc dùng URL SPDX thay cho chuỗi ngắn là quy ước phổ biến của CodeMeta.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Tác giả, từ khóa và liên kết",
+          "lineRange": [
+            13,
+            36
+          ],
+          "explanation": "Mảng `author` mô tả một `Person` là Song Nguyệt thuộc tổ chức `Independent Post-Language AI Research`; khác với .zenodo.json dùng chuỗi affiliation đơn giản, CodeMeta biểu diễn affiliation thành đối tượng có `@type`. Phần còn lại lặp lại bộ từ khóa, ngày xuất bản `2026-12-14` và `relatedLink` trỏ tới `CLAIMS.md` cùng `REPRO.md`. Cấu trúc này giữ tính nhất quán với các tệp trích dẫn khác trong bước tour 13.",
+          "tourOrder": 13
+        }
+      ]
+    },
+    "CITATION.cff": {
+      "overview": "Tệp Citation File Format (CFF 1.2.0) cung cấp thông tin trích dẫn chính thức cho Sheaf-Neuralese phiên bản 2.0.0, bao gồm tác giả, giấy phép, URL kho mã và DOI Zenodo. Nó là thành phần thứ ba trong bộ siêu dữ liệu trích dẫn ở bước tour số 13.",
+      "sections": [
+        {
+          "title": "Định dạng trích dẫn và định danh",
+          "lineRange": [
+            1,
+            18
+          ],
+          "explanation": "Tệp khai báo `cff-version: 1.2.0` và thông điệp yêu cầu trích dẫn khi sử dụng trong nghiên cứu, rồi lặp lại tiêu đề đầy đủ, phiên bản 2.0.0, ngày phát hành `2026-12-14`, giấy phép MIT cùng URL và `repository-code` trên GitHub. `authors` dùng alias `song-nguyet` với tên hiển thị `Song Nguyet Research Collective`, và trường `doi` trỏ tới `10.5281/zenodo.25467753`, nối trực tiếp tệp này với bản ghi Zenodo. Tệp gọn nhưng đủ dữ liệu để GitHub và các công cụ trích dẫn tự sinh định dạng BibTeX/APA.",
+          "tourOrder": 13
+        }
+      ]
+    },
+    "lean/lake-manifest.json": {
+      "overview": "Manifest của Lake ghi nhận phiên bản định dạng 1.3.0, thư mục gói `.lake/packages`, danh sách gói phụ thuộc rỗng và tên gói `neuralese-lean-sheaf_neuralese`, cho biết dự án Lean không kéo thêm gói ngoài nào.",
+      "sections": []
+    }
+  }
+}

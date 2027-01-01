@@ -2,3 +2,9 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# Understand Anything scratch (knowledge graph artifacts are committed)
+.ua/intermediate/
+.ua/cache/
+.ua/tmp/
+.ua/.trash*/
