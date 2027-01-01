@@ -144,4 +144,42 @@ theorem hodge_energy_decomposition (y : E3) :
   simp [dotE, hodgeExact, hodgeCoexact, hodgePhi, coexact, d1]
   grind
 
+/-- Linearity of `δ₀` on 0-cochains. -/
+theorem d0_add (x y : V3) :
+    d0 ⟨x.x0 + y.x0, x.x1 + y.x1, x.x2 + y.x2⟩ =
+      ⟨(d0 x).y01 + (d0 y).y01,
+       (d0 x).y12 + (d0 y).y12,
+       (d0 x).y02 + (d0 y).y02⟩ := by
+  cases x; cases y; simp [d0]; grind
+
+/-- Linearity of `δ₁` on 1-cochains. -/
+theorem d1_add (y z : E3) :
+    d1 ⟨y.y01 + z.y01, y.y12 + z.y12, y.y02 + z.y02⟩ = d1 y + d1 z := by
+  cases y; cases z; simp [d1]; grind
+
+/-- Symmetry of the edge inner product. -/
+theorem dotE_symm (y z : E3) : dotE y z = dotE z y := by
+  cases y; cases z; simp [dotE]; grind
+
+/-- Additivity of the edge inner product in its first argument. -/
+theorem dotE_add_left (y z w : E3) :
+    dotE ⟨y.y01 + z.y01, y.y12 + z.y12, y.y02 + z.y02⟩ w =
+      dotE y w + dotE z w := by
+  cases y; cases z; cases w; simp [dotE]; grind
+
+/-- The edge inner product is positive semidefinite. -/
+theorem dotE_nonneg (y : E3) : 0 ≤ dotE y y := by
+  cases y with
+  | mk a b c =>
+    simp [dotE]
+    have h0 := Neuralese.rat_mul_self_nonneg a
+    have h1 := Neuralese.rat_mul_self_nonneg b
+    have h2 := Neuralese.rat_mul_self_nonneg c
+    exact Rat.add_nonneg (Rat.add_nonneg h0 h1) h2
+
+/-- Adjunction for the coexact embedding: `⟨y, δ₁ᵀφ⟩ = φ · δ₁(y)`. -/
+theorem coexact_adjoint (y : E3) (phi : Rat) :
+    dotE y (coexact phi) = phi * d1 y := by
+  cases y; simp [dotE, coexact, d1]; grind
+
 end Neuralese.Sheaf
