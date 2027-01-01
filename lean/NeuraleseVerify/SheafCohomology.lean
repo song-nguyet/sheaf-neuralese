@@ -182,4 +182,17 @@ theorem coexact_adjoint (y : E3) (phi : Rat) :
     dotE y (coexact phi) = phi * d1 y := by
   cases y; simp [dotE, coexact, d1]; grind
 
+theorem d1_coexact (phi : Rat) : d1 (coexact phi) = 3 * phi := by
+  simp [d1, coexact]; grind
+
+theorem coexact_dot (phi psi : Rat) :
+    dotE (coexact phi) (coexact psi) = 3 * phi * psi := by
+  simp [dotE, coexact]; grind
+
+theorem coexact_injective (phi psi : Rat) (h : coexact phi = coexact psi) :
+    phi = psi := by
+  have h01 := congrArg E3.y01 h
+  simp [coexact] at h01
+  exact h01
+
 end Neuralese.Sheaf
